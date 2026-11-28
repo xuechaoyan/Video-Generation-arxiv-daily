@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T05:03:23+00:00",
+  "generated_at": "2026-11-28T19:10:46+00:00",
   "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
   "papers": [
     {
@@ -32,12 +32,12 @@
       "comment": "",
       "score": 77,
       "priority": "must-read",
-      "summary_cn": "WorldInteract 面向具有多种材料和物体接触的可控流式视频生成，将材料在速度变化下的行为学习与碰撞接触响应计算分开处理。模型通过速度增量接口连接因果视频生成器和物理控制器：生成器从3万个涵盖22类材料的无物体接触模拟视频中学习材料行为，控制器则依据视觉语言模型估计的质量、恢复系数以及场景中的深度和跟踪信息计算接触冲量。场景记忆、对象跟踪和物理图使模型能够在生成过程中持续接受新控制。材料感知强化学习利用位移、速度增量一致性、相对行为和事件时序等物理奖励优化生成结果，并通过蒸馏实现单张H100上8帧每秒的流式生成。实验显示，该方法在 Physics-IQ 和真实图像推动控制上均优于基线，并能表现出材料、形状、推动强度和方向导致的不同运动。",
-      "contribution_cn": "1. 提出一种跨材料交互的组合式框架，将材料相关行为生成与接触响应计算解耦，并通过共享速度增量接口在推理时组合二者。2. 提出材料感知强化学习，利用生成轨迹中的可验证物理奖励改进材料行为和跨材料交互中的控制执行。3. 构建涵盖22类材料的3万个模拟无交互视频数据集，使模型能够学习单个材料行为，避免穷举材料配对和接触配置。4. 引入因果生成、场景记忆、对象跟踪和物理图，以支持持续更新控制的流式生成，并将模型蒸馏为四步因果模型。",
-      "relevance_cn": "该工作直接涉及视频生成、视频扩散、可控流式生成和物理世界模型。其因果 DiT、分块因果注意力、键值缓存、场景记忆以及四步 DMD 蒸馏，分别对应自回归/因果生成、长时序状态维护、缓存复用和实时生成。物理控制器与生成器的闭环交替过程支持用户在生成期间施加新的推动，并根据生成帧更新对象位置、速度、接触预测和后续控制，因此与动作条件视觉世界模型和闭环模拟高度相关。论文还展示了跨材料接触、碰撞传播以及不同控制强度和方向下的物理响应。",
-      "limitations_cn": "论文明确指出，当前物理控制器使用近似几何信息和无摩擦中心碰撞模型，尚未覆盖更丰富的接触模型。控制器依赖视觉语言模型估计物体质量和恢复系数，并依赖深度、分割和点跟踪结果，因此这些估计和感知误差可能影响接触预测与控制。训练数据主要是模拟的无物体接触视频，真实世界接触行为的覆盖有限；真实图像评估使用200张图像和基于视觉语言模型的评分，而非全面的真实视频真值。Physics-IQ 实验使用固体力学子集，材料对比有限。模型在单张 H100 上达到8帧每秒，但论文未明确说明端到端系统在不同硬件上的实时性能。论文未明确说明对复杂摩擦、非中心碰撞、遮挡严重场景和更长时间跨度的稳定性。",
+      "summary_cn": "本文提出 WorldInteract，用于多材料交互的可控流式视频生成。核心思想是将材料行为与接触响应解耦：生成器从无物体接触的视频中学习不同材料在速度变化后的运动行为，物理控制器则根据物体质量、恢复系数、深度和轨迹预测接触并计算速度增量，再由因果生成器执行这些增量。系统通过场景记忆、物体跟踪、位置图和物理图维持长时流式生成中的状态。训练分为材料行为学习、因果状态传播和材料感知强化学习三阶段，并使用扩散蒸馏实现单张 H100 上 8 fps 的四步生成。模型在 Physics-IQ 上取得 63.0（验证协议）和 68.2（原始协议），在真实图像推动测试中达到 90% 的推动成功率和 5.2° 的方向误差，优于比较方法。",
+      "contribution_cn": "1. 提出将材料依赖行为生成与接触响应计算相分离的跨材料交互框架，并通过共享速度增量接口复用无交互视频中学到的材料行为。2. 提出材料感知强化学习，利用位移准确性、速度增量一致性、成对行为关系和事件时序等可验证物理奖励，优化生成行为与控制执行。3. 构建涵盖 22 类材料的 3 万个模拟无交互视频数据集，避免为所有材料配对和接触配置收集穷举式有监督接触视频。4. 引入因果生成、场景记忆、位置图、跟踪图和物理图，以支持对象状态持续更新和流式交互控制。5. 通过因果模型蒸馏实现 8 fps 的交互式流式生成，并在物理一致性和真实图像推动控制方面取得优于基线的结果。",
+      "relevance_cn": "与研究重点高度相关。该工作直接研究视频扩散驱动的可控流式视频生成，并采用因果注意力、分块增量生成和键值缓存来支持连续生成。它面向动作条件视觉世界模型：用户推动作为速度增量输入，物理控制器根据场景状态预测接触，生成器在闭环过程中产生下一视频块，生成结果又作为后续控制的历史。方法将材料行为学习、在线接触响应、场景记忆和物体跟踪结合起来，适用于多材料物理交互和长时闭环模拟。它还涉及实时生成与加速，包括四步 DMD 蒸馏、因果模型初始化、键值缓存以及按对象缓存 VLM 查询；论文报告单张 H100 上达到 8 fps。",
+      "limitations_cn": "论文明确指出，当前物理控制器使用近似几何和无摩擦中心碰撞模型，尚未覆盖更丰富的接触模型。推断所需的质量和恢复系数依赖 VLM 根据图像裁剪和近似尺寸进行估计，估计误差可能影响接触响应。训练主体基于模拟的无交互视频，接触场景主要通过控制器生成的增量和强化学习 rollout 引入，因此对真实世界复杂接触的覆盖仍有限。真实图像测试集规模为 200 张，且缺少真实世界视频真值，部分指标依赖 VLM 评审。系统在单张 H100 上达到 8 fps，但论文未说明在更普通硬件或更高分辨率下的实时性能。论文未明确说明对复杂摩擦、非中心碰撞、多个同时接触、遮挡严重场景以及更长时间跨度的稳定性。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "视频世界模型旨在构建能够体现多种材料运动与相互作用方式的交互式物理世界。然而，可控视频生成中对材料相关动力学的研究仍然不足，限制了模型在不同材料场景中的可靠控制。我们提出 WorldInteract，一种流式视频生成框架，将跨材料交互分解为材料相关行为生成和接触响应计算。外部推动与接触冲量通过共享的速度增量接口表示，使得从无交互视频中学习到的材料行为能够复用于交互场景。物理控制器根据估计的质量和恢复系数预测接触并计算速度增量，而因果生成器利用学习到的材料行为执行这些增量。这种分离方式无需覆盖多种材料组合与接触配置的接触视频监督，即可实现跨材料交互。我们在涵盖22类材料的3万个模拟无交互视频上训练生成器，并提出材料感知强化学习，利用可验证的物理奖励来改进材料行为和控制执行。WorldInteract 在 Physics-IQ 上显著优于现有最先进方法，并能在真实世界图像上实现更可靠的推动控制。",
+      "abstract_cn": "视频世界模型旨在创建能够捕捉不同材料运动与相互作用方式的交互式物理世界。然而，材料依赖的动力学在可控视频生成中仍未得到充分研究，限制了模型在不同材料场景中的可靠控制。我们提出 WorldInteract，一种流式视频生成框架，将跨材料交互分解为材料依赖的行为生成与接触响应计算。外部推动和接触冲量通过共享的速度增量接口表示，使得从无交互视频中学习的材料行为能够复用于交互场景。物理控制器根据估计的质量和恢复系数预测接触并计算速度增量，而因果生成器利用学习到的材料行为执行这些增量。这种分离无需覆盖多种材料配对和接触配置的有监督接触视频，即可实现跨材料交互。我们在涵盖 22 类材料的 3 万个模拟无交互视频上训练生成器，并提出材料感知强化学习，利用可验证的物理奖励来优化材料行为和控制执行。在 Physics-IQ 上，WorldInteract 显著优于现有最先进方法，并在真实世界图像上实现了更可靠的推动控制。",
       "note_path": "2026-11-28/2611.34730-worldinteract-controllable-streaming-video-gener.md"
     },
     {
@@ -60,12 +60,12 @@
       "comment": "23 pages, including appendix. Video examples provided as ancillary files",
       "score": 76,
       "priority": "must-read",
-      "summary_cn": "论文提出 ShowNow，用于降低交互式世界模型中的动作响应延迟。系统在播放已生成视频时，利用空闲计算提前生成多个动作条件化的未来，并在用户输入到达后选择相应分支继续生成。其核心包括单潜变量的细粒度提交、匹配多未来数据集、共享历史的分支树注意力、缓存复用和融合提交。在 ViZDoom 上，5B 模型可在单张 H100 以 480p、16 fps 生成并准备八个未来，将输入到显示的中位延迟从 620 ms 降至 208 ms，并显著减少重启空帧和提高截止时间内的响应率。实验同时显示，细粒度自回归和部署优化会带来视觉质量及长时一致性下降。",
-      "contribution_cn": "1. 提出 ShowNow 细粒度推测式流式框架，将播放期间的计算用于提前准备动作条件化未来，并统一单未来与多未来策略，在计算开销和响应速度之间提供可配置权衡。 2. 构建并发布匹配的多未来数据集：从相同 ViZDoom 状态生成八种动作条件化后续轨迹，覆盖持续动作和动作切换。 3. 提出结合多未来训练、AnyFlow 因果蒸馏和 Self-Forcing 的训练流程，使模型能够从共享历史生成不同动作分支。 4. 设计共享历史的分支树执行、分区注意力、历史缓存和融合提交，降低多分支生成的时间与显存开销。 5. 在单张 H100 上实现 5B 模型以 480p、16 fps 准备八个未来的实时流式生成，并通过系统和匹配策略实验验证延迟、连续性及按时响应方面的收益。",
-      "relevance_cn": "论文与研究重点高度相关。它直接研究动作条件化视觉世界模型和闭环交互仿真：用户动作选择模型预先生成的未来分支，选中的分支再作为下一轮生成的共同历史。方法属于因果、自回归和流式长视频生成范畴，通过单潜变量更新缩短决策间隔，并通过共享历史树执行、缓存复用和融合提交降低重复计算。它还利用 AnyFlow、Self-Forcing 等蒸馏方法减少采样步数，并将推测式生成、提前计算和候选分支覆盖用于实时响应。在 ViZDoom 中，系统以 16 fps 连续运行，八未来部署将中位输入到显示延迟降至 208 ms，并将重启空帧比例降至 0.09%，体现了对实时生成、动作响应和闭环模拟的直接价值。",
-      "limitations_cn": "论文明确显示，ShowNow 存在视觉保真度和长时一致性权衡：ShowNow 的 LPIPS、PSNR 和 SSIM 均劣于教师或部分基线，长视频部署路径的 FD 也更高；更长的自回归历史和部署执行会进一步影响滚动质量。细粒度单潜变量提交虽然提高了短期动作切换响应，但其稳定后的动作准确率低于 SolarWM-FT。多未来准备需要额外计算资源，收益取决于输入时机、候选覆盖率、播放队列和截止时间；未覆盖的动作仍需重新生成。实验主要基于 ViZDoom、有限的八种离散动作和特定 H100/B300 部署配置，论文未明确说明其对更广泛环境、动作空间及硬件平台的泛化程度。",
+      "summary_cn": "本文提出 ShowNow，用于降低动作条件化交互式世界模型的输入到显示延迟。该方法在视频播放期间提前生成多个动作对应的未来，在用户输入到达后选择并提交匹配分支；同时采用单潜变量提交提高动作决策频率，并通过匹配多未来数据集、共享历史树注意力、缓存复用和融合提交降低多分支生成成本。基于 ViZDoom 的实验表明，5B 模型可在单张 H100 上以 480p、16 fps 准实时生成八个未来，将中位输入到显示延迟从 620 ms 降至 208 ms，并显著减少重启阶段的空显示帧。实验也显示，该方法在视觉质量和长时一致性方面存在一定下降或权衡。",
+      "contribution_cn": "1. 提出细粒度推测式流式框架 ShowNow，将播放期间的计算用于提前准备动作条件化未来，并统一单未来与多未来准备，在计算开销和响应速度之间提供可配置权衡。 2. 构建并发布匹配的多未来数据集：从相同 ViZDoom 状态生成八种动作条件化后续轨迹，覆盖持续动作和动作切换，并结合多未来训练、因果蒸馏和 Self-Forcing。 3. 提出共享历史的分支树执行、FastTree 缓存、分区注意力和融合提交，使 5B 模型能够在单张 H100 上以 480p、16 fps 准实时准备八个未来。 4. 通过连续流、受控响应窗口、播放调度和质量实验，量化细粒度提交与提前准备对延迟、连续性、按时响应和生成质量的影响。",
+      "relevance_cn": "与视频生成和视频扩散高度相关：该系统基于 Wan2.2/SolarWM 视频生成骨干，结合 AnyFlow 蒸馏、Self-Forcing、少步采样和因果自回归生成。与动作条件化视觉世界模型和闭环模拟直接相关：它从 ViZDoom 的共同模拟器状态生成多个动作后果，并在用户动作到达后选择分支，形成准备—选择—提交的闭环交互。与自回归、因果、流式和长视频生成相关：单潜变量更新、块因果注意力、历史缓存和连续滚动生成提高了决策频率并支持长时播放。与实时生成、蒸馏、稀疏或结构化注意力及缓存复用相关：三步去噪、AnyFlow 因果蒸馏、共享历史分支树注意力、分区注意力、FastTree K/V 缓存和融合提交共同降低了实时多分支推理成本。",
+      "limitations_cn": "论文报告了视觉保真度和长时一致性方面的权衡：ShowNow 的 LPIPS 和长时 FD 相比部分基线更差，长时间自回归历史及部署执行也会影响质量。其稳定的八未来实时结果主要在 ViZDoom、5B 模型、单张 H100、480p 和 16 fps 设置下验证，动作空间和环境种类有限。32 fps 实验是对 16 fps 训练内容的加速播放，不等同于原生 32 fps 生成。多未来准备会占用大量计算资源，八未来运行时 GPU 忙碌比例约为 80%，且收益取决于输入时机、候选覆盖率、播放队列和截止时间。对于未覆盖的动作仍需重新生成，无法保证同等响应优势。论文未明确说明在更广泛真实环境、复杂连续动作、长期环境状态变化或更大规模用户交互中的泛化表现。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "交互式世界模型必须在持续生成视频的同时及时响应用户动作。仅具备实时吞吐率并不能解决输入延迟问题：粗粒度生成会延迟动作更新，而输入到达后再开始生成又会增加响应路径上的工作量。我们提出 ShowNow，一种细粒度推测式流式框架，利用播放期间可用的计算资源，在输入到达前准备动作条件化的未来。单潜变量提交支持高频决策，可配置的准备机制覆盖一至八个动作。我们构建了匹配的多未来数据集，用于从同一状态训练不同的后续演化；共享历史的树执行和融合提交提高了准备效率。在单张 H100 上，我们的 5B 模型在准备八个未来时能够以 16 fps 持续生成 480p 视频。在 ViZDoom 中，与原生阻塞式 SolarWM-FT 部署相比，完整的 ShowNow 部署将输入到显示的中位延迟从 620 ms 降至 208 ms。匹配策略实验将重启阶段的空显示帧比例从 1.56% 降至 0.09%（降低 94%），并改善了动作变化时的按时响应。这些结果表明，细粒度提交与提前准备具有互补作用，同时也揭示了视觉保真度和长时一致性方面经过测量的权衡。ShowNow 将播放时计算转化为响应迅速的视觉交互。项目地址：https://github.com/showlab/ShowNow。",
+      "abstract_cn": "交互式世界模型必须在持续生成视频的同时及时响应用户操作。仅有实时吞吐率并不能解决输入延迟问题：粗粒度生成会阻塞并延迟动作更新，而在输入到达后才开始生成又会增加响应路径上的工作量。我们提出 ShowNow，一种细粒度推测式流式框架，利用播放期间可用的计算资源，在输入到达前准备动作条件化的未来。单潜变量提交支持高频决策，可配置的准备机制覆盖一到八个动作。我们构建了匹配的多未来数据集，用于从共同状态训练不同的后续轨迹；共享历史的树执行与融合提交机制提高了准备效率。在单张 H100 上，我们的 50 亿参数模型能够在准备八个未来的情况下，以 480p 分辨率和 16 fps 持续生成。在 ViZDoom 中，与原生阻塞式 SolarWM-FT 部署相比，完整的 ShowNow 部署将输入到显示的中位延迟从 620 毫秒降低到 208 毫秒。匹配策略实验将重启空显示帧比例从 1.56% 降至 0.09%（降低 94%），并提升了对动作变化的按时响应率。这些结果表明，细粒度提交和提前准备具有互补作用，但同时伴随着已测量的视觉保真度和长时一致性权衡。ShowNow 将播放期间的计算转化为响应迅速的视觉交互。项目地址：https://github.com/showlab/ShowNow。",
       "note_path": "2026-11-28/2611.34693-shownow-fine-grained-speculative-streaming-for-r.md"
     },
     {
@@ -97,12 +97,12 @@
       "comment": "Project page: https://livevae.github.io/ Code: https://github.com/MeiGen-AI/LiveVAE",
       "score": 74,
       "priority": "must-read",
-      "summary_cn": "论文指出，视频 VAE 的编码和解码主要依赖局部空间邻域及短时因果邻域，而不需要全局时空建模。LiveVAE 使用固定大小的因果窗口注意力构建流式编码器和解码器，并通过滚动 KV 缓存支持长视频持续处理。三阶段蒸馏和联合微调使其保持与原 VAE 及现有扩散 Transformer 的潜空间兼容；算子融合、区域编译和 FP8 量化感知训练进一步降低推理开销。在 MiniMax-H3 上，LiveVAE 编码提速 5.2–6.2 倍、解码提速 3.0–3.3 倍，优化推理版本最高达到约 18.7 倍编码和 9.5 倍解码加速，并能从低分辨率训练直接外推到 2160p。",
-      "contribution_cn": "1. 通过有效感受野和扰动实验，证明预训练视频 VAE 的编码与解码主要依赖局部空间和时间邻域。2. 提出基于因果窗口注意力的流式视频 VAE，在固定空间窗口和有限时间窗口内计算，使计算量随 token 数线性增长并限制 KV 缓存大小。3. 提出三阶段渐进式蒸馏框架，分别蒸馏编码器和解码器，再进行联合微调，以保持预训练潜空间和扩散模型兼容性。4. 设计专用推理优化，包括注意力算子融合、区域级编译以及带量化感知训练的 FFN FP8 量化。5. 在 MiniMax-H3 和 Wan2.2 上验证了编码、解码速度、显存占用、重建质量及文本到视频和参考图到视频生成效果。",
-      "relevance_cn": "LiveVAE 直接针对实时视频生成和流式视频编辑中的 VAE 延迟瓶颈，同时加速编码与解码，适用于输入视频或视觉参考在线压缩、因果视频生成及闭环交互式视频管线。因果窗口注意力和有界 KV 缓存与自回归、流式和长视频生成高度相关；局部注意力使高分辨率推理具有较好的扩展性，FP8、算子融合和编译则对应实时推理优化。它不改变 DiT 使用的潜空间，因此可作为现有视频扩散模型的 VAE 替换组件，而无需重新训练生成器。",
-      "limitations_cn": "论文明确指出，LiveVAE 仍存在感知质量差距，细节可能变得模糊；在 MiniMax-H3 上，VBench-2.0 的 Human Fidelity 和 Physics 指标低于官方解码器。论文还指出，这部分差距可能源于其继承的卷积式 VAE 潜空间。较长视频上，Wan2.2 的 PSNR 比官方 VAE 低 1.4–2.2 dB，且 LPIPS 仍可能更高。实验主要基于 MiniMax-H3 和 Wan2.2、内部训练数据以及 NVIDIA H100，方法在更广泛模型、硬件和真实交互场景中的表现未充分验证。",
+      "summary_cn": "论文指出，视频扩散模型在采样端变快后，视频 VAE 的编码与解码成为实时生成、流式编辑和参考视频生成的主要瓶颈。作者通过有效感受野和扰动实验发现，预训练视频 VAE 的输出主要依赖局部空间邻域以及当前和少量过去的时间邻域。基于此，LiveVAE 使用固定空间窗口和短因果时间窗口的注意力，在保持有限时间 KV 缓存的情况下实现流式编码和解码。三阶段蒸馏流程分别对齐编码器潜变量、训练解码器，并通过联合微调使二者适配，同时保持原有 DiT 潜空间兼容性。针对 MiniMax-H3 和 Wan2.2 的实验表明，LiveVAE 在较高重建质量下显著降低延迟和显存，并可从低分辨率训练直接泛化到 1080p 和 2160p；算子融合、区域编译及带量化感知训练的 FP8 FFN 进一步提升了推理速度。",
+      "contribution_cn": "1. 通过有效感受野分析和输入扰动实验，证明视频 VAE 的编码与解码主要依赖局部空间和短时因果邻域。2. 提出 LiveVAE，一种基于因果窗口注意力的 Transformer 流式视频编码器和解码器，使计算量随 token 数线性增长，并将时间 KV 缓存限制在固定窗口内。3. 提出三阶段渐进式蒸馏框架，通过潜变量对齐、像素重建和联合微调，使新 VAE 保持预训练潜空间并可直接替换原 VAE。4. 设计注意力算子融合、区域级编译和带 QAT 的 FP8 FFN 推理优化，在 MiniMax-H3 上实现最高 13.4 倍端到端加速。5. 在 MiniMax-H3 和 Wan2.2 上验证了编码、解码、重建、生成质量、长视频和高分辨率外推性能。",
+      "relevance_cn": "与研究重点高度相关。LiveVAE 直接面向视频生成和视频扩散系统中的 VAE 延迟瓶颈，尤其支持实时生成、流式生成和流式视频编辑。其因果窗口注意力以局部空间注意力和有限时间上下文替代全局时空建模，并通过滚动 KV 缓存实现随视频持续输入的有界内存和低延迟处理，契合因果、流式和长视频生成需求。其局部注意力使计算量随 token 数线性扩展，蒸馏、算子融合、编译和 FP8 QAT 则对应高效推理、稀疏局部计算和加速部署。它本身不是动作条件世界模型或闭环模拟模型，但可作为这些模型的高效视频编码/解码组件，降低交互式仿真和生成系统的视觉表示与渲染开销。",
+      "limitations_cn": "论文明确指出，LiveVAE 仍存在感知质量差距，细节可能变得模糊；在 MiniMax-H3 上，VBench-2.0 的 Human Fidelity 和 Physics 指标低于官方解码器。密集纹理、小文字、小人脸和快速运动是典型失败案例。作者认为，部分质量损失源于其继承的卷积式 VAE 潜空间，未来需要在不增加流式延迟的情况下提升感知重建和生成质量。实验主要基于 MiniMax-H3 和 Wan2.2、内部训练数据及 NVIDIA H100，论文未明确说明对更多 VAE、硬件平台、视频时长和真实在线交互场景的泛化能力。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "尽管视频扩散模型变得更快且日益支持流式处理，视频 VAE 仍是交互式生成和编辑流程中的主要延迟瓶颈。现有 VAE 及其加速方法主要依赖大量卷积或全帧注意力，并且大多只关注解码，导致流式条件生成和编辑中的编码仍然成本高昂。这引出了一个自然问题：视频 VAE 的编码和解码是否真的需要全局时空建模？通过分析预训练视频 VAE 的有效感受野，我们发现，编码和解码一个图像块时，几乎完全依赖其空间和时间邻域。为利用这一强局部性，我们提出 LiveVAE：一种基于因果窗口注意力的流式编码器和解码器。该方法降低了逐帧计算量，同时使流式处理中的时间 KV 缓存保持有界。通过解耦的编码器/解码器蒸馏以及后续联合微调，LiveVAE 保留了预训练潜空间，可直接替换原始 VAE。在 MiniMax-H3 上，与官方 VAE 相比，LiveVAE 的编码速度提升 5.2–6.2 倍，解码速度提升 3.0–3.3 倍，同时获得更高的 PSNR。结合专用推理基础设施后，在几乎没有质量损失的情况下，LiveVAE 可将加速比提升至 13.4 倍。代码和模型将会发布。",
+      "abstract_cn": "尽管视频扩散模型变得更快且越来越适合流式处理，视频 VAE 仍是交互式生成和编辑流程中的主要延迟瓶颈。现有 VAE 及其加速方法主要依赖大量卷积或全帧注意力，而且大多只关注解码，导致流式条件生成和编辑中的编码仍然成本高昂。这引出了一个自然问题：视频 VAE 的编码和解码是否真的需要全局时空建模？通过分析预训练视频 VAE 的有效感受野，我们发现，编码或解码一个图像块几乎完全依赖其空间和时间邻域。为利用这一强局部性，我们提出 LiveVAE：一个基于因果窗口注意力构建的流式编码器和解码器，在降低每帧计算量的同时，使流式处理中的时间 KV 缓存保持有界。通过分别进行编码器和解码器蒸馏，再进行联合微调，LiveVAE 保留了预训练潜空间，使其能够直接替换原始 VAE。在 MiniMax-H3 上，与官方 VAE 相比，LiveVAE 的编码速度提升 5.2–6.2 倍，解码速度提升 3.0–3.3 倍，同时获得更高的 PSNR。结合专用推理基础设施后，LiveVAE 可将加速提升至 13.4 倍，且几乎没有质量损失。代码和模型将会发布。",
       "note_path": "2026-11-28/2611.34912-livevae-causal-window-attention-makes-efficient.md"
     },
     {
@@ -250,6 +250,33 @@
       "assessment_source": "heuristic"
     },
     {
+      "id": "2611.34944",
+      "date": "2026-11-25",
+      "topics": [
+        "Video Generation"
+      ],
+      "title": "AnyCam: Anything Can Represent Camera for Video Generation",
+      "abstract": "Camera-controlled video generation re-renders a video along a target camera trajectory, yet moving the camera around an object, the most natural way to change the viewpoint of an object-centric scene, remains difficult. Existing methods condition either on camera parameters, which are scale-ambiguous in monocular video, or on explicit geometry such as warped point clouds or depth, which breaks down under large viewpoint changes. We present AnyCam, a method that represents the camera with an anchor object in the scene: we reconstruct it in 3D and render it along the target trajectory, a camera signal that is scale-aware, view-complete and easy to specify relative to the object. A video diffusion model transfers the content and dynamics of the source video to the new viewpoint. Its H-Concat layout aligns source and target frames in time, so the model can be distilled into AnyCam-AR, a streaming few-step generator for on-the-fly camera control. Both models are trained on paired videos with pixel-aligned anchor renderings from multi-camera videos and static-scene captures. Experiments on diverse datasets and trajectories show that AnyCam performs favorably against camera-controlled video generation and 3D reconstruction methods in camera control and visual quality.",
+      "authors": [
+        "Weijie Lyu",
+        "Zhixin Shu",
+        "Yuntian Ke",
+        "Ming-Hsuan Yang"
+      ],
+      "url": "http://arxiv.org/abs/2611.34944v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project page: https://weijielyu.github.io/AnyCam/",
+      "score": 62,
+      "priority": "skim",
+      "summary_cn": "Camera-controlled video generation re-renders a video along a target camera trajectory, yet moving the camera around an object, the most natural way to change the viewpoint of an object-centric scene, remains difficult.",
+      "contribution_cn": "We present AnyCam, a method that represents the camera with an anchor object in the scene: we reconstruct it in 3D and render it along the target trajectory, a camera signal that is scale-aware, view-complete and easy to specify relative to the object.",
+      "relevance_cn": "匹配研究线：video generation, efficient generation；关键词：streaming, few-step, video generation, video diffusion",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
       "id": "2611.32654",
       "date": "2026-11-24",
       "topics": [
@@ -278,33 +305,6 @@
       "summary_cn": "Robot demonstrations provide more than actions to imitate: they reveal how actions change the world and how those changes contribute to task success.",
       "contribution_cn": "We introduce DexWAC, a unified world-actor-critic model that jointly learns an actor, an action-conditioned world model, and a bootstrapped critic in a single robot pretraining stage.",
       "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, action-conditioned, simulation, efficient",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2611.34944",
-      "date": "2026-11-25",
-      "topics": [
-        "Video Generation"
-      ],
-      "title": "AnyCam: Anything Can Represent Camera for Video Generation",
-      "abstract": "Camera-controlled video generation re-renders a video along a target camera trajectory, yet moving the camera around an object, the most natural way to change the viewpoint of an object-centric scene, remains difficult. Existing methods condition either on camera parameters, which are scale-ambiguous in monocular video, or on explicit geometry such as warped point clouds or depth, which breaks down under large viewpoint changes. We present AnyCam, a method that represents the camera with an anchor object in the scene: we reconstruct it in 3D and render it along the target trajectory, a camera signal that is scale-aware, view-complete and easy to specify relative to the object. A video diffusion model transfers the content and dynamics of the source video to the new viewpoint. Its H-Concat layout aligns source and target frames in time, so the model can be distilled into AnyCam-AR, a streaming few-step generator for on-the-fly camera control. Both models are trained on paired videos with pixel-aligned anchor renderings from multi-camera videos and static-scene captures. Experiments on diverse datasets and trajectories show that AnyCam performs favorably against camera-controlled video generation and 3D reconstruction methods in camera control and visual quality.",
-      "authors": [
-        "Weijie Lyu",
-        "Zhixin Shu",
-        "Yuntian Ke",
-        "Ming-Hsuan Yang"
-      ],
-      "url": "http://arxiv.org/abs/2611.34944v1",
-      "categories": [
-        "cs.CV"
-      ],
-      "comment": "Project page: https://weijielyu.github.io/AnyCam/",
-      "score": 62,
-      "priority": "skim",
-      "summary_cn": "Camera-controlled video generation re-renders a video along a target camera trajectory, yet moving the camera around an object, the most natural way to change the viewpoint of an object-centric scene, remains difficult.",
-      "contribution_cn": "We present AnyCam, a method that represents the camera with an anchor object in the scene: we reconstruct it in 3D and render it along the target trajectory, a camera signal that is scale-aware, view-complete and easy to specify relative to the object.",
-      "relevance_cn": "匹配研究线：video generation, efficient generation；关键词：streaming, few-step, video generation, video diffusion",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     }
