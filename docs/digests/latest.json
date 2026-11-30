@@ -1,7 +1,40 @@
 {
-  "generated_at": "2026-11-29T19:35:35+00:00",
+  "generated_at": "2026-11-30T04:35:51+00:00",
   "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
   "papers": [
+    {
+      "id": "2611.35314",
+      "date": "2026-11-25",
+      "topics": [
+        "Video Generation",
+        "World Models",
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "ZenAttention: 4-bit Attention Directly on a Quantized KV Cache for Streaming Video Diffusion",
+      "abstract": "In long-video generation, streaming video diffusion models spend up to 58% of denoising time attending to a key-value (KV) cache of past frames at every step. Keeping both the cache and the attention computation in 4-bit precision would save substantial memory and time, yet existing methods achieve only one of the two: FP4 attention requantizes a bf16 cache at every call and loses 4-28% of high-frequency latent detail in streaming rollouts, whereas 4-bit KV caches dequantize back to bf16 before attention. We trace the quality drop of 4-bit attention on a cache to two causes: FP4 attention error is systematically biased and fed back through the cache, amplifying single-chunk loss roughly 3x on Self-Forcing; and the newest cached frame requires more precise attention scores than older history. ZenAttention addresses each cause with one component -- closed-form bias corrections costing one fused multiply-add per score and an 8-bit tier for the newest frame -- and computes attention directly on a write-once NVFP4 KV cache. ZenAttention is fast: 628 effective TOPS on an RTX 5090 (1.45x SageAttention2++), 2.6-3.5x faster self-attention than bf16 (1.23-1.50x SageAttention2++, faster than 8-bit and 4-bit SageAttention), and up to 1.89x faster denoising than bf16 (1.84x over LongLive 2.0's 4-bit release); general: one kernel runs without retraining across eight streaming video and world models (1.3B-5B); small: KV-cache memory drops by two-thirds (33-35% of bf16); and faithful: latent detail stays within 0.7% of bf16 across all eight models (vs. 4-28% lost by SageAttention3), while VBench matches bf16 on Self-Forcing (946 prompts) and LongLive-2.0-5B (VBench-Long). Code: https://github.com/wrencanfly/ZenAttention",
+      "authors": [
+        "Yingwei Song",
+        "Tony Zhu",
+        "Kelly Peng",
+        "Yuan Gao",
+        "Huanrui Yang"
+      ],
+      "url": "http://arxiv.org/abs/2611.35314v1",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "comment": "22 pages, 11 figures Code: https://github.com/wrencanfly/ZenAttention",
+      "score": 80,
+      "priority": "must-read",
+      "summary_cn": "论文针对流式长视频扩散中的KV缓存注意力瓶颈，提出ZenAttention。该方法将完成的视频块一次性写入NVFP4缓存，并直接以4位计算注意力；为抑制量化误差的累积反馈，采用均值—残差分解、缩放校正、Jensen偏差校正和抖动舍入；为保护最新帧中的高敏感时序复制模式，将最新缓存帧置于8位层，并与较旧的4位层共享在线softmax。实验覆盖8个1.3B–5B的流式视频和世界模型，显示其在RTX 5090上显著提升注意力和端到端去噪速度，大幅降低KV缓存内存，同时基本保持bf16的潜变量细节和VBench质量。论文还通过自由滚动与教师强制实验说明，FP4误差会通过模型自身写回缓存而累积放大，且最新帧需要更高精度。",
+      "contribution_cn": "1. 系统分析流式视频扩散中4位注意力失真的来源，区分单次调用误差与缓存反馈造成的复合误差，并发现FP4误差的系统性偏差会使损失在Self-Forcing中约放大3倍。2. 揭示Wan 2.1中的特定“前一帧复制头”对最新缓存帧的4位分数误差高度敏感，提出仅对最新帧保留8位精度。3. 提出ZenAttention CUDA内核：缓存以一次写入的NVFP4记录保存，结合闭式偏差校正、4位旧帧层和8位最新帧层，在同一个在线softmax中直接完成注意力计算。4. 在无需重新训练的8个流式视频/世界模型上进行评估，达到628–637有效TOPS，自注意力比bf16快2.6–3.5倍，端到端去噪最高快1.89倍，并将KV缓存压缩到bf16的33%–35%。5. 通过潜变量细节、VBench和消融实验验证方法的质量保持能力，证明其在多种模型上可将质量控制在接近bf16的范围内。",
+      "relevance_cn": "与研究重点高度相关。该工作直接面向流式、因果和长视频扩散生成，优化了自回归视频生成中跨帧KV缓存的注意力计算。其一次写入、持续读取的量化缓存适合长序列和在线生成；对最新帧采用更高精度的分层设计针对了局部时序依赖和闭环缓存反馈问题。闭式偏差校正和缓存误差分析有助于提升低比特实时生成的稳定性。论文还在LingBot-World v2和ABot-World-0等世界模型上验证，因而与动作条件视觉世界模型和闭环仿真的高效推理基础设施相关，但论文并未提出新的动作条件控制机制或闭环规划算法。",
+      "limitations_cn": "论文明确指出，ZenAttention在缓存很短或注意力只占模型少部分计算时，速度收益会变小；相较8位注意力，部分模型会有0.2–0.7个百分点的潜变量细节损失；受控误差分析主要集中在Self-Forcing；编译内核面向NVIDIA Blackwell GPU（计算能力12.0）且要求头维度为128。因此其硬件适用范围、对其他架构和头维度的泛化仍有限。论文还报告，一分钟级Self-Forcing生成中包括bf16在内的不同内核偶尔都会出现画面变 hazy 的情况。对于更广泛的视频生成模型、非Blackwell硬件以及更长时间尺度的稳定性，论文未明确说明。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "在长视频生成中，流式视频扩散模型每一步都要对过去帧的键值（KV）缓存执行注意力计算，这一过程最多占去噪时间的58%。如果能让缓存和注意力计算都采用4位精度，就可以显著节省内存和时间；然而，现有方法只能实现其中之一：FP4注意力在每次调用时都将bf16缓存重新量化，并在流式生成过程中损失4%–28%的高频潜变量细节；而4位KV缓存则会在注意力计算前重新反量化为bf16。我们将4位缓存上的4位注意力造成的质量下降归因于两个原因：FP4注意力误差具有系统性偏差，并通过缓存反馈，使Self-Forcing中的单块损失大约放大3倍；此外，最新缓存帧所需的注意力分数精度高于较早的历史帧。ZenAttention针对这两个原因分别引入一个组件：只需对每个分数执行一次融合乘加的闭式偏差校正，以及用于最新帧的8位层，并直接在一次写入的NVFP4 KV缓存上计算注意力。ZenAttention速度很快：在RTX 5090上达到628有效TOPS（为SageAttention2++的1.45倍）；自注意力速度比bf16快2.6–3.5倍（为SageAttention2++的1.23–1.50倍，并快于其8位和4位版本）；去噪速度最高比bf16快1.89倍（比LongLive 2.0的4位发布版本快1.84倍）。它具有通用性：同一个内核无需重新训练即可适用于8个流式视频模型和世界模型（1.3B–5B）；它占用的KV缓存内存仅为bf16的33%–35%，降低约三分之二；同时具有较高保真度：在全部8个模型上，潜变量细节与bf16的差异都控制在0.7%以内（而SageAttention3损失4%–28%），并且在Self-Forcing（946个提示词）和LongLive-2.0-5B（VBench-Long）上，VBench表现与bf16相当。代码地址：https://github.com/wrencanfly/ZenAttention",
+      "note_path": "2026-11-30/2611.35314-zenattention-4-bit-attention-directly-on-a-quant.md"
+    },
     {
       "id": "2611.34730",
       "date": "2026-11-25",
@@ -32,13 +65,13 @@
       "comment": "",
       "score": 77,
       "priority": "must-read",
-      "summary_cn": "WorldInteract提出一种面向多材料物理交互的可控流式视频生成方法。其核心是将材料行为建模与接触响应计算解耦：生成器从无物体间接触的视频中学习不同材料在速度变化后的运动方式，物理控制器则根据视觉语言模型估计的质量、恢复系数以及场景状态，预测碰撞并计算速度增量，二者通过共享的速度增量接口衔接。方法采用三阶段训练，包括全注意力下的材料行为学习、带场景记忆和物理图的因果状态传播，以及基于可验证物理奖励的Material-Aware RL。模型使用30k个覆盖22类材料的模拟视频训练，并通过DMD蒸馏为四步因果模型，在单张H100上达到8 fps。实验表明，该方法在Physics-IQ和真实图像推动控制测试中均优于多个基线，尤其改善了物体运动的时空准确性、推动成功率和方向控制。",
-      "contribution_cn": "1. 提出用于跨材料交互的组合式框架，将材料相关行为生成与物理控制器的接触响应计算结合起来，并通过共享速度增量接口在推理时组合二者。2. 提出Material-Aware RL，利用位移准确性、速度增量一致性、成对材料行为关系和事件时序等可验证物理奖励，改进生成器对材料行为和交互控制的执行。3. 构建包含22类材料、3万个模拟无交互视频的数据集，使模型能够学习单个材料的行为，而无需穷举材料配对和接触配置。4. 通过场景记忆、对象跟踪、位置图和物理图实现因果流式生成，并蒸馏出支持实时交互的四步生成模型。",
-      "relevance_cn": "该论文与研究重点高度相关。它直接研究视频扩散/生成模型中的可控物理交互、动作条件和流式生成；外部推动及碰撞冲量均被编码为速度增量，形成动作条件接口。因果DiT、分块因果注意力、键值缓存和场景记忆支持自回归、持续更新的长时段视频生成。物理控制器根据生成场景闭环预测接触、更新物体速度并将结果反馈给下一视频块，体现了动作条件视觉世界模型和闭环模拟。DMD蒸馏将模型压缩为四步因果生成器，并结合KV缓存和对象级VLM查询缓存，在单张H100上达到8 fps，涉及实时生成、蒸馏和缓存复用。",
-      "limitations_cn": "论文明确指出，当前物理控制器使用近似几何和无摩擦的中心碰撞模型，尚未覆盖更丰富的接触模型。控制器依赖视觉语言模型估计物体质量和恢复系数，这些估计可能存在误差。训练数据主要是模拟的无物体间接触视频，接触场景主要通过控制器生成的轨迹和强化学习进行扩展，而不是大规模真实接触视频监督。真实图像评测没有真实目标视频，语义遵循和物理常识采用视觉语言模型评分。模型的实时速度是在单张H100、480×832分辨率下报告的，论文未明确说明在普通硬件或更高分辨率下的速度。论文未明确说明对复杂摩擦、非中心碰撞、遮挡严重场景以及更长时间跨度的稳定性。",
+      "summary_cn": "WorldInteract 面向具有多种材料的交互式物理世界，提出一种可控流式视频生成方法。其核心是将材料行为与接触响应解耦：生成器从无物体间接触的视频中学习不同材料在速度变化后的运动方式，物理控制器则根据视觉估计的质量、恢复系数、深度和目标跟踪结果预测碰撞，并通过统一的速度增量接口向生成器提供接触冲量。方法采用三阶段训练：在 3 万个涵盖 22 类材料的模拟无交互视频上学习材料行为；通过因果注意力、场景记忆和物理图实现流式生成与状态传播；再利用材料感知强化学习和可验证物理奖励优化生成结果。随后通过四步 DMD 蒸馏实现单张 H100 上 8 fps 的交互式生成。实验表明，该方法在 Physics-IQ 上取得 63.0（验证协议）和 68.2（原始协议），并在真实图像推动控制中达到 90% 的成功率和 5.2° 的方向误差，优于比较方法。消融实验显示，因果状态传播、材料感知强化学习和显式物理控制器均有助于提升物理一致性。",
+      "contribution_cn": "1. 提出跨材料交互的组合式框架，将材料依赖行为生成交给流式视频生成器，将接触响应计算交给物理控制器，并通过共享速度增量接口在推理阶段组合二者。2. 提出材料感知强化学习，使用位移准确性、速度增量一致性、成对行为关系和事件时序等可验证物理奖励，改进材料行为及跨材料交互中的控制执行。3. 构建涵盖 22 类材料的 3 万个模拟无交互视频数据集，使模型能够学习单个材料的行为，而无需穷举材料配对和接触配置。4. 引入因果状态传播、场景记忆和物理图以支持在对象持续运动和控制不断更新时的流式生成，并通过蒸馏实现实时交互速度。",
+      "relevance_cn": "论文与研究重点高度相关。它直接研究视频扩散/生成模型中的物理控制、流式和因果长时生成，并通过块因果注意力、键值缓存和场景记忆维护对象身份及空间状态。其物理控制器与生成器之间的速度增量接口，为动作条件视觉世界模型提供了闭环控制机制：用户推动和预测碰撞产生控制输入，生成视频更新场景状态，更新后的状态再反馈给控制器。论文还涉及实时生成、因果蒸馏、稀疏的增量式计算和缓存复用，在单张 H100 上达到 8 fps。通过将接触响应在线计算与材料行为生成分离，方法减少了对大量接触视频监督的依赖，并支持不同材料之间的组合式交互。",
+      "limitations_cn": "论文明确指出，当前物理控制器使用近似几何表示和无摩擦的中心碰撞模型，尚未覆盖更丰富的接触模型。对象质量和恢复系数依赖视觉语言模型从图像裁剪和近似尺度中进行估计，存在估计误差风险。真实图像实验主要使用 200 张图像，并通过视觉语言模型对语义一致性和物理常识进行评分，缺少大规模真实世界视频的直接物理真值评估。训练数据主要是模拟的无物体间接触视频，尽管强化学习滚动包含控制器生成的接触场景，但真实复杂接触的覆盖仍有限。论文未明确说明更长时间跨度、更复杂多物体接触链、摩擦显著的场景以及控制器预测错误时的系统性性能。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "视频世界模型旨在创建能够捕捉多样材料运动与相互作用的可交互物理世界。然而，材料相关的动力学在可控视频生成中仍未得到充分研究，限制了模型在不同材料场景中的可靠控制。我们提出WorldInteract，一种流式视频生成框架，将跨材料交互分解为材料相关的行为生成和接触响应计算。外部推动与接触冲量通过共享的速度增量接口表示，使得从无交互视频中学习到的材料行为能够复用于交互场景。物理控制器根据估计的质量和恢复系数预测接触并计算速度增量，而因果生成器利用学习到的材料行为执行这些增量。这种分离使模型无需覆盖多样材料组合和接触配置的有监督接触视频，即可实现跨材料交互。我们在涵盖22类材料的3万个模拟无交互视频上训练生成器，并引入Material-Aware RL，利用可验证的物理奖励来改进材料行为和控制执行。WorldInteract在Physics-IQ上显著优于现有最先进方法，并在真实世界图像上实现了更可靠的推动控制。",
-      "note_path": "2026-11-29/2611.34730-worldinteract-controllable-streaming-video-gener.md"
+      "abstract_cn": "视频世界模型旨在创建能够捕捉多种材料运动与相互作用方式的交互式物理世界。然而，材料依赖的动力学在可控视频生成中仍未得到充分研究，限制了模型在不同材料场景中的可靠控制。我们提出 WorldInteract，一种流式视频生成框架，将跨材料交互分解为材料依赖的行为生成和接触响应计算。外部推动与接触冲量通过共享的速度增量接口表示，使得从无交互视频中学习到的材料行为能够复用于交互场景。物理控制器根据估计的质量和恢复系数预测接触并计算速度增量，而因果生成器利用学习到的材料行为执行这些增量。这种分离无需针对涵盖多种材料组合和接触配置的接触视频进行监督训练，即可实现跨材料交互。我们在涵盖 22 类材料的 3 万个模拟无交互视频上训练生成器，并提出材料感知强化学习，利用可验证的物理奖励来改进材料行为与控制执行。WorldInteract 在 Physics-IQ 上显著优于现有先进方法，并在真实世界图像上实现了更可靠的推动控制。",
+      "note_path": "2026-11-30/2611.34730-worldinteract-controllable-streaming-video-gener.md"
     },
     {
       "id": "2611.34693",
@@ -60,13 +93,71 @@
       "comment": "23 pages, including appendix. Video examples provided as ancillary files",
       "score": 76,
       "priority": "must-read",
-      "summary_cn": "本文提出 ShowNow，用于降低动作条件视频世界模型的交互延迟。系统在播放已生成内容时，提前为多个可能动作准备未来视频分支；用户输入到达后直接选择相应分支并提交为后续历史。其核心包括单潜变量的细粒度提交、匹配多未来数据集、分支树注意力、共享历史缓存、分区注意力和融合提交。基于 SolarWM/Wan2.2 的 5B 模型结合 AnyFlow 蒸馏和 Self-Forcing，在单张 H100 上能够以 480p、16 fps 准备八个动作未来。ViZDoom 实验显示，完整部署将输入到显示中位延迟从 620 ms 降至 208 ms，重启空显示 tick 从 1.56% 降至 0.09%，并在接近截止时间的动作变化中提高按时显示率。单潜变量提高了短时动作响应，但模型相较教师模型和部分基线存在视觉质量、动作稳定性及长时一致性下降；更高的未来覆盖率则带来额外计算开销和缓冲—延迟权衡。",
-      "contribution_cn": "1. 提出 ShowNow 细粒度推测式流式框架，将播放期间的计算用于提前准备动作条件化未来，并统一单未来与多未来准备，在计算成本、动作覆盖率和响应延迟之间提供可配置权衡。 2. 构建并发布匹配的多未来数据集：从相同 ViZDoom 状态生成八种动作条件化后续序列，覆盖持续动作和动作切换，并配套多未来训练与因果蒸馏流程。 3. 提出共享历史的分支树执行、缓存复用、分区注意力和融合提交，使 5B 模型能够在单张 H100 上以 480p、16 fps 实时准备八个未来。 4. 通过连续流、受控动作切换、播放调度和高分辨率模型实验，量化细粒度提交与提前准备对输入到显示延迟、空显示 tick、截止时间命中率和播放连续性的影响。",
-      "relevance_cn": "与研究重点高度相关。该工作直接研究动作条件化视觉世界模型和闭环交互仿真：用户动作选择模型预先生成的未来分支，选中的分支随后成为下一轮生成的共同历史。它面向视频扩散和视频生成的实时流式部署，采用因果生成、三步采样、AnyFlow 蒸馏和 Self-Forcing。单潜变量提交缩短决策粒度，适合自回归和长视频连续生成；共享历史树执行、滚动缓存和融合提交则对应缓存复用与稀疏/结构化注意力优化。提前生成一至八个动作未来，实质上是一种面向交互响应的推测式生成机制，可在动作到达前利用空闲计算降低输入延迟，并在浅缓冲或高播放速率下维持连续输出。论文还报告了单 H100 上 480p、16 fps 的实时性能，以及 5B 与 33B 模型上的部署结果。",
-      "limitations_cn": "论文明确报告了多项局限和权衡：ShowNow 的单潜变量实时路径虽然提高了切换后的短时动作准确率，但稳态动作准确率低于 SolarWM-FT；其 LPIPS、FD、关键动作准确率和部分视觉质量指标也显示出部署融合、自回归历史及更长 rollout 带来的质量下降。论文指出存在视觉保真度与长时一致性的权衡。准备更多未来会增加 GPU 计算和内存需求，收益依赖输入到达时机、候选覆盖率、播放队列深度和截止时间；未覆盖的动作仍需重新生成。32 fps 实验是对 16 fps 训练内容的加速播放，不等同于原生 32 fps 训练。高分辨率 33B 实验使用多 GPU，并对解码时间进行建模，部署条件与单 H100 5B 实验不同。评估主要基于 ViZDoom、有限场景、固定动作集合和受控输入轨迹，因此对更开放环境、更复杂动作空间及真实机器人或长时世界状态保持能力的泛化，论文未明确说明。",
+      "summary_cn": "论文提出 ShowNow，用于解决交互式世界模型中视频虽能实时生成、但用户操作响应滞后的问题。系统采用单潜变量、细粒度的 prepare–select–commit 流程，在播放期间提前生成多个动作条件未来，并在输入到达时选择对应分支。作者构建了匹配的 ViZDoom 多未来数据集，结合因果蒸馏、自回归训练、共享历史树注意力、缓存复用和融合提交，在单张 H100 上实现 5B 模型 480p、16 fps 的八分支流式生成。实验显示，完整部署将输入到显示中位延迟从 620 ms 降至 208 ms，重启空帧比例从 1.56% 降至 0.09%，并提升临近显示截止时间的动作响应能力；但单潜变量和部署优化会带来视觉质量及长时一致性下降。",
+      "contribution_cn": "1. 提出 ShowNow 细粒度推测式流式框架，将播放期间的空闲计算用于提前准备动作条件未来，并统一单未来与多未来策略，在响应速度、动作覆盖率和计算开销之间提供可配置权衡。 2. 构建匹配的多未来数据集：从相同 ViZDoom 状态生成八种动作条件后续轨迹，覆盖持续动作和动作切换，并设计结合教师适配、AnyFlow 因果蒸馏与 Self-Forcing 的训练流程。 3. 提出共享历史的分支树执行、分区注意力、历史缓存复用和融合提交，使 5B 模型能够在单张 H100 上以 480p、16 fps 准备八个未来分支。 4. 通过连续流、受控响应窗口、浅队列和长视频实验，量化细粒度提交与提前准备对输入到显示延迟、空帧、截止时间命中率、控制效果和生成质量的影响，并扩展验证至 33B 高分辨率模型。",
+      "relevance_cn": "与研究重点高度相关。它直接研究动作条件视觉世界模型和闭环交互，将用户动作作为输入，在连续视频生成过程中选择并提交对应未来，形成 prepare–select–commit 的闭环控制。方法使用单潜变量因果自回归生成、少步蒸馏、流式调度、历史 KV 缓存复用和共享前缀树注意力，针对实时生成、低输入延迟和长视频连续播放进行优化。实验还评估了 16 fps 实时生成、32 fps 加速播放、不同未来覆盖数量以及 5B/33B 模型规模，具体揭示了提前计算如何改善动作切换时的响应和连续性。",
+      "limitations_cn": "论文明确指出，细粒度单潜变量自回归生成及其部署优化会牺牲部分视觉质量和长程一致性：ShowNow 的 LPIPS、PSNR、SSIM 和长视频 FD/关键准确率劣于教师模型或部分基线，较长自回归历史也会导致质量下降。准备更多未来会增加计算和显存需求，虽然共享历史执行缓解了这一问题，但其收益取决于播放预算、输入时机、候选动作覆盖率和队列深度。未覆盖的动作仍需在输入后重新生成，无法享受提前准备的延迟优势。部分实验基于 ViZDoom、固定动作集合和特定 GPU/解码环境，32 fps 结果属于以 16 fps 训练内容进行的加速播放，因此对更广泛真实世界场景的泛化能力论文未充分说明。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "交互式世界模型必须在持续生成视频的同时，及时响应用户动作。仅有实时吞吐率并不能解决输入延迟：粗粒度生成会延迟动作更新，而在输入之后才开始生成又会增加响应路径上的工作量。我们提出 ShowNow，一种细粒度推测式流式框架，利用播放期间可用的计算资源，在输入到达之前预先准备动作条件化的未来序列。单潜变量提交支持频繁决策，可配置的准备机制覆盖一至八种动作。我们构建了匹配的多未来数据集，用于从共同状态训练不同的后续序列；共享历史的树形执行和融合提交机制提高了准备效率。在单张 H100 上，我们的 50 亿参数模型可在准备八个未来序列的情况下，以 480p、16 fps 持续生成视频。在 ViZDoom 中，相对于原生阻塞式 SolarWM-FT 部署，完整的 ShowNow 部署将输入到显示的中位延迟从 620 毫秒降低至 208 毫秒。匹配策略实验将重启空显示 tick 的比例从 1.56% 降至 0.09%（降低 94%），并改善了对动作变化的按时响应。这些结果表明，细粒度提交与提前准备具有互补作用，同时也存在经测量的视觉保真度和长时一致性权衡。ShowNow 将播放期间的计算转化为响应迅速的视觉交互。项目地址：https://github.com/showlab/ShowNow。",
-      "note_path": "2026-11-29/2611.34693-shownow-fine-grained-speculative-streaming-for-r.md"
+      "abstract_cn": "交互式世界模型必须在持续生成视频的同时，及时响应用户操作。仅有实时吞吐率并不能解决输入延迟问题：粗粒度生成会阻塞并延迟操作更新，而在输入到达后才开始生成又会增加响应路径上的工作量。我们提出 ShowNow，一种细粒度推测式流式框架，利用播放期间可用的计算资源，在输入到达前准备基于动作条件的未来内容。单潜变量提交机制支持频繁决策，可配置的准备策略覆盖一至八个动作。我们构建了匹配的多未来数据集，用于从同一状态训练不同的后续分支；共享历史的树状执行和融合提交机制使这些分支的准备更加高效。在单张 H100 上，我们的 5B 模型在准备八个未来分支时，能够以 16 fps 生成 480p 视频。在 ViZDoom 中，相对于原生阻塞式 SolarWM-FT 部署，完整的 ShowNow 部署将输入到显示的中位延迟从 620 ms 降至 208 ms。匹配策略实验将重启空帧比例从 1.56% 降至 0.09%（降低 94%），并提高了对动作变化的按时响应率。这些结果表明，细粒度提交和提前准备具有互补作用，同时也存在经过测量的视觉保真度与长程一致性权衡。ShowNow 将播放期间的计算转化为响应迅速的视觉交互。项目地址：https://github.com/showlab/ShowNow。",
+      "note_path": "2026-11-30/2611.34693-shownow-fine-grained-speculative-streaming-for-r.md"
+    },
+    {
+      "id": "2611.36334",
+      "date": "2026-11-26",
+      "topics": [
+        "World Models"
+      ],
+      "title": "BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving",
+      "abstract": "Closed-loop validation of autonomous driving requires surround-camera video streams that preserve 3D geometric coherence across overlapping views, remain visually stable over multi-minute rollouts, respond faithfully to counterfactual maneuvers, and run at real-time sensor rates. We present BoschDreams-7V, a controllable seven-camera world model that decouples physical state evolution from neural sensor synthesis. An explicit 3D simulator advances traffic dynamics and projects HDMap vectors and oriented 3D bounding boxes into each calibrated camera. This lets a 28-block causal Diffusion Transformer focus on photorealistic rendering over a sparse 7-edge (14-directed-edge) physical rig adjacency graph. A four-stage curriculum progresses from a bidirectional surround teacher and a block-causal student through few-step self-forcing distillation to Antiphon Forcing. This final stage combines a Layout-Aware Kernel Score (LAK) with role-decoupled writer and denoiser low-rank adapters and decoder vector-Jacobian memory backpropagation to resolve inter-role gradient conflict. Paired with exact in-place rotary position rebasing and compiled FP8 kernels, BoschDreams-7V delivers two operating points on a 600-scene surround benchmark. In the real-time 480p 1-step tier, it streams seven cameras synchronously at 10.85 FPS per camera (exceeding the 10 Hz camera clock) with 80.19 seven-view FVD, 7.02 m ego-trajectory ADE, and 119.53 late-window FVD (-68.0% vs. Stage III). In the high-fidelity 720p 4-step tier, it achieves 84.35 seven-view FVD (99.67 late-window FVD), 4.90 m ADE, and 380.50 cross-view LoFTR matches. As a stochastic flow-bridge fixer, it improves degraded 3D Gaussian Splatting renders by a mean of +1.26 dB PSNR (up to +2.12 dB) while reducing FID by 29.6% (up to 38.0%), FVD by 34.7% (up to 45.7%), and BEV feature distance (FBD) by 17.5% (up to 25.6%).",
+      "authors": [
+        "Chaokang Jiang",
+        "Yucai Bai",
+        "Peng Zhou",
+        "Frank Zhang"
+      ],
+      "url": "http://arxiv.org/abs/2611.36334v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "comment": "Technical Reports Homepage: https://jiangchaokang.github.io/boschdreams-7v-report",
+      "score": 76,
+      "priority": "skim",
+      "summary_cn": "Closed-loop validation of autonomous driving requires surround-camera video streams that preserve 3D geometric coherence across overlapping views, remain visually stable over multi-minute rollouts, respond faithfully to counterfactual maneuvers, and run at real-time sensor rates.",
+      "contribution_cn": "We present BoschDreams-7V, a controllable seven-camera world model that decouples physical state evolution from neural sensor synthesis.",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, video world model, closed-loop, driving, self-forcing, real-time",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2611.23226",
+      "date": "2026-11-26",
+      "topics": [
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "FastFrames: Video Generation at Interactive Latency",
+      "abstract": "Autoregressive video diffusion models generate frames based on new observations and inputs, making them a promising medium for interactive visual experiences. However, existing models are orders of magnitude too slow for fluid interaction. This paper introduces FastFrames, a family of fast autoregressive video diffusion models that achieves interactive latency without compromising quality. We profile the inference pipeline of state-of-the-art models and find that operations often treated as fixed implementation details, such as VAE decoding and KV cache updates, in fact account for over half of end-to-end inference latency. We challenge the assumption that these components are indispensable and replace them with lightweight alternatives. Our 1.3B variant runs at 36 ms per frame, or 28 responses per second (RPS), on a single B200 GPU while matching the generation quality of a state-of-the-art model that is nearly 8x slower. Our 14B variant runs at 45 ms per frame, or 22 RPS, on an 8x B200 GPU node and yields significantly better visual quality and realism. We show that FastFrames enables real-time interaction in applications such as camera-conditioned and physics-conditioned video generation.",
+      "authors": [
+        "Gene Chou",
+        "Guandao Yang",
+        "Fujun Luan",
+        "Lars Mescheder",
+        "Wei Dong",
+        "Stephan Richter",
+        "Vladlen Koltun"
+      ],
+      "url": "http://arxiv.org/abs/2611.23226v2",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project page: https://apple-aiml-research.github.io/ml-fastframes/",
+      "score": 76,
+      "priority": "skim",
+      "summary_cn": "Autoregressive video diffusion models generate frames based on new observations and inputs, making them a promising medium for interactive visual experiences.",
+      "contribution_cn": "This paper introduces FastFrames, a family of fast autoregressive video diffusion models that achieves interactive latency without compromising quality.",
+      "relevance_cn": "匹配研究线：efficient generation, video generation；关键词：interactive, autoregressive, real-time, cache, kv cache, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
     },
     {
       "id": "2611.34912",
@@ -96,14 +187,12 @@
       ],
       "comment": "Project page: https://livevae.github.io/ Code: https://github.com/MeiGen-AI/LiveVAE",
       "score": 74,
-      "priority": "must-read",
-      "summary_cn": "论文提出 LiveVAE，用因果窗口注意力替代视频 VAE 中计算开销较大的全局时空建模。作者通过有效感受野和扰动实验发现，视频 VAE 的编码与解码主要依赖局部空间邻域及当前和前序少量时间步，因此采用固定大小的时空因果窗口，并通过滚动 KV 缓存实现流式处理。LiveVAE 使用三阶段蒸馏流程：分别蒸馏编码器和解码器，再进行端到端联合微调，以保持原有 DiT 潜空间兼容性。实验表明，在 MiniMax-H3 和 Wan2.2 上，该方法显著降低编码、解码延迟和显存占用，并可从低分辨率训练直接扩展到 2160p 推理；结合算子融合、区域编译和带量化感知训练的 FP8，可进一步提升速度。生成任务质量总体接近官方 VAE，但在部分感知细节和 MiniMax-H3 的人体保真度、物理一致性指标上仍有差距。",
-      "contribution_cn": "1. 通过有效感受野分析和输入扰动实验，证明预训练视频 VAE 的编码与解码主要依赖局部空间和时间邻域。 2. 提出 LiveVAE，一种基于因果窗口注意力的流式视频编码器和解码器，以固定局部窗口降低计算量，并通过有界滚动 KV 缓存支持持续流式处理。 3. 提出三阶段渐进式蒸馏框架，在潜空间和像素空间对齐编码器、解码器，再通过联合微调保持与预训练 VAE 潜空间及现有 DiT 的兼容性。 4. 设计专用推理优化方案，包括注意力算子融合、区域级编译和带 QAT 的 FFN FP8 量化，进一步降低端到端延迟。 5. 在 MiniMax-H3 和 Wan2.2 上验证了编码、解码加速、显存降低、高分辨率外推及下游视频生成兼容性。",
-      "relevance_cn": "论文与研究重点高度相关。它直接面向实时视频生成、流式视频编辑和长视频生成中的 VAE 延迟瓶颈，同时覆盖编码和解码，而不仅是解码。因果窗口注意力使模型按视频块逐步处理，并将 KV 缓存限制在固定数量的历史潜帧内，适合因果、在线和流式视频系统。其局部注意力将计算复杂度从全空间注意力的高成本形式降为与窗口大小线性相关的 O(nTHW)，有利于高分辨率实时推理。虽然 LiveVAE 本身不是动作条件世界模型或视频生成器，但它可作为闭环模拟、交互式编辑和自回归视频生成系统中的低延迟视觉编码/解码组件；蒸馏、算子融合、稀疏局部注意力、KV 缓存复用和 FP8 QAT 也与实时生成加速方向直接对应。",
-      "limitations_cn": "论文明确指出，LiveVAE 仍存在感知质量差距，细节可能变得模糊，尤其在密集纹理、小文字、小脸部和快速运动等困难场景中表现不足。在 MiniMax-H3 上，VBench-2.0 的人体保真度和物理一致性低于官方解码器。作者还指出，该差距部分源于其潜空间由卷积式 VAE 学得，因此在不增加流式延迟的情况下改善感知重建和生成质量仍是未来工作。长视频实验中，Wan2.2 的 LiveVAE PSNR 比官方 VAE 低 1.4–2.2 dB；尽管 LiveVAE 的缓存不随视频时长增长，长序列质量与速度仍存在权衡。实验主要基于 MiniMax-H3 和 Wan2.2、内部训练数据及 NVIDIA H100，论文未充分说明在其他 VAE、硬件、数据分布和更长时长上的泛化能力。",
-      "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "尽管视频扩散模型变得更快且越来越适合流式处理，视频 VAE 仍是交互式生成和编辑流程中的主要延迟瓶颈。现有 VAE 及其加速方法主要依赖繁重的卷积或全帧注意力，而且大多只关注解码，导致面向流式条件生成和编辑的编码仍然代价高昂。这引出了一个自然问题：视频 VAE 的编码和解码是否真的需要全局时空建模？通过分析预训练视频 VAE 的有效感受野，我们发现，编码和解码一个图像块几乎完全依赖其空间和时间邻域。为利用这一显著的局部性，我们提出 LiveVAE：一种基于因果窗口注意力的流式编码器和解码器。该方法降低了逐帧计算量，同时使流式处理中的时间 KV 缓存保持有界。通过解耦的编码器/解码器蒸馏以及后续联合微调，LiveVAE 保留了预训练潜空间，因此可以直接替换原始 VAE。在 MiniMax-H3 上，与官方 VAE 相比，LiveVAE 的编码速度提升 5.2–6.2 倍，解码速度提升 3.0–3.3 倍，同时获得更高的 PSNR。结合专用推理基础设施后，LiveVAE 可将加速提升至 13.4 倍，并且几乎没有质量损失。代码和模型将会发布。",
-      "note_path": "2026-11-29/2611.34912-livevae-causal-window-attention-makes-efficient.md"
+      "priority": "skim",
+      "summary_cn": "While video diffusion models have grown faster and increasingly streamable, the video VAE remains a primary latency bottleneck across interactive generation and editing pipelines.",
+      "contribution_cn": "To exploit this strong locality, we introduce LiveVAE, a streaming encoder and decoder built on causal window attention, which cuts per frame compute while keeping the temporal KV cache bounded for streaming.",
+      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：interactive, streaming, acceleration, distillation, cache, kv cache",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
     },
     {
       "id": "2611.34907",
@@ -136,148 +225,35 @@
       "assessment_source": "heuristic"
     },
     {
-      "id": "2611.34056",
-      "date": "2026-11-25",
-      "topics": [
-        "Video Generation"
-      ],
-      "title": "Understanding Diffusion Acceleration: Methods, Trade-Offs, and Open Questions",
-      "abstract": "Diffusion and flow-based generative models support high-quality image, audio, and video synthesis. Sampling can require dozens to hundreds of denoiser evaluations, with each pass becoming more expensive as resolution, video length, or model size increases. This cost affects latency and energy use in interactive and edge applications. We examine four approaches to accelerating inference: distillation, consistency training, sampling methods, and denoiser design. We express training objectives, transition maps, and numerical updates in a common notation to compare changes to the learning target, the sampling trajectory, and the work performed within each denoiser pass. Published image and video benchmarks illustrate the quality--cost trade-offs of one- and few-step generation, the interaction between solvers and timestep schedules, the effect of feature caching, and the difference between first-frame latency and sustained streaming throughput. We close with open problems in visual-native architectures and post-compression distillation, solver-aware few-step training, and semantic trajectory alignment with factorized distribution matching.",
-      "authors": [
-        "Xiaofeng Mao",
-        "Fu-yun Wang",
-        "Le Zhuo",
-        "Zhengkai Jiang",
-        "Shaohao Rui",
-        "Weijie Ma"
-      ],
-      "url": "http://arxiv.org/abs/2611.34056v1",
-      "categories": [
-        "cs.CV"
-      ],
-      "comment": "",
-      "score": 74,
-      "priority": "skim",
-      "summary_cn": "Diffusion and flow-based generative models support high-quality image, audio, and video synthesis.",
-      "contribution_cn": "请快速查看方法图和主要实验表确认具体贡献。",
-      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：interactive, streaming, acceleration, few-step, distillation, video synthesis",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2611.33591",
-      "date": "2026-11-25",
-      "topics": [
-        "Video Generation"
-      ],
-      "title": "VivaWorld: Long-Horizon Video World Model With Compositional 3D Priors",
-      "abstract": "Long-horizon video generation is key to interactive world modeling, physical intelligence, and spatial reasoning, yet maintaining geometric consistency and accurate camera control remains challenging without 3D grounding. We introduce \\textbf{VivaWorld}, a framework for generating geometry- and view-consistent long videos from an image. We first construct a compositional hybrid 3D representation that combines reconstructed point clouds, which preserve observed scene geometry and appearance, with generated textured meshes, which provide complete object geometry across $360^\\circ$ novel views. We also introduce a connected-region filter removing inconsistent floating components for robust cross-view reconstruction and propose a hybrid camera embedding that combines global and object-anchored Plücker rays to capture both scene-level camera motion and camera-object relationships, and inject it together with the visual guidance into a video generation model via a control adapter. Extensive experiments show VivaWorld achieves state-of-the-art visual quality and camera control, while supporting controllable novel-view synthesis, long-horizon scene exploration, and physical AI. Project page is available at: https://research.nvidia.com/labs/sil/projects/vivaworld/",
-      "authors": [
-        "Ying Jiang",
-        "Donglai Xiang",
-        "Anita Hu",
-        "Masha Shugrina"
-      ],
-      "url": "http://arxiv.org/abs/2611.33591v1",
-      "categories": [
-        "cs.CV"
-      ],
-      "comment": "17 figures, 10 tables, 26 pages",
-      "score": 70,
-      "priority": "skim",
-      "summary_cn": "Long-horizon video generation is key to interactive world modeling, physical intelligence, and spatial reasoning, yet maintaining geometric consistency and accurate camera control remains challenging without 3D grounding.",
-      "contribution_cn": "We introduce \\textbf{VivaWorld}, a framework for generating geometry- and view-consistent long videos from an image.",
-      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video world model, interactive, long video, video generation",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2611.32820",
-      "date": "2026-11-24",
-      "topics": [
-        "Efficient Video Diffusion"
-      ],
-      "title": "Residual Guidance for Real-Time Interactive Video Generation",
-      "abstract": "Real-time interactive video generation allows users to change the prompt during generation to steer the evolving video. However, existing streaming models, which generate videos chunk by chunk, often keep following the previous prompt after a switch. We trace this failure to context inertia, where the previous chunk acts as a strong prior that suppresses the new prompt. Furthermore, we find that this inertia persists even when the cache retains only the previous chunk, yet discarding the context breaks visual continuity, which limits approaches that edit the cache. Rather than editing the cache, we propose Residual Guidance (RG), a simple, training-free method that counteracts context inertia with a correction measured outside the cache. Specifically, RG denoises the re-noised previous chunk once under the new prompt without the cache and adds the resulting residual to the early denoising steps of the next chunk, where its content is largely decided and the new prompt is most suppressed. Across settings ranging from a single switch to long multi-switch generation, RG substantially improves prompt switching capability on existing streaming models, including those with dedicated switching mechanisms, while largely retaining visual quality. As it requires no training or per-model tuning and adds only one forward pass per chunk, RG can be easily integrated into existing real-time video generation pipelines.",
-      "authors": [
-        "NaHyeon Park",
-        "Kyeong-Hwan Moon",
-        "Youjin Jeon",
-        "Hyunjung Shim"
-      ],
-      "url": "http://arxiv.org/abs/2611.32820v1",
-      "categories": [
-        "cs.MM",
-        "cs.AI",
-        "cs.CV"
-      ],
-      "comment": "Project page: https://residual-guidance.github.io",
-      "score": 68,
-      "priority": "skim",
-      "summary_cn": "Real-time interactive video generation allows users to change the prompt during generation to steer the evolving video.",
-      "contribution_cn": "Rather than editing the cache, we propose Residual Guidance (RG), a simple, training-free method that counteracts context inertia with a correction measured outside the cache.",
-      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：interactive, streaming, real-time, cache, video generation",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2611.32665",
-      "date": "2026-11-24",
+      "id": "2611.35487",
+      "date": "2026-11-26",
       "topics": [
         "World Models"
       ],
-      "title": "DiffGR00T: Execution-Aware Differentiable Training for Humanoid Whole-Body Vision-Language-Action Models",
-      "abstract": "Vision-language-action (VLA) models have achieved strong results in arm-centric manipulation, yet humanoid whole-body control (WBC) requires dynamic balance and tightly coupled full-body coordination. Existing hierarchical humanoid VLAs typically decouple motion generation from physical execution, leaving tracking and balance errors unable to directly optimize the VLA generator. We propose DiffGR00T, an end-to-end differentiable training framework that couples GR00T N1.7 with SONIC, a pretrained whole-body behavior foundation model. To enable execution-aware differentiable training, we replace the non-differentiable simulator with a learned, action-conditioned world model, allowing multi-step body-execution losses to backpropagate through the frozen whole-body controller and the flow-matching sampler directly into the VLA action head. On four HumanoidArena simulation tasks, DiffGR00T improves average task success by 12.5 percentage points over the supervised base VLA (59.2% to 71.7%), demonstrating that execution-aware gradients effectively align high-level motion generation with closed-loop whole-body dynamics.",
+      "title": "APLaW-V2X: Asynchronous Persistent Latent Worlds for Cooperative Generative Planning",
+      "abstract": "Roadside observations provide complementary information for autonomous driving, yet communication delays may cause valuable evidence to arrive after the observed scene has changed. This raises two key questions: whether delayed roadside information can still benefit current planning and how to efficiently communicate planning-relevant information under limited bandwidth. To address these challenges, we propose APLaW-V2X, a cooperative planning framework built upon a persistent shared latent world. First, we maintain recurrent world states that continuously accumulate historical observations and introduce Source-Time Replay to assimilate delayed roadside evidence at its original capture time, propagating historical corrections to the current planning state. Second, we develop Planning-Oriented Communication (POC), which extracts compact Latent State Tokens (LSTs) from persistent roadside memory to reduce communication overhead while preserving information essential for trajectory planning. The resulting world representation supports trajectory generation and is further enhanced by action-conditioned future prediction. Extensive experiments on DAIR-V2X-Seq demonstrate that APLaW-V2X achieves 90.91 PDMS and 0.83 m average L2 error with only 1,057-byte roadside messages. Comprehensive ablations further validate the effectiveness of persistent world modeling and planning-oriented latent state communication.",
       "authors": [
-        "Sichen Wu",
-        "Qian Sun",
-        "Mengfan Liu",
-        "Weikai Qin",
-        "Bike Zhu",
-        "Hesheng Wang"
+        "Zhiguo Zhao",
+        "Siyi Yan",
+        "Peitong Wu",
+        "Xiaoxi Hu",
+        "Kun Chen",
+        "Cong Zhao",
+        "Cairong Zhao",
+        "Yuchuan Du",
+        "Yuxiong Ji"
       ],
-      "url": "http://arxiv.org/abs/2611.32665v2",
-      "categories": [
-        "cs.RO"
-      ],
-      "comment": "14 pages, 6 figures, 8 tables. Conference preprint. Corresponding author: Hesheng Wang",
-      "score": 67,
-      "priority": "skim",
-      "summary_cn": "Vision-language-action (VLA) models have achieved strong results in arm-centric manipulation, yet humanoid whole-body control (WBC) requires dynamic balance and tightly coupled full-body coordination.",
-      "contribution_cn": "We propose DiffGR00T, an end-to-end differentiable training framework that couples GR00T N1.7 with SONIC, a pretrained whole-body behavior foundation model.",
-      "relevance_cn": "匹配研究线：world model；关键词：world model, action-conditioned, closed-loop, simulation",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2611.32654",
-      "date": "2026-11-24",
-      "topics": [
-        "World Models"
-      ],
-      "title": "DexWAC: A Unified World-Actor-Critic Model for Dexterous Robot Manipulation",
-      "abstract": "Robot demonstrations provide more than actions to imitate: they reveal how actions change the world and how those changes contribute to task success. Recent world-action models (WAMs) extend vision-language-action (VLA) models with the first signal by jointly predicting actions and future observations, yet this predictive ability serves only as an auxiliary loss for policy learning. Meanwhile, most policy improvement methods learn dynamics and values in separate models, increasing training overhead and limiting representation sharing between these complementary objectives. We introduce DexWAC, a unified world-actor-critic model that jointly learns an actor, an action-conditioned world model, and a bootstrapped critic in a single robot pretraining stage. Our key insight is that visual prediction encourages control-relevant features, while value supervision promotes task-relevant representations; together, they shape a representation suited to policy learning. Built on an image-editing backbone, DexWAC predicts, for each action chunk, the visual latent and proprioception at its endpoint together with its reward and continuation, so the world model alone efficiently yields complete imagined transitions without generating intermediate video frames. After adapting the world model and critic on real rollouts, we improve the pretrained actor through either PPO on imagined rollouts or critic-guided best-of-$N$ selection. DexWAC surpasses the large-scale pretrained VLA and WAM baselines in simulation and achieves 75% average success on two real-world tasks, compared with 45% for $π_{0.5}$. Its world model is more accurate and faster than video-based baselines, and ablations confirm that learning dynamics and value together improves the policy.",
-      "authors": [
-        "Hongjia Liu",
-        "Dacheng Zhou",
-        "Minghao Fu",
-        "Chuanjun Guo",
-        "Tianze Wang",
-        "Qingtao Liu",
-        "He Wang",
-        "Li Yi"
-      ],
-      "url": "http://arxiv.org/abs/2611.32654v1",
+      "url": "http://arxiv.org/abs/2611.35487v1",
       "categories": [
         "cs.RO",
-        "cs.AI"
+        "cs.CV"
       ],
       "comment": "",
-      "score": 62,
+      "score": 66,
       "priority": "skim",
-      "summary_cn": "Robot demonstrations provide more than actions to imitate: they reveal how actions change the world and how those changes contribute to task success.",
-      "contribution_cn": "We introduce DexWAC, a unified world-actor-critic model that jointly learns an actor, an action-conditioned world model, and a bootstrapped critic in a single robot pretraining stage.",
-      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, action-conditioned, simulation, efficient",
+      "summary_cn": "Roadside observations provide complementary information for autonomous driving, yet communication delays may cause valuable evidence to arrive after the observed scene has changed.",
+      "contribution_cn": "To address these challenges, we propose APLaW-V2X, a cooperative planning framework built upon a persistent shared latent world.",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, action-conditioned, driving, efficient",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     },
@@ -305,6 +281,35 @@
       "summary_cn": "Camera-controlled video generation re-renders a video along a target camera trajectory, yet moving the camera around an object, the most natural way to change the viewpoint of an object-centric scene, remains difficult.",
       "contribution_cn": "We present AnyCam, a method that represents the camera with an anchor object in the scene: we reconstruct it in 3D and render it along the target trajectory, a camera signal that is scale-aware, view-complete and easy to specify relative to the object.",
       "relevance_cn": "匹配研究线：video generation, efficient generation；关键词：streaming, few-step, video generation, video diffusion",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2611.34130",
+      "date": "2026-11-25",
+      "topics": [
+        "World Models"
+      ],
+      "title": "WorldPhy: Benchmarking Fine-Grained Physical Plausibility of World Models in Robotics",
+      "abstract": "World models are increasingly used in robotics to improve the performance of embodied models. Compared with general-purpose video generation, robotics places more stringent requirements on world models. Generated videos must satisfy fine-grained physical constraints on robot motion and object interactions. However, existing world model benchmarks can overlook robotics specific physical details and struggle to assess them accurately. To address this problem, we introduce WorldPhy, a world model benchmark for accurate, fine-grained evaluation of physical plausibility in robotics. Our benchmark contains 300 tasks, each consisting of an initial-frame image and a task instruction, covering diverse robotics scenes, task categories, viewpoints, and robot configurations. We further collect over 12K high-quality human annotations, and use them to train WorldPhyReward to accurately provide scores and reasons across six fine-grained physical dimensions and an instruction-following dimension. Comparisons with general VLMs and existing reward models show that WorldPhyReward better aligns with human ratings. We system- atically evaluate 13 frontier open and closed-source world models. The results reveal that current world models struggle to consistently maintain fine-grained physical plausibility across different robotics scenarios. Our code is available at https://github.com/chuziyuan139/ WorldPhy.",
+      "authors": [
+        "Ziyuan Chu",
+        "Mingzhi Zheng",
+        "Kaiyue Zhang",
+        "Jinan Zhang",
+        "Linchao Zhu"
+      ],
+      "url": "http://arxiv.org/abs/2611.34130v1",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "comment": "",
+      "score": 62,
+      "priority": "skim",
+      "summary_cn": "World models are increasingly used in robotics to improve the performance of embodied models.",
+      "contribution_cn": "To address this problem, we introduce WorldPhy, a world model benchmark for accurate, fine-grained evaluation of physical plausibility in robotics.",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, embodied, video generation",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     }
