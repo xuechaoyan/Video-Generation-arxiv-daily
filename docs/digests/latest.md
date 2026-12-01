@@ -1,6 +1,6 @@
 # Generation Research Daily Digest
 
-> 生成时间：2026-11-30T04:35:51+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
+> 生成时间：2026-12-01T00:26:22+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
 > 精读只保留短目录；详细笔记按日期放在 [docs/notes](../notes/index.md)。
 
 ## 优先精读
@@ -10,72 +10,72 @@
 - **评分**：80/100
 - **作者**：Yingwei Song, Tony Zhu, Kelly Peng et al.
 - **方向**：Video Generation, World Models, Autoregressive and Streaming Video
-- **一句话**：论文针对流式长视频扩散中的KV缓存注意力瓶颈，提出ZenAttention。该方法将完成的视频块一次性写入NVFP4缓存，并直接以4位计算注意力；为抑制量化误差的累积反馈，采用均值—残差分解、缩放校正、Jensen偏差校正和抖动舍入；为保护最新帧中的高敏感时序复制模式，将最新缓存帧置于8位层，并与较旧的4位层共享在线softmax。实验覆盖8个1.3B–5…
-- **精读笔记**：[打开笔记](../notes/2026-11-30/2611.35314-zenattention-4-bit-attention-directly-on-a-quant.md)
+- **一句话**：论文研究流式长视频扩散中的低比特KV缓存注意力问题。作者指出，直接使用FP4注意力会因量化误差偏置以及缓存反馈而累积画质损失，且最新缓存帧对分数精度尤其敏感。ZenAttention将缓存一次性写入NVFP4格式，使用闭式偏差校正修复FP4分数和权重误差，并对最新缓存帧保留8 bit精度，在同一个在线softmax中融合4 bit和8 bit注意力。针对8…
+- **精读笔记**：[打开笔记](../notes/2026-12-01/2611.35314-zenattention-4-bit-attention-directly-on-a-quant.md)
 
-### 2. [WorldInteract: Controllable Streaming Video Generation for Multi-Material Interactions](http://arxiv.org/abs/2611.34730v1)
-
-- **评分**：77/100
-- **作者**：Ahmed Hatem, Caoliwen Wang, Robert Hoang et al.
-- **方向**：World Models, Autoregressive and Streaming Video
-- **一句话**：WorldInteract 面向具有多种材料的交互式物理世界，提出一种可控流式视频生成方法。其核心是将材料行为与接触响应解耦：生成器从无物体间接触的视频中学习不同材料在速度变化后的运动方式，物理控制器则根据视觉估计的质量、恢复系数、深度和目标跟踪结果预测碰撞，并通过统一的速度增量接口向生成器提供接触冲量。方法采用三阶段训练：在 3 万个涵盖 22 类材料的…
-- **精读笔记**：[打开笔记](../notes/2026-11-30/2611.34730-worldinteract-controllable-streaming-video-gener.md)
-
-### 3. [ShowNow: Fine-Grained Speculative Streaming for Responsive World Models](http://arxiv.org/abs/2611.34693v1)
-
-- **评分**：76/100
-- **作者**：Yiren Song, Guian Fang, Mike Zheng Shou
-- **方向**：World Models
-- **一句话**：论文提出 ShowNow，用于解决交互式世界模型中视频虽能实时生成、但用户操作响应滞后的问题。系统采用单潜变量、细粒度的 prepare–select–commit 流程，在播放期间提前生成多个动作条件未来，并在输入到达时选择对应分支。作者构建了匹配的 ViZDoom 多未来数据集，结合因果蒸馏、自回归训练、共享历史树注意力、缓存复用和融合提交，在单张 H…
-- **精读笔记**：[打开笔记](../notes/2026-11-30/2611.34693-shownow-fine-grained-speculative-streaming-for-r.md)
-
-## 快速浏览
-
-### 1. [BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving](http://arxiv.org/abs/2611.36334v1)
+### 2. [BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving](http://arxiv.org/abs/2611.36334v1)
 
 - **评分**：76/100
 - **作者**：Chaokang Jiang, Yucai Bai, Peng Zhou et al.
 - **方向**：World Models
-- **一句话**：Closed-loop validation of autonomous driving requires surround-camera video streams that preserve 3D geometric coherence across overlapping views, remain visually stable over mult…
+- **一句话**：本文提出 BoschDreams-7V，一个面向自动驾驶闭环验证的七摄像头环视视频世界模型。系统由显式三维交通状态模拟器提供HDMap和三维目标框布局，由因果扩散Transformer负责外观合成，从而将几何与视觉生成解耦。模型采用稀疏物理相机邻接注意力、四阶段训练课程、少步自强制蒸馏，以及通过LAK、双角色LoRA和记忆VJP实现的Antiphon Fo…
+- **精读笔记**：[打开笔记](../notes/2026-12-01/2611.36334-boschdreams-7v-controllable-surround-view-video.md)
 
-### 2. [FastFrames: Video Generation at Interactive Latency](http://arxiv.org/abs/2611.23226v2)
+### 3. [FastFrames: Video Generation at Interactive Latency](http://arxiv.org/abs/2611.23226v2)
 
 - **评分**：76/100
 - **作者**：Gene Chou, Guandao Yang, Fujun Luan et al.
 - **方向**：Autoregressive and Streaming Video
-- **一句话**：Autoregressive video diffusion models generate frames based on new observations and inputs, making them a promising medium for interactive visual experiences.
+- **一句话**：本文研究如何将自回归视频扩散模型的端到端单帧响应延迟降低到交互式范围。作者对现有模型进行延迟剖析，发现 VAE 解码和 KV 缓存更新等非去噪组件是主要瓶颈，而非扩散采样本身。FastFrames 用基于 ConvNeXt 的轻量级像素解码器替代 VAE，用专门的轻量网络修复 KV 缓存，并结合持久化缓存、分段注意力、CUDA Graph、融合算子和上下文…
+- **精读笔记**：[打开笔记](../notes/2026-12-01/2611.23226-fastframes-video-generation-at-interactive-laten.md)
 
-### 3. [LiveVAE: Causal Window Attention Makes Efficient Streaming Video VAE](http://arxiv.org/abs/2611.34912v1)
+## 快速浏览
 
-- **评分**：74/100
-- **作者**：Jiachen An, Sijie Zhao, Le Li et al.
-- **方向**：Video Generation
-- **一句话**：While video diffusion models have grown faster and increasingly streamable, the video VAE remains a primary latency bottleneck across interactive generation and editing pipelines.
+### 1. [Collaborative Forcing: eRank-Guided Burst Scheduling for Autoregressive Video Generation](http://arxiv.org/abs/2611.37541v1)
 
-### 4. [Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation](http://arxiv.org/abs/2611.34907v1)
+- **评分**：72/100
+- **作者**：Zirui Lang, Xijun Wang, Wenbiao Zhao et al.
+- **方向**：Autoregressive and Streaming Video
+- **一句话**：Collaborative Forcing is a training-free framework that coordinates a smaller Draft and a larger Target for autoregressive video generation.
 
-- **评分**：74/100
-- **作者**：Shaoteng Liu, Shuai Yang, Wei Huang et al.
-- **方向**：Autoregressive and Streaming Video, Efficient Video Diffusion
-- **一句话**：Real-time autoregressive video generators stream minutes of video and accept new prompts on the fly, but struggle to keep people, objects, and places consistent over a long intera…
+### 2. [Draft Forcing: Target-guided Speculative Drafting and Learned Verifier for Autoregressive Video Generation](http://arxiv.org/abs/2611.30328v2)
 
-### 5. [APLaW-V2X: Asynchronous Persistent Latent Worlds for Cooperative Generative Planning](http://arxiv.org/abs/2611.35487v1)
+- **评分**：70/100
+- **作者**：Chenkai Xu, Yuji Ren, Zihui Liu et al.
+- **方向**：Autoregressive and Streaming Video
+- **一句话**：Autoregressive video diffusion models enable streaming synthesis chunk by chunk, yet invoking the large model for every chunk remains costly.
+
+### 3. [FANE: Function-Aligned Neural Engine for Rule-Consistent Video Game Simulation](http://arxiv.org/abs/2611.37049v1)
+
+- **评分**：68/100
+- **作者**：Ziyuan Zhao, Yuxuan Wu, Gus Xia
+- **方向**：Video Generation, World Models
+- **一句话**：Current video generation models can produce high-quality, game-style videos from text prompts.
+
+### 4. [APLaW-V2X: Asynchronous Persistent Latent Worlds for Cooperative Generative Planning](http://arxiv.org/abs/2611.35487v1)
 
 - **评分**：66/100
 - **作者**：Zhiguo Zhao, Siyi Yan, Peitong Wu et al.
 - **方向**：World Models
 - **一句话**：Roadside observations provide complementary information for autonomous driving, yet communication delays may cause valuable evidence to arrive after the observed scene has changed.
 
-### 6. [AnyCam: Anything Can Represent Camera for Video Generation](http://arxiv.org/abs/2611.34944v1)
+### 5. [World-R0: A Unified Representation for World Modeling](http://arxiv.org/abs/2611.37003v1)
 
-- **评分**：62/100
-- **作者**：Weijie Lyu, Zhixin Shu, Yuntian Ke et al.
-- **方向**：Video Generation
-- **一句话**：Camera-controlled video generation re-renders a video along a target camera trajectory, yet moving the camera around an object, the most natural way to change the viewpoint of an…
-
-### 7. [WorldPhy: Benchmarking Fine-Grained Physical Plausibility of World Models in Robotics](http://arxiv.org/abs/2611.34130v1)
-
-- **评分**：62/100
-- **作者**：Ziyuan Chu, Mingzhi Zheng, Kaiyue Zhang et al.
+- **评分**：61/100
+- **作者**：Yifeng Shi, Mingwei Xing, Xinliang Wang et al.
 - **方向**：World Models
-- **一句话**：World models are increasingly used in robotics to improve the performance of embodied models.
+- **一句话**：World models support video generation, action generation, and 3D scene generation, but these tasks often rely on different visual representations.
+
+### 6. [ZETA: Towards Real-time AGI in the Frontier AAA Game with Zeroth Embodied Task Agent](http://arxiv.org/abs/2611.36517v1)
+
+- **评分**：60/100
+- **作者**：Jiahao Lu, Shicheng Fang, Jiajun Chen et al.
+- **方向**：World Models
+- **一句话**：Frontier AAA games provide a challenging testbed for artificial general intelligence (AGI), requiring agents to master diverse skills, interact with dynamic environments in real t…
+
+### 7. [Conformal Cache: Reliable Proxy-Discrepancy Caching for Fast Generative Inference](http://arxiv.org/abs/2611.37574v1)
+
+- **评分**：60/100
+- **作者**：Wenxiao Wu, Yukang Feng, Yachen Gao et al.
+- **方向**：Video Generation
+- **一句话**：While diffusion and flow-based generative models have achieved impressive performance in high-fidelity image and video synthesis, this capability comes at the cost of substantial…
