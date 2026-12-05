@@ -1,6 +1,6 @@
 # Generation Research Daily Digest
 
-> 生成时间：2026-12-04T19:56:20+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
+> 生成时间：2026-12-05T04:47:39+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
 > 精读只保留短目录；详细笔记按日期放在 [docs/notes](../notes/index.md)。
 
 ## 优先精读
@@ -18,16 +18,16 @@
 - **评分**：82/100
 - **作者**：Haoyu Wu, Weiyang Jin, Sijin Chen et al.
 - **方向**：Video Generation, Autoregressive and Streaming Video, Efficient Video Diffusion
-- **一句话**：论文研究不依赖双向视频预训练的原生自回归视频扩散模型。作者首先通过相机环绕实验表明，自回归训练比双向训练更能泛化到未见起始视角，并能在长时 rollout 中保持几何结构和运动一致性。随后提出由梯度解耦教师强制预训练和因果分数蒸馏组成的完整流程：前者使用独立 KV-cache 写入器分离历史编码与噪声帧去噪，并通过 Decoupled Muon 平衡两类梯…
-- **精读笔记**：[打开笔记](../notes/2026-12-04/2612.04334-native-autoregressive-few-step-video-diffusion-m.md)
+- **一句话**：论文提出一种不依赖双向视频预训练的原生自回归视频扩散框架。作者首先通过梯度解耦教师强制训练，使用解耦 Muon 优化器和独立 KV 缓存写入器缓解上下文编码与噪声帧去噪之间的梯度冲突；随后提出因果分数蒸馏，使多步因果模型能够直接蒸馏为少步生成器。实验表明，该方法在 UCF-101 和 VBench 上具有更好的生成质量、长时序一致性和推理效率，并扩展到 2…
+- **精读笔记**：[打开笔记](../notes/2026-12-05/2612.04334-native-autoregressive-few-step-video-diffusion-m.md)
 
 ### 3. [Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours](http://arxiv.org/abs/2612.06312v1)
 
 - **评分**：76/100
 - **作者**：Jerry Xiong, Ying Shen, Ismini Lourentzou
 - **方向**：Video Generation, World Models, Autoregressive and Streaming Video
-- **一句话**：本文提出 WDDQ（World Diffusion Done Quick），一种面向 Minecraft 动作条件世界模型的高效从零训练方案。该方案使用具有 4 倍时间压缩、32 倍空间压缩和 32 个潜变量通道的高压缩视频自编码器，并通过因果像素扩散解码器恢复高保真细节。世界模型由因果掩码预测器和仅进行空间建模的下一帧扩散器组成：预测器根据历史潜变量和动…
-- **精读笔记**：[打开笔记](../notes/2026-12-04/2612.06312-training-expressive-video-diffusion-world-models.md)
+- **一句话**：本文提出 WDDQ，一种面向 Minecraft 的高效视频扩散世界模型训练方案。模型使用高压缩视频自编码器将视频映射到潜空间，再由因果扩散解码器恢复高保真像素；世界模型则采用带动作条件的掩码时序预测器和基于预测结果的空间扩散器，以降低训练和推理成本。WDDQ 在单个 GH200 GPU 上从零训练不到 40 小时，在 640×360 分辨率下取得 63.…
+- **精读笔记**：[打开笔记](../notes/2026-12-05/2612.06312-training-expressive-video-diffusion-world-models.md)
 
 ## 快速浏览
 
