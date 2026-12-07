@@ -1,0 +1,334 @@
+{
+  "generated_at": "2026-12-07T04:44:32+00:00",
+  "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
+  "papers": [
+    {
+      "id": "2612.05524",
+      "date": "2026-12-03",
+      "topics": [
+        "World Models",
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
+      "abstract": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation methods such as AnyFlow still suffer from diversity loss. We attribute this to insufficient guidance within large transitions and the application of trajectory and distribution supervision to different states. To address these limitations, we introduce AnyFlow 2.0, a single-stage diffusion distillation framework trained with distributional trajectory regression (DTR). The key idea of DTR is that trajectory and distribution supervision complement each other when applied to the same on-policy student states. Specifically, we continuously parameterize the student's output trajectory within each large transition and jointly apply trajectory and distribution supervision to the same intermediate states along this trajectory. By narrowing the gap between student and teacher state distributions, DTR enables more accurate teacher velocity feedback and yields more stable generation than pure velocity regression. We further introduce a parameterized fake score to mitigate distribution mixing in standard fake-score estimation, providing more accurate distributional supervision. Experiments demonstrate the benefits of joint supervision in AnyFlow 2.0, which outperforms pure trajectory-based and distribution-based methods as well as prior joint distillation baselines, achieving state-of-the-art data-free distillation across text-to-image, text-to-video, and omnimodal diffusion models ranging from 5.6B to 33B parameters. When extended to autoregressive video diffusion post-training, AnyFlow 2.0 demonstrates superior trajectory initialization in video world models and streaming generative rendering.",
+      "authors": [
+        "Yuchao Gu",
+        "Guian Fang",
+        "Yiren Song",
+        "Junyi Wu",
+        "Lan Chen",
+        "Jingyu Xin",
+        "Yuxin Jiang",
+        "Guanqi Zhan",
+        "Liming Lu",
+        "Junyu Chen",
+        "Wenhang Ge",
+        "Qi Mao",
+        "Yixuan Ye",
+        "Dongyue Lu",
+        "Junchao Huang",
+        "Mike Zheng Shou",
+        "Song Han",
+        "Han Cai"
+      ],
+      "url": "http://arxiv.org/abs/2612.05524v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project page at https://nvlabs.github.io/AnyFlow/2.0",
+      "score": 83,
+      "priority": "must-read",
+      "summary_cn": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models.",
+      "contribution_cn": "To address these limitations, we introduce AnyFlow 2.0, a single-stage diffusion distillation framework trained with distributional trajectory regression (DTR).",
+      "relevance_cn": "匹配研究线：world model, streaming video；关键词：world model, video world model, autoregressive, streaming, few-step, distillation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.07009",
+      "date": "2026-12-04",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Being Before Seeing: Persistent Video Worlds on Geometric Scaffolds",
+      "abstract": "Interactive video worlds for self-driving, embodied AI, and entertainment require controllable navigation, persistent appearance, and dynamic environments that respond to actions and simulation. Existing camera-conditioned causal, few-step video models often drift from commanded trajectories, especially during turns, mislocalize memory inferred from generated frames, and render inconsistent revisits. Onto grounds its causal, few-step renderer in an explicit 3D scaffold established before rendering: it conditions on scaffold depth to follow commanded cameras, stores generated appearance in memory attached to the scene and moving objects, and retrieves this memory on revisits and during object motion. The scaffold also provides a common interface for user actions, physics simulation, and game logic, enabling shared exploration and editing, dynamic objects with persistent appearance, programmable gameplay, and simulations of fluids, fire, and smoke. Across our experiments, Onto precisely tracks commanded cameras, renders consistent revisits, and shows little image-quality degradation, outperforming the causal few-step video world models we evaluate and baselines that place memory with the same scaffold. The same simulated robot trajectory can be rendered under different prompts, offering a route to visual data generation for embodied AI. Scaffolds can be authored from a single photo or text prompt via coding agents, or imported from real-world captures and game engines. We introduce Scene Harness, an optional outdoor authoring tool that encapsulates construction at every level behind semantic parameters set by a lightweight LLM. It builds a 500,m tile in under five minutes on average at low per-tile cost, spanning cities, towns, villages, and natural landscapes in ancient, modern, and futuristic settings.",
+      "authors": [
+        "Yi-Hua Huang",
+        "Peter Hedman",
+        "Tuotuo Li",
+        "Ziyi Yang",
+        "Jan-Michael Frahm",
+        "Johannes Kopf",
+        "Xiaojuan Qi"
+      ],
+      "url": "http://arxiv.org/abs/2612.07009v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project Page: https://yihua7.github.io/OnTo-website/",
+      "score": 78,
+      "priority": "must-read",
+      "summary_cn": "论文提出 Onto，一个“先存在、后呈现”的持久视频世界模型。它在生成视频前固定显式三维支架，用支架深度控制相机运动，并将生成的 VAE 特征写入由支架体素寻址的空间记忆，在重新访问或物体移动时读取这些特征。基于 Wan2.2-TI2V-5B，模型采用因果少步扩散、短上下文和两次函数评估，实现流式生成。实验表明，Onto 在相机跟踪、回访一致性、环路闭合和整体视频质量方面优于多种基线，并能在单张 A100 上约以 6 帧/秒运行；在20分钟校园行走测试中也保持较好的回访质量。显式世界状态进一步支持场景编辑、多人共享、物理仿真、游戏、机器人交互和动态物体。论文还提出 Scene Harness，通过分层确定性几何函数和轻量级 LLM，在约四分钟内生成500米场景。",
+      "contribution_cn": "1. 提出一种在视频生成前建立持久三维世界的几何优先框架，使同一支架同时负责视图控制和空间记忆寻址。 2. 提出支架寻址的特征记忆：将因果少步渲染器生成的特征写入体素表面，并在后续视图中读取，以提升长时程回访一致性。 3. 设计结合支架深度、相对 Plücker 射线和可见记忆特征的 DiT 渲染器，以及面向八帧潜变量块、最多使用三个历史块和两次函数评估的流式生成方案。 4. 展示显式三维世界状态在编辑、多人共享探索、物理仿真、游戏、机器人任务、动态物体及流体、火焰和烟雾等效果中的应用。 5. 提出 Scene Harness，通过多层次、确定性的场景函数和轻量级 LLM 快速构建大规模场景，并验证其可从多种几何来源生成可导航世界。",
+      "relevance_cn": "论文与研究重点高度相关。它直接研究因果、流式、长时程视频世界生成，并通过短 KV 上下文、少步扩散和支架寻址记忆解决长视频中的遗忘、轨迹漂移和回访不一致问题。显式支架、物理仿真接口和动作驱动的几何更新使其适用于动作条件视觉世界模型、闭环模拟、具身智能训练与评估。其两步去噪、KV 缓存复用式短上下文和约6帧/秒的单 GPU吞吐也与实时生成、蒸馏和缓存复用方向直接相关。通过在同一机器人轨迹上改变提示词生成不同视觉外观，论文还展示了面向具身智能的可控视觉数据生成潜力。",
+      "limitations_cn": "论文明确指出，特征记忆可能抑制波浪等动态纹理，使水面运动变得平静；目前可通过不存储这类纹理、重新生成纹理，或使用动态几何纹理驱动运动来缓解。模型还依赖预先提供且质量足够的三维支架、深度渲染和记忆写入规则；场景支架不准确或动态几何未被正确建模时，效果可能受限。Scene Harness 的场景构建质量依赖分层函数、语义参数和 LLM，论文仅在有限提示和评审设置下进行评估。论文未明确说明在更复杂、更长时间或更广泛动作分布下的性能上限，也未明确说明完全摆脱人工记忆写入规则所需的方案。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "面向自动驾驶、具身智能和娱乐的交互式视频世界，需要可控导航、持久外观，以及能够响应动作和仿真的动态环境。现有以相机为条件的因果少步视频模型通常会偏离指定的相机轨迹，尤其是在转弯时；它们还会错误定位从生成帧中推断出的记忆，并在重新访问场景时渲染出不一致的结果。Onto 在渲染前建立显式的三维支架，并以此为基础构建因果少步渲染器：模型以支架深度为条件来遵循相机控制，将生成的外观存储在附着于场景和运动物体的记忆中，并在重新访问场景和物体运动时检索这些记忆。该支架还为用户动作、物理仿真和游戏逻辑提供统一接口，从而支持共享探索与编辑、具有持久外观的动态物体、可编程游戏，以及流体、火焰和烟雾仿真。在各项实验中，Onto 能够精确跟踪相机控制，渲染一致的重新访问结果，并且图像质量几乎不发生下降；它优于我们评测的因果少步视频世界模型，以及使用相同支架但将记忆置于其他位置的基线方法。同一条仿真机器人轨迹可以在不同提示词下进行渲染，为具身智能的视觉数据生成提供了一条途径。支架可以通过编码代理从单张照片或文本提示创建，也可以从真实世界采集结果和游戏引擎导入。我们还引入了可选的户外场景创建工具 Scene Harness，它通过轻量级大语言模型设定的语义参数，将各层级的场景构建封装起来。该工具平均可在五分钟内、以较低的单瓦片计算成本构建一个500米瓦片，覆盖古代、现代和未来风格的城市、城镇、村庄及自然景观。",
+      "note_path": "2026-12-07/2612.07009-being-before-seeing-persistent-video-worlds-on-g.md"
+    },
+    {
+      "id": "2612.06312",
+      "date": "2026-12-03",
+      "topics": [
+        "Video Generation",
+        "World Models",
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours",
+      "abstract": "Autoregressive video diffusion has emerged as a promising approach for training expressive world models which can simulate complex interactions in dynamic environments. However, existing video diffusion models are typically highly expensive to train, which can often limit open-source research to fine-tuning of existing models or inference-time approaches with limited flexibility. In this work, we introduce WDDQ, a computationally efficient training recipe for a world model for Minecraft. In particular, we develop an autoencoder with a highly compressed latent space, a high-fidelity causal diffusion decoder, and a world model architecture combining an efficient masked predictor with a diffusion model that generates latent frames conditional on predictor outputs. Using this recipe, we train a world model that outperforms existing open-source models while training from scratch using less than 50 GPU hours. Unlike prior work, we accomplish this without distilling pretrained visual encoders, overfitting on specific scenes, or leveraging privileged information about 3D positions or geometry",
+      "authors": [
+        "Jerry Xiong",
+        "Ying Shen",
+        "Ismini Lourentzou"
+      ],
+      "url": "http://arxiv.org/abs/2612.06312v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "comment": "Project page: http://plan-lab.github.io/wddq",
+      "score": 76,
+      "priority": "must-read",
+      "summary_cn": "本文提出 WDDQ（World Diffusion Done Quick），一种在单个 GH200 GPU 上不到 50 小时内从零训练 Minecraft 视频扩散世界模型的方法。该方法使用高压缩视频潜空间、高保真的因果像素扩散解码器，以及由掩码时序预测器和预测条件扩散器组成的可分离世界模型架构。预测器负责根据历史视频和动作预测下一潜在帧，扩散器则对其进行空间细化。通过 4 倍时间压缩、32 倍空间压缩、掩码训练和高效时空混合模块，WDDQ 在 640×360 分辨率下实现了较好的生成质量、动作可控性和推理吞吐。在 VPT Minecraft 数据集上，它的 FVD 为 63.4，优于 MineWorld 的 104.9 和 Open Oasis 的 365.1，同时达到 8.81 FPS。作者还通过消融实验分析了掩码预测、可分离架构、潜空间维度和梯度停止等设计。",
+      "contribution_cn": "1. 提出 WDDQ，一种从零开始、在单个 GH200 GPU 上不到 50 小时训练表现力强的视频扩散世界模型的高效方案。2. 构建具有 4 倍时间下采样、32 倍空间下采样和 32 个潜变量通道的视频自编码器，并配备因果扩散解码器，以在高度压缩的潜空间中保持较高重建质量。3. 设计可分离的世界模型架构，将动作条件下的因果时序预测与下一帧扩散解耦，从而支持掩码预测训练并降低训练和推理成本。4. 通过掩码预测器、预测条件空间扩散器、动作嵌入和潜变量重采样实现高效的闭环动作条件生成。5. 在不蒸馏预训练视觉编码器、不使用特权模拟器状态、也不针对特定场景过拟合的条件下，证明模型在 Minecraft 的生成质量和动作可控性方面优于现有开源模型。",
+      "relevance_cn": "本文与研究重点高度相关。它直接研究动作条件的视频扩散世界模型，并通过自回归潜变量生成实现 Minecraft 动态环境的闭环模拟。模型采用因果时序预测器，可根据历史视频和动作持续生成后续观测；扩散器负责对预测潜变量进行空间细化。其掩码训练、稀疏 token 处理、时空解耦、潜空间压缩和缓存式潜变量重采样都服务于高效训练与实时交互。论文还讨论了时间压缩带来的交互延迟，并通过在收到新动作时使用相同初始噪声重新采样当前潜变量来提供即时观测，同时只将每个时间块的最终潜变量提交到后续上下文。该方法在 640×360 分辨率下达到 8.81 FPS，体现了实时或近实时生成潜力；不过它并非严格意义上的流式逐帧扩散系统，也未提出通用的蒸馏方法。",
+      "limitations_cn": "论文明确指出，当前规模的世界模型生成结果仍不完美，尤其是长时间跨度上的一致性仍需改进；未来可研究更好地维持长时序一致性的方法。作者还指出，更大规模训练和更高维潜空间可能提升视觉保真度，但高维潜空间在当前设置下更难准确建模。此外，实验仅使用 VPT 数据集中约 500 小时的较高质量数据，而非完整的约 2500 小时数据；模型和评测主要针对 Minecraft，泛化到其他环境尚未验证。与部分基线的训练成本比较依赖估算或不可获得的公开细节，因此不能对所有模型进行可靠的直接比较。论文未明确说明 WDDQ 在更长 rollout、不同动作分布或真实机器人环境中的性能。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "自回归视频扩散已成为训练表现力强的世界模型的一种有前景的方法，可用于模拟动态环境中的复杂交互。然而，现有视频扩散模型通常训练成本极高，这往往使开源研究局限于对现有模型进行微调或采用灵活性有限的推理时方法。在本文中，我们提出了 WDDQ，一种面向 Minecraft 世界模型的计算高效训练方案。具体而言，我们构建了具有高度压缩潜空间的自编码器、高保真的因果扩散解码器，以及一种世界模型架构：将高效的掩码预测器与扩散模型结合起来，根据预测器的输出生成潜在帧。采用该方案，我们从零开始训练了一个世界模型，仅使用不到 50 个 GPU 小时，其性能便超过了现有开源模型。不同于以往工作，我们没有蒸馏预训练视觉编码器、针对特定场景过拟合，也没有利用关于三维位置或几何结构的特权信息。",
+      "note_path": "2026-12-07/2612.06312-training-expressive-video-diffusion-world-models.md"
+    },
+    {
+      "id": "2612.07837",
+      "date": "2026-12-04",
+      "topics": [
+        "Video Generation",
+        "World Models"
+      ],
+      "title": "Beyond Pixels: Grounding Video World Models with State-Centric Information",
+      "abstract": "Video world models are trained to predict future video frames from a stream of input actions, with the hope of unlocking fast, interactive and physics-accurate simulation environments from video data only. Many state-of-the-art world models rely on off-the-shelf VAE encoders of text-to-video generative models, thus inheriting from their ad-hoc latent space, which is also hard to interpret or control, and is not built with the task of world modeling in mind. In contrast, in settings where hard-coded physics simulations are standard (e.g., autonomous driving or robotics), world models often rely on explicit 3D, sensor information or dedicated logic engines. In this work, we study how explicit state information can be used alongside video data to unlock new properties of video world models: We first show that a modular training recipe enables improved efficiency. We also exploit the structure of the state space to infuse LLM priors during training as a form of data augmentation to correct policy bias or introduce novel actions. Second, we propose a dual-stream model where states and frames are noised separately, such that the model can also train on unpaired data: With only 10% of the clips paired and the rest video-only, it comes within 0.4 gFID of the fully paired model with the same state error. We show that modeling both the states and video streams jointly also induces a natural measure of uncertainty of the full world state, which may only be partially observable in the video. Finally, we design state-based metrics for the Rocket Science dataset to evaluate the world model's in-game physics understanding, and confirm our main findings on a second game, ViZDoom.",
+      "authors": [
+        "Alyx Liao",
+        "Vaclav Volhejn",
+        "Amelie Royer"
+      ],
+      "url": "http://arxiv.org/abs/2612.07837v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "comment": "http://kyutai.org/beyondpixels",
+      "score": 75,
+      "priority": "skim",
+      "summary_cn": "Video world models are trained to predict future video frames from a stream of input actions, with the hope of unlocking fast, interactive and physics-accurate simulation environments from video data only.",
+      "contribution_cn": "Second, we propose a dual-stream model where states and frames are noised separately, such that the model can also train on unpaired data: With only 10% of the clips paired and the rest video-only, it comes within 0.4 gFID of the fully paired model with the same state error.",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video world model, interactive, driving, simulation, text-to-video",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.05986",
+      "date": "2026-12-03",
+      "topics": [
+        "World Models"
+      ],
+      "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+      "abstract": "The next frontier for interactive world models is not visual realism, but worlds whose physical consequences can be relied upon - governed by an unbroken Chain of Causation (CoC) in which every action alters scene state and shapes what follows. We present ABot-World-0.5, pairing Iris-5B for action-conditioned video with Halo-30B for native audiovisual generation, to establish how physical intelligence scales with interaction data and model capacity. Scaling from 150K to 1.2M samples more than doubles physical reliability for both models, lifting previously near-failing dynamics such as gravity into consistent behavior. At 1.2M, data alone brings both models together on local contact, whereas multi-agent reactions and long-term memory plateau at 5B and are unlocked by Halo-30B, which also surpasses Iris-5B's 1.2M score with 37.5% less data. Sustaining this scaling requires a closed-loop stack across data, training, and live interaction: PhysTracer curates temporally annotated causal events, EventAlign binds local prompts to audiovisual latents across shared context, and physics-guided recursive self-improvement turns rollout failures into targeted training data. At inference, few-step causal distillation and FantasyDecoder stream Halo at 720p and 24 FPS with synchronized audio, while FantasyEvo refines offline prompt harnesses for single-pass live steering. Together, these advances chart a full-stack path toward Reliable Physical Intelligence in worlds where users can anticipate the effects of every action.",
+      "authors": [
+        "Fan Jiang",
+        "Zhaoxu Sun",
+        "Mengchao Wang",
+        "Ziyu Zhu",
+        "Chiyu Wang",
+        "Yunpeng Zhang",
+        "Xue Zheng",
+        "Wenlin Liu",
+        "Yuhong Zhang",
+        "Yun Wang",
+        "Junfeng Ni",
+        "Mingju Gao",
+        "Hongyu Pan",
+        "Yilun Chen",
+        "Zhongxu Sun",
+        "Yandan Yang",
+        "Mingchao Sun",
+        "Yu Liu",
+        "Yongchang Zhang",
+        "Zhicheng Liu",
+        "Tingbing Xu",
+        "Jiacheng Sui",
+        "Junnan Lai",
+        "Nianfei Fan",
+        "Shufeng Liu",
+        "Yuan Liu",
+        "Fei Lu",
+        "Mu Xu",
+        "Ning Guo"
+      ],
+      "url": "http://arxiv.org/abs/2612.05986v2",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "comment": "Technical report. Project page at https://amap-cvlab.github.io/ABot-World",
+      "score": 74,
+      "priority": "skim",
+      "summary_cn": "The next frontier for interactive world models is not visual realism, but worlds whose physical consequences can be relied upon - governed by an unbroken Chain of Causation (CoC) in which every action alters scene state and shapes what follows.",
+      "contribution_cn": "We present ABot-World-0.5, pairing Iris-5B for action-conditioned video with Halo-30B for native audiovisual generation, to establish how physical intelligence scales with interaction data and model capacity.",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, action-conditioned, interactive, closed-loop, few-step, distillation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.06623",
+      "date": "2026-12-03",
+      "topics": [
+        "World Models"
+      ],
+      "title": "FAR-1: a robotics-native omni-model",
+      "abstract": "We introduce FAR-1, a state-of-the-art foundation model for robotics and physical intelligence. FAR-1 is an autoregressive any-to-any model that natively supports text, images, depth maps, segmentation masks, and robot actions. It achieves state-of-the-art performance across many perception and understanding capabilities critical to robotics, and across a range of compute settings, from real-time to multimodal reasoning. Among perception tasks, FAR-1 outperforms specialist models like SAM 3 and DepthAnything3, and is competitive with frontier models like GPT-6 Astra, Gemini 4 Carbon, and Claude Fable 5.2 at a lower compute budget. On visual understanding, embodied reasoning and visual grounding, FAR-1 significantly outperforms the VLM backbones of popular robot manipulation and navigation policies, and also outperforms open-weight VLMs with similar per-token compute. We also demonstrate that FAR-1 can perform visual generation for world modeling applications without hurting its perception or understanding capabilities. We motivate FAR-1's design and showcase it as a powerful base model for a wide range of robotic capabilities, to be explored in future work.",
+      "authors": [
+        "FAR Technical Staff"
+      ],
+      "url": "http://arxiv.org/abs/2612.06623v1",
+      "categories": [
+        "cs.CV",
+        "cs.CL",
+        "cs.RO"
+      ],
+      "comment": "",
+      "score": 70,
+      "priority": "skim",
+      "summary_cn": "We introduce FAR-1, a state-of-the-art foundation model for robotics and physical intelligence.",
+      "contribution_cn": "We introduce FAR-1, a state-of-the-art foundation model for robotics and physical intelligence.",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, embodied, autoregressive, real-time",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.06567",
+      "date": "2026-12-03",
+      "topics": [
+        "World Models"
+      ],
+      "title": "SirenScene: Evaluating Video World Models in Emergency-Vehicle Scenarios",
+      "abstract": "Recent video world models can generate visually convincing driving scenes, but their ability to reproduce realistic traffic interactions remains uncertain. In particular, it is unclear whether these models can capture how surrounding vehicles adapt their behavior when an event changes their driving obligations. We investigate this question through emergency-vehicle (EMV) encounters, where appropriate responses depend on warning signals, road geometry, and the positions of nearby vehicles. We introduce SirenScene, an image-to-video benchmark containing eight CARLA scenarios with controlled emergency conditions and simulation-grounded road geometry. For conditions involving an EMV, matched inputs share the same initial frame and differ only in the description of its lights and siren without specifying how surrounding vehicles should respond. We develop a map-based evaluation pipeline that reconstructs vehicle movements from generated videos and assesses three dimensions: visual plausibility, traffic realism, and physical consistency. The evaluation is validated using scripted CARLA trajectories and supported by reference interactions from SUMO-CARLA co-simulation. Across ten open-weight models and 1,160 generated videos, activating the EMV's lights and siren produces no statistically distinguishable improvement in strict yielding in the chase-camera view (paired difference -0.004, 95% CI [-0.026, 0.017]). These results reveal a gap between generating emergency-vehicle scenes and generating the corresponding traffic responses.",
+      "authors": [
+        "Yang Chen",
+        "Yicheng Zhu",
+        "Tianmu Zhao",
+        "Fan Zuo",
+        "Zhenning Li",
+        "Tao Li",
+        "Zilin Bian"
+      ],
+      "url": "http://arxiv.org/abs/2612.06567v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "26 pages, 6 figures, 17 tables",
+      "score": 68,
+      "priority": "skim",
+      "summary_cn": "Recent video world models can generate visually convincing driving scenes, but their ability to reproduce realistic traffic interactions remains uncertain.",
+      "contribution_cn": "We introduce SirenScene, an image-to-video benchmark containing eight CARLA scenarios with controlled emergency conditions and simulation-grounded road geometry.",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video world model, driving, simulation, image-to-video",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.07628",
+      "date": "2026-12-04",
+      "topics": [
+        "World Models"
+      ],
+      "title": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
+      "abstract": "Video world models show plausible generation following interactive inputs, yet their outcomes can disagree with distant history. To our knowledge, we are the first to study this gap over hours of play: in Pokémon Emerald, choices made minutes to hours earlier determine what appears on screen or whether a story event should occur. Lacking such a benchmark, we construct PokéLogic from gameplay annotated with program state, testing input effects, persistence and history-dependent events, including whether the model recalls the Pokémon chosen at the start (the partner) and starts story events consistent with past gameplay. Using this benchmark, we find that standard training fails on long-context game logic and propose PokéWorld, a three-stage training recipe: (1) pretraining on short clips, (2) stateful training and (3) paired rollout training. Stateful training carries the model's state through whole playthroughs to train recall of past facts, and paired rollout training teaches their use in story events by letting it continue from its own frames after two histories that require different outcomes. In closed-loop tests initialized from recorded history, our recipe improves partner recall from 31% to 91% and the history score from 1% to 86%, compared with standard training of the same backbone on the same data and training ticks. We also provide extensive analyses, probing how game logic evolves inside the model.",
+      "authors": [
+        "Minhyuk Hwang",
+        "Joonghyuk Shin",
+        "Jaesik Park"
+      ],
+      "url": "http://arxiv.org/abs/2612.07628v1",
+      "categories": [
+        "cs.CV",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "comment": "33 pages. Project page: https://sisyphm.com/pokeworld-page/",
+      "score": 64,
+      "priority": "skim",
+      "summary_cn": "Video world models show plausible generation following interactive inputs, yet their outcomes can disagree with distant history.",
+      "contribution_cn": "请快速查看方法图和主要实验表确认具体贡献。",
+      "relevance_cn": "匹配研究线：world model；关键词：world model, video world model, interactive, closed-loop",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.05956",
+      "date": "2026-12-03",
+      "topics": [
+        "World Models"
+      ],
+      "title": "The Camera Changes the Image, Not the Physics: Learning Robot Policies from View-Independent Consequences",
+      "abstract": "Move the camera away from its training view, and a robot policy often fails, although the task has not changed. The move changes what the policy sees, not what its actions do to the scene. Existing methods treat this failure as a problem of perception. They imitate rendered views, re-render the test image, or align features and actions across views or with 3D geometry, but none judges whether the policy's own action is still correct under a novel view. Our key idea is to judge actions by the consequence of an action, i.e. what it does to the scene, which is the same from every view. Surprisingly, we observe that an action-conditioned video world model trained only on canonical views still predicts this consequence faithfully under novel views, so its predictions can supervise the policy under views the model has never seen. We propose ViCoL. A Consequence Teacher pools these predictions across cameras into a view-independent consequence, and a Consequence Critic learns to predict it from the state and action alone. The frozen critic judges each proposed action by its consequence, and the policy learns to produce the demonstrated consequence from two training views of the same state. Only the policy runs at test time. On 24 RoboCasa tasks, ViCoL makes Diffusion Policy, $π_0$ and GR00T N1.6 more robust to novel views than imitation on the same training views, without losing canonical success. ViCoL also outperforms prior methods built for camera changes under novel views. On a real robot, it raises success several-fold on three challenging multi-step tasks, with a moved or shaking camera. Beyond camera changes, it also raises success under all seven perturbation types of LIBERO-Plus. Our analysis shows that ViCoL keeps actions consistent across views. These results suggest that policies become more robust to novel views when they learn what their actions do, not how the scene looks.",
+      "authors": [
+        "Tuan Van Vo",
+        "Anamika J H",
+        "Ian Reid"
+      ],
+      "url": "http://arxiv.org/abs/2612.05956v1",
+      "categories": [
+        "cs.CV",
+        "cs.RO"
+      ],
+      "comment": "Project page: https://vovantuan1999a.github.io/vicol-project/",
+      "score": 64,
+      "priority": "skim",
+      "summary_cn": "Move the camera away from its training view, and a robot policy often fails, although the task has not changed.",
+      "contribution_cn": "We propose ViCoL.",
+      "relevance_cn": "匹配研究线：world model；关键词：world model, video world model, action-conditioned",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.06903",
+      "date": "2026-12-04",
+      "topics": [
+        "World Models"
+      ],
+      "title": "PAIRS: Causal Adaptation of World Model Agents through Test-time Paired Action Attribution",
+      "abstract": "Reliable action execution is increasingly important for task-oriented agents. Therefore, action-conditioned world models (AWMs) have been proposed to predict action outcomes for planning. Unfortunately, the environment dynamics in practical applications are usually changed, which makes it difficult for the agent to achieve adaptation during the employment time. Existing methods address this issue by continually recalibrating transition predictions from the observation under historical actions. However, indiscriminately applying an executed action would not attribute the accurate effect of environmental dynamics on the current state. To address this problem, we propose \\textbf{PAIRS}, a test-time adaptation framework that applies \\emph{executed counterfactual supervision} to adapt action selection under changed dynamics. Specifically, we apply the potential outcomes framework to compare alternative action sequences by executing them from the same restored decision context. Subsequently, we convert their measured outcome differences into preferences and then train a lightweight policy adapter while keeping the pretrained world model and base controller fixed. Overall, \\textbf{PAIRS} learns reusable action corrections from paired task outcomes, avoiding repeated alternative executions at subsequent decisions. Across eight tasks, \\textbf{PAIRS} achieves state-of-the-art average success among the compared AWM adaptation methods under changed dynamics, improving over frozen control by $13.2$ percentage points ($31.0\\%$ relative) while largely preserving nominal-task performance. Code is available at \\href{https://github.com/Pegasus1012/PAIRS}{\\textcolor{blue}{https://github.com/Pegasus1012/PAIRS}}",
+      "authors": [
+        "Hanrui Xu",
+        "Zongji Yu",
+        "Bo Peng",
+        "Yingjun Shang",
+        "Run Liu",
+        "Chen Gong",
+        "Chaochao Lu"
+      ],
+      "url": "http://arxiv.org/abs/2612.06903v1",
+      "categories": [
+        "cs.AI"
+      ],
+      "comment": "17 pages, 6 figures",
+      "score": 60,
+      "priority": "skim",
+      "summary_cn": "Reliable action execution is increasingly important for task-oriented agents.",
+      "contribution_cn": "To address this problem, we propose \\textbf{PAIRS}, a test-time adaptation framework that applies \\emph{executed counterfactual supervision} to adapt action selection under changed dynamics.",
+      "relevance_cn": "匹配研究线：world model；关键词：world model, action-conditioned",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    }
+  ],
+  "cursor_summaries_completed": 2
+}
