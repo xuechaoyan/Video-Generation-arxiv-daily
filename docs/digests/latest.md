@@ -1,6 +1,6 @@
 # Generation Research Daily Digest
 
-> 生成时间：2026-12-07T04:44:32+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
+> 生成时间：2026-12-08T00:51:00+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
 > 精读只保留短目录；详细笔记按日期放在 [docs/notes](../notes/index.md)。
 
 ## 优先精读
@@ -18,16 +18,16 @@
 - **评分**：78/100
 - **作者**：Yi-Hua Huang, Peter Hedman, Tuotuo Li et al.
 - **方向**：World Models
-- **一句话**：论文提出 Onto，一个“先存在、后呈现”的持久视频世界模型。它在生成视频前固定显式三维支架，用支架深度控制相机运动，并将生成的 VAE 特征写入由支架体素寻址的空间记忆，在重新访问或物体移动时读取这些特征。基于 Wan2.2-TI2V-5B，模型采用因果少步扩散、短上下文和两次函数评估，实现流式生成。实验表明，Onto 在相机跟踪、回访一致性、环路闭合和…
-- **精读笔记**：[打开笔记](../notes/2026-12-07/2612.07009-being-before-seeing-persistent-video-worlds-on-g.md)
+- **一句话**：论文提出 ONTO，一种先建立显式三维几何支架、再进行因果少步视频渲染的持久视频世界模型。支架深度用于控制相机轨迹，体素表面记忆用于按空间位置保存和读取生成特征，从而避免由生成帧反推几何所造成的误差累积。基于 Wan2.2-TI2V-5B，ONTO 采用八个潜空间帧为一块、每块两次函数评估的流式生成方式，并通过三阶段训练实现因果少步渲染。实验显示，在相机控…
+- **精读笔记**：[打开笔记](../notes/2026-12-08/2612.07009-being-before-seeing-persistent-video-worlds-on-g.md)
 
 ### 3. [Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours](http://arxiv.org/abs/2612.06312v1)
 
 - **评分**：76/100
 - **作者**：Jerry Xiong, Ying Shen, Ismini Lourentzou
 - **方向**：Video Generation, World Models, Autoregressive and Streaming Video
-- **一句话**：本文提出 WDDQ（World Diffusion Done Quick），一种在单个 GH200 GPU 上不到 50 小时内从零训练 Minecraft 视频扩散世界模型的方法。该方法使用高压缩视频潜空间、高保真的因果像素扩散解码器，以及由掩码时序预测器和预测条件扩散器组成的可分离世界模型架构。预测器负责根据历史视频和动作预测下一潜在帧，扩散器则对其进…
-- **精读笔记**：[打开笔记](../notes/2026-12-07/2612.06312-training-expressive-video-diffusion-world-models.md)
+- **一句话**：本文提出 WDDQ，一种面向 Minecraft 的高效视频扩散世界模型训练方案。模型使用高度压缩的视频潜变量、因果像素扩散解码器，以及由动作条件掩码预测器和预测结果条件扩散器组成的可分离架构。WDDQ 在单个 GH200 GPU 上从零训练少于 50 小时，在 640×360 分辨率下实现 8.81 FPS，FVD 为 63.4，并在动作可控性和时序一致…
+- **精读笔记**：[打开笔记](../notes/2026-12-08/2612.06312-training-expressive-video-diffusion-world-models.md)
 
 ## 快速浏览
 
