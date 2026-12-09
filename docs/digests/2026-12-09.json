@@ -1,0 +1,329 @@
+{
+  "generated_at": "2026-12-09T08:03:33+00:00",
+  "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
+  "papers": [
+    {
+      "id": "2612.11656",
+      "date": "2026-12-07",
+      "topics": [
+        "World Models"
+      ],
+      "title": "UniWAVE: Unifying World as Video for Embodied Intelligence",
+      "abstract": "World Action Models (WAMs) have emerged as a promising paradigm for embodied intelligence by leveraging video models to capture physical dynamics and guide robot behavior. However, the representation gap between video and robot actions often requires additional inverse dynamics models (IDMs) or action experts to translate generated videos into executable actions, leaving visual prediction and robot control loosely coupled. Recent approaches seek to bridge this gap by rendering actions directly in pixel space, enabling a shared representation for video generation and robot control. However, these methods typically rely on camera-dependent, multi-view generation capabilities acquired through specialized pretraining to recover 3D actions, limiting their generality across different robotic settings. Moreover, the high computational cost of multi-view video generation introduces substantial inference latency, making these methods impractical for closed-loop control. In this paper, we present UniWAVE (Unifying World As Video for Embodied Intelligence), a general, video-only framework for efficient and accurate closed-loop robot control. Specifically, we propose a robot-centric, compact, and camera-decoupled action video representation that enables direct action prediction through video models without imposing specific requirements on observation or action configurations. Other input modalities, such as point maps, can also be directly incorporated into our framework in video form. UniWAVE also supports policy generation, action-conditioned world modeling, and inverse dynamics modeling within a unified architecture, significantly outperforming respective baselines.",
+      "authors": [
+        "Yikun Miao",
+        "Hongrui Yin",
+        "Zhiming Liu",
+        "Teng Xi",
+        "Xiaoyi Pang",
+        "Quanxin Shou",
+        "Ziyu Wang",
+        "Bohai Gu",
+        "Haodong Wang",
+        "Guoxin Zhang",
+        "Pengfei Wan",
+        "Song Guo"
+      ],
+      "url": "http://arxiv.org/abs/2612.11656v1",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "comment": "34 pages, 14 figures. Project page: https://joshmiao.github.io/UniWAVE/",
+      "score": 76,
+      "priority": "must-read",
+      "summary_cn": "UniWAVE 将 RGB 观测、机器人动作和点图统一表示为视频流，并利用共享的视频 VAE 与扩散 Transformer 进行联合建模。其核心是将双臂动作投影到机器人坐标系下三个固定正交平面，并将连续动作块压缩编码为动作帧，从而避免多视角生成、相机标定和额外动作专家。通过稀疏视觉记忆、结构化注意力和模态特定噪声分配，同一架构可执行策略生成、动作条件世界建模和逆动力学建模。实验表明，该方法在 RoboDojo、RoboTwin 2.0、逆动力学和真实机器人任务上具有较强性能，并在闭环控制中实现较低延迟。",
+      "contribution_cn": "1. 提出以机器人为中心、与相机解耦且紧凑的动作视频表示，通过固定正交投影编码位姿，支持双臂操作和动作分块，无需专门的多视角预训练或推理策略。2. 提出 UniWAVE 视频纯闭环策略，将 RGB、动作和点图统一为视频表示，并在单一架构中支持策略生成、动作条件世界建模和逆动力学建模。3. 通过仿真基准和真实机器人实验验证方法有效性；在分布外动作条件下也能较准确地建模视觉世界和逆动力学。",
+      "relevance_cn": "该论文与研究重点高度相关。它直接研究视频扩散模型在动作条件世界建模和闭环机器人控制中的应用，将未来 RGB、动作及点图作为多模态视频流联合生成。其结构化注意力结合初始观测、近期观测和当前观测形成稀疏视觉记忆，有助于长时序和闭环决策；动作分块与一次预测 32 个动作、执行部分动作后重新规划，体现了因果式滚动控制。固定投影、紧凑动作表示和共享视频 VAE 减少了多视角生成及额外动作专家带来的计算开销，重点解决视频策略的推理延迟问题。论文还报告了世界模型、逆动力学和实时性相关结果，因此对视频生成、动作条件模拟、缓存式记忆和高效闭环生成具有直接参考价值。",
+      "limitations_cn": "论文明确指出，随机化场景和开放词汇设置仍有较大提升空间。RoboTwin 2.0 的完整数据训练中，加入点图后的性能略低于不使用点图的版本，作者认为这可能是因为辅助几何信息需求有限并导致过拟合。动作表示依赖固定的机器人坐标系、与具体实体相关的工作空间边界和归一化设置，其跨机器人实体的适用范围仍未被充分验证。方法还使用轻量 CNN 辅助从压缩、含噪的动作视频中解码动作。论文未明确说明在更长时域、更多机器人类型、更高控制频率或更复杂真实环境中的扩展性，也未明确给出与所有相关实时视频生成方法统一条件下的系统吞吐量比较。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "世界动作模型（WAM）通过利用视频模型捕捉物理动力学并指导机器人行为，已成为具身智能领域一种很有前景的范式。然而，视频与机器人动作之间的表示鸿沟通常需要额外的逆动力学模型（IDM）或动作专家，将生成的视频转换为可执行动作，使视觉预测与机器人控制之间的耦合较为松散。近期研究尝试直接在像素空间中渲染动作，从而为视频生成与机器人控制建立共享表示。但这些方法通常依赖通过专门预训练获得的、与相机相关的多视角生成能力来恢复三维动作，这限制了它们在不同机器人设置中的通用性。此外，多视角视频生成的高计算成本会带来显著的推理延迟，使这些方法不适用于闭环控制。本文提出 UniWAVE（Unifying World As Video for Embodied Intelligence），一种通用的视频纯方法，用于高效且准确的闭环机器人控制。具体而言，我们提出一种以机器人为中心、紧凑且与相机解耦的动作视频表示，使视频模型能够直接预测动作，而不对观测或动作配置施加特定要求。点图等其他输入模态也可以视频形式直接纳入该框架。UniWAVE 还在统一架构中支持策略生成、动作条件世界建模和逆动力学建模，并显著优于相应基线。在 RoboDojo 基准上，在没有专门预训练的情况下，UniWAVE 达到 21.11% 的成功率和 27.29 的得分。在 RoboTwin 2.0 以及真实世界实验中取得的强劲结果进一步证明了 UniWAVE 作为一种高效、稳健的闭环视频纯策略的有效性。",
+      "note_path": "2026-12-09/2612.11656-uniwave-unifying-world-as-video-for-embodied-int.md"
+    },
+    {
+      "id": "2612.11880",
+      "date": "2026-12-07",
+      "topics": [
+        "Video Generation"
+      ],
+      "title": "EdenLive: Real-Time Generative Rendering from Any Visual Reference",
+      "abstract": "We present EdenLive, a real-time generative video renderer for interactive applications in the Project Eden series. EdenLive continuously renders enhanced and stylized video from reference videos of different geometric granularities that range from proxy videos, namely simplified renderings produced by a coding agent or a game engine, to directly recorded videos, with a target first frame and a text prompt as input to guide the appearance. This design conveys the world state to the model through the reference video and thereby decouples its interaction-induced evolution from visual rendering: the upstream code or engine maintains the game logic and world state explicitly and precisely, whereas EdenLive renders reference video into detailed visual output. This separation enables the world state to be inspected, modified, and tested directly, and interaction can extend to any quantity exposed by the upstream program. To handle references for diverse rendering scenarios, we employ a vision encoder that maps them into a shared feature space despite their differences in geometric granularity and appearance, and condition the video generation model on these features, which mitigates leakage of the reference appearance into the generated video. To enable streaming generation, we distill the generator into a few-step chunk-wise autoregressive model and deploy it in a serving system that pipelines program simulation, reference encoding, and generation with a one-chunk lookahead, so that the system presents the generated video in real time and responds to user interaction. Experiments on short- and long-horizon generation show that EdenLive achieves good reference control and visual quality, while generating 720P videos in real time at over 24 FPS on a single GPU.",
+      "authors": [
+        "Zehuan Huang",
+        "Tian-Xing Xu",
+        "Chunli Peng",
+        "Cheng Zhang",
+        "Zeyi Zheng",
+        "Yifei Song",
+        "Zekai Gu",
+        "Zhipeng Yu",
+        "Peng Wang",
+        "Yan-Pei Cao"
+      ],
+      "url": "http://arxiv.org/abs/2612.11880v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "See project page at https://vast-eden.ai/?p=edenlive",
+      "score": 72,
+      "priority": "must-read",
+      "summary_cn": "We present EdenLive, a real-time generative video renderer for interactive applications in the Project Eden series.",
+      "contribution_cn": "We present EdenLive, a real-time generative video renderer for interactive applications in the Project Eden series.",
+      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：interactive, simulation, autoregressive, streaming, real-time, few-step",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.11069",
+      "date": "2026-12-07",
+      "topics": [
+        "World Models"
+      ],
+      "title": "RoboWorld100: Learning and Evaluating Robot World Models from Diverse Play",
+      "abstract": "Action-conditioned world models promise learned simulators for robot policy evaluation and reinforcement learning, but must capture physical interactions beyond the execution patterns of individual tasks. Task-relevant play broadens interaction coverage beyond prescribed solutions, yet existing play datasets remain limited in task, robot platform, and observation diversity. We introduce RoboWorld100, a framework and benchmark integrating human-play data collection with world-model training and evaluation. It covers ten categories of manipulation and physical interaction and over 100 task-platform settings across real and simulated environments, spanning diverse robots, collection schemes, and camera configurations. Beyond visual quality, our evaluation measures action consistency and task-progress consistency to assess whether predictions faithfully reflect supplied actions and execution outcomes. Closed-loop policy evaluation and in-model reinforcement learning further examine whether learned dynamics support policy optimization and whether improvements transfer to real robots.",
+      "authors": [
+        "Haowen Gong",
+        "Qiming Qiu",
+        "Mazeyu Ji",
+        "Zhongyuan Bao",
+        "Zijian Wu",
+        "Kaiyan Xiao",
+        "Zhe Cheng",
+        "Shengzhe Gan",
+        "Xinglei Yu",
+        "Fangneng Zhan"
+      ],
+      "url": "http://arxiv.org/abs/2612.11069v1",
+      "categories": [
+        "cs.RO"
+      ],
+      "comment": "42 pages, 7 figures, including supplementary material. Haowen Gong, Qiming Qiu, and Mazeyu Ji contributed equally. Mazeyu Ji is the project lead. Fangneng Zhan is the corresponding author. Project page at https://boardersmoved.github.io/roboworld100-page/",
+      "score": 70,
+      "priority": "skim",
+      "summary_cn": "论文提出 RoboWorld100，一个面向动作条件机器人世界模型的数据集与评估框架，包含104个任务—平台设置、10类交互、9种采集平台和6类相机视角，结合真实与仿真环境中的人类任务相关探索数据。作者在视觉质量之外，引入基于逆动力学的动作一致性、基于进度模型的任务进度一致性，以及连续长时滚动稳定性评估。实验比较了多个世界模型，显示探索数据在相同训练预算下可改善预测质量、动作和任务进度一致性；基于探索数据训练的模型还能更准确地估计策略成功率，并通过模型内强化学习提升真实机器人成功率。",
+      "contribution_cn": "提出覆盖广泛机器人平台、交互类别和观测配置的任务相关人类探索数据集，包含104个任务—平台设置和约1.3万条轨迹；提出将视觉质量、动作一致性和任务进度一致性结合的成对评估协议，并通过连续滚动评估长时稳定性；在匹配训练预算下验证探索数据对世界模型预测的价值；评估学习型模拟器在固定策略成功率估计、模型内强化学习和真实机器人迁移中的实用性。",
+      "relevance_cn": "论文直接研究动作条件视觉世界模型及其作为闭环机器人模拟器的应用，涵盖策略评估、模型内强化学习和仿真到真实迁移。其任务进度一致性和长时滚动评估与闭环模拟和长视频生成密切相关，因为模型需要在连续预测中保持动作后果和任务状态的一致性。数据集涉及多种机器人、相机和交互类型，有助于研究跨平台的物理交互建模。论文未重点讨论自回归架构、因果或流式生成、实时生成、蒸馏、稀疏注意力或缓存复用。",
+      "limitations_cn": "论文明确指出，现有指标不能直接评估接触和形变是否正确；测试的视觉语言模型无法可靠判断这些细粒度物理效果。人类探索数据受操作员经验、场景设计和采集成本影响，罕见交互以及学习策略可能遇到的状态可能覆盖不足。实验仍存在仿真到真实的性能差距，结果主要在所测试的任务和平台上验证。动作一致性依赖平台特定的逆动力学模型，任务进度一致性依赖固定的进度模型，因此这些指标并不等同于完整的物理正确性。论文未明确说明更广泛场景下的实时生成效率、推理延迟或计算成本。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "以动作条件为输入的世界模型有望成为用于机器人策略评估和强化学习的学习型模拟器，但必须捕捉超越单个任务执行模式的物理交互。与任务相关的探索能够突破既定解决方案，扩大交互覆盖范围；然而，现有探索数据集在任务、机器人平台和观测多样性方面仍然有限。我们提出 RoboWorld100，这是一个将人类探索数据采集与世界模型训练和评估相结合的框架与基准。该基准覆盖十类操作与物理交互，以及真实和仿真环境中的100多个任务—平台设置，涵盖多种机器人、采集方式和相机配置。除了视觉质量之外，我们的评估还衡量动作一致性和任务进度一致性，以判断预测是否忠实反映给定动作及其执行结果。闭环策略评估和模型内强化学习进一步考察学习到的动力学是否支持策略优化，以及性能改进能否迁移到真实机器人。"
+    },
+    {
+      "id": "2612.12341",
+      "date": "2026-12-08",
+      "topics": [
+        "Video Generation",
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "ARMem: Autoregressive Latent Memory for Streaming Video Generation",
+      "abstract": "Long-horizon autoregressive (AR) video generation requires compact memory that preserves persistent information while adapting to evolving content. Existing methods typically preserve history through post-hoc selection or compression of previously generated visual representations and reuse them as static context. While effective for preserving past information, these static memories cannot adapt to evolving video dynamics and may lead to quality degradation during long rollouts. In this work, we introduce ARMem, an autoregressive memory paradigm that extends AR modeling from video generation to memory evolution. Specifically, memory is represented as compact latent tokens that are jointly denoised with video tokens in a shared diffusion transformer. At each step, the previous memory state guides video synthesis, while newly generated content is incorporated into the next memory state to support subsequent generation. To mitigate optimization conflicts between video generation and memory evolution, we introduce Dual-LoRA Self-Attention, which decouples their parameter adaptations. We further introduce a Historical Readout Task that explicitly supervises the evolving memory to retain future-useful information, such as subject identity. Extensive experiments on LTX and Wan demonstrate improved short-video quality and long-horizon performance under bounded memory constraints. The code is available at https://github.com/wangruoyu02/ARMem.",
+      "authors": [
+        "Ruoyu Wang",
+        "Qingdong He",
+        "Xu Peng",
+        "Yu Wu",
+        "Yabiao Wang"
+      ],
+      "url": "http://arxiv.org/abs/2612.12341v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "",
+      "score": 68,
+      "priority": "skim",
+      "summary_cn": "Long-horizon autoregressive (AR) video generation requires compact memory that preserves persistent information while adapting to evolving content.",
+      "contribution_cn": "In this work, we introduce ARMem, an autoregressive memory paradigm that extends AR modeling from video generation to memory evolution.",
+      "relevance_cn": "匹配研究线：streaming video, video generation；关键词：autoregressive, streaming, video generation, video synthesis",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.11319",
+      "date": "2026-12-07",
+      "topics": [
+        "World Models"
+      ],
+      "title": "VidPhysOracle: Benchmarking Video World Models Against Physically Grounded Futures",
+      "abstract": "Recent video generation and world models can synthesize visually compelling futures, yet their ability to capture real-world physics remains unclear. Existing physics evaluations largely rely on hand-crafted rules or learned judges, requiring the evaluator to infer what should physically happen. We introduce VidPhysOracle, a benchmark and physically grounded video dataset that evaluates generated futures against oracle trajectories produced by physical simulation. Rather than asking whether a video merely looks physically plausible, VidPhysOracle measures how closely its dynamics match a known physical evolution. The dataset covers diverse rigid-body, deformable/soft-body, and fluid systems with controlled initial conditions and corresponding simulated futures. To reduce the simulation-to-real visual gap, we construct physics-preserving photorealistic videos through appearance transformation while retaining the underlying geometry and motion. We further introduce a reference-based unified physical consistency score to quantify dynamic agreement beyond pixel-level similarity, and benchmark seven representative open-source video and world models under identical initial conditions. Beyond evaluation, VidPhysOracle provides physically valid future trajectories for physics-aware fine-tuning and post-training, enabling existing video models to improve physical consistency. Overall, VidPhysOracle offers a unified framework for evaluating, diagnosing, and improving the physical capabilities of video world models.",
+      "authors": [
+        "Yihan Su",
+        "Yuhao Quan",
+        "Xiaoyu Xiao",
+        "Haoran Zhang",
+        "Xubo Yang",
+        "Tao Huang",
+        "Wei Li"
+      ],
+      "url": "http://arxiv.org/abs/2612.11319v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "",
+      "score": 66,
+      "priority": "skim",
+      "summary_cn": "Recent video generation and world models can synthesize visually compelling futures, yet their ability to capture real-world physics remains unclear.",
+      "contribution_cn": "We introduce VidPhysOracle, a benchmark and physically grounded video dataset that evaluates generated futures against oracle trajectories produced by physical simulation.",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video world model, simulation, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.11222",
+      "date": "2026-12-07",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
+      "abstract": "For world models of real cities, grounding has so far covered only appearance, by conditioning video generation on street-view images. Yet signal changes, traffic flows, and the reactions of drivers to one another never appear in a static street-view image, so these models capture how a city looks but not how its traffic moves. We present Seoul Drive Model, a programmable driving world model that grounds both the streets and the traffic of Seoul by coupling a city-scale traffic simulation with video generation. In a simulation built on lane-level road maps, signal data, and traffic measurements, an LLM server agent turns each natural-language what-if request into an executable program and corrects it based on the simulated outcome, while client agents drive the surrounding vehicles and react only to what they observe. A video generator conditioned on the simulated state and street-view images renders this world from any vehicle, starting at any moment, and the Consensus Cache stores vehicle and scene appearance so that independently generated views show one consistent world. Grounding traffic as well as streets turns a world model into a tool for what-if questions about a real city, such as how drivers would make way for an approaching ambulance.",
+      "authors": [
+        "Hyunwook Choi",
+        "Jungho Lee",
+        "Hyunsung Kim",
+        "Dahyun Chung",
+        "Geon Yeong Park",
+        "Seungryong Kim",
+        "Jin-Hwa Kim",
+        "Dongyoon Han",
+        "Sangdoo Yun"
+      ],
+      "url": "http://arxiv.org/abs/2612.11222v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "",
+      "score": 65,
+      "priority": "skim",
+      "summary_cn": "For world models of real cities, grounding has so far covered only appearance, by conditioning video generation on street-view images.",
+      "contribution_cn": "We present Seoul Drive Model, a programmable driving world model that grounds both the streets and the traffic of Seoul by coupling a city-scale traffic simulation with video generation.",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, driving, simulation, cache, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.13170",
+      "date": "2026-12-08",
+      "topics": [
+        "World Models"
+      ],
+      "title": "ActRefiner: Spatially Grounded Action Conditioning for Precise Action Following in World Models",
+      "abstract": "World models learn real-world causal dynamics from action-conditioned videos. Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions. However, existing methods largely prioritize visual quality over modeling the causal consequences of input actions. As a result, these models may generate visually plausible futures that do not faithfully follow the given actions. To address this limitation, we propose ActRefiner, an efficient plug-and-play module that enables predicted futures to follow the given actions more faithfully. ActRefiner spatially reweights the model's existing action-conditioning signals, concentrating them in action-relevant regions. Implemented as a Transformer with at most 200M parameters, ActRefiner requires only a single training run and can then be deployed across diverse world models. Meanwhile, we introduce ActBench, the first trajectory-based benchmark for precise action following in action-conditioned world models. By comparing generated and simulator keypoint trajectories, ActBench directly evaluates action-following fidelity and sensitivity to action perturbations without relying on black-box VLM judges. Across 9 world models, ActBench reveals that existing models struggle to faithfully respond to subtle action changes, with average errors of 69.8% in direction and 108.8% in magnitude. Across 9 world models, the same ActRefiner improves the aggregate action-following score by 21.0% while preserving video quality in every setting. This improved action fidelity further translates into downstream utility, increasing the F1 score of VLA outcome prediction by 9.8% over the corresponding unrefined world models. Notably, ActRefiner also mitigates optimistic bias in world-model-based policy evaluation, reducing false-success predictions by 28.7% on average.",
+      "authors": [
+        "Changhao Ju",
+        "Donghai Hong",
+        "Yangbo Bian",
+        "Yaodong Yang",
+        "Juntao Dai",
+        "Jiaming Ji",
+        "Boyuan Chen"
+      ],
+      "url": "http://arxiv.org/abs/2612.13170v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "comment": "25 pages, including supplementary material. Project page: https://actrefiner.github.io/",
+      "score": 63,
+      "priority": "skim",
+      "summary_cn": "World models learn real-world causal dynamics from action-conditioned videos.",
+      "contribution_cn": "To address this limitation, we propose ActRefiner, an efficient plug-and-play module that enables predicted futures to follow the given actions more faithfully.",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, action-conditioned, efficient",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.13428",
+      "date": "2026-12-08",
+      "topics": [
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "Improving Hybrid Attention for Efficient Autoregressive Video Generation",
+      "abstract": "Hybrid attention bounds the growing key-value cache in autoregressive video generation, yet adapting pretrained models without training from scratch hinges on two challenges: (\\textbf{i}) aligning compact memory updates with chunk-wise generation, and (\\textbf{ii}) selecting which layers to replace without compounding errors across depth. We propose \\textbf{Video Hybrid Attention (VHA)}, which pairs an overlapping local softmax window with joint multi-frame memory updates. Rather than updating memory frame by frame, VHA constrains a shared-prior state jointly across correlated outgoing frames via a single linear solve, removing sequential write-order dependence while preserving temporal position. To select replacement layers under an exact budget, we introduce \\textbf{Discrete Layer Selection (DLS)}, which optimizes discrete layer sets through full-network feature alignment to capture cross-layer interactions rather than scoring layers in isolation. Combined with three-stage distillation, VHA and DLS preserve teacher quality at 50\\% replacement on VBench Short and Long, while a nominal 75\\% budget achieves a 2.14$\\times$ speedup and 51.7\\% peak memory reduction at 921 frames alongside a 4.19$\\times$ faster layer selection.",
+      "authors": [
+        "Liuzhou Zhang",
+        "Disen Lan",
+        "Harold Haodong Chen",
+        "Yuanlei Wang",
+        "Jingwen Wu",
+        "Kexu Cheng",
+        "Zhenhao Zhang",
+        "Haoqin Hong",
+        "Xinye Li",
+        "Harry Yang"
+      ],
+      "url": "http://arxiv.org/abs/2612.13428v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "",
+      "score": 62,
+      "priority": "skim",
+      "summary_cn": "Hybrid attention bounds the growing key-value cache in autoregressive video generation, yet adapting pretrained models without training from scratch hinges on two challenges: (\\textbf{i}) aligning compact memory updates with chunk-wise generation, and (\\textbf{ii}) selecting which layers to replace without compounding errors across depth.",
+      "contribution_cn": "We propose \\textbf{Video Hybrid Attention (VHA)}, which pairs an overlapping local softmax window with joint multi-frame memory updates.",
+      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：autoregressive, distillation, cache, efficient, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.11702",
+      "date": "2026-12-07",
+      "topics": [
+        "World Models"
+      ],
+      "title": "WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling",
+      "abstract": "Recent advances in LLM-based 3D modeling have made it possible to pair agent-built coarse proxies with video diffusion renderers, enabling a hybrid generation paradigm for interactive video world models. Scaling this paradigm requires models to handle diverse proxy types and varying levels of detail while maintaining consistent appearance across long trajectories and repeated visits. However, existing datasets are limited in scale and cover a narrow range of proxy fidelities and modalities, with short trajectories that lack sufficient loop closures for learning long-term consistency. To address these limitations, we introduce WorldRender, a comprehensive dataset for proxy-conditioned world modeling. It pairs RGB videos with colored and white-box proxies at three levels of detail, covering diverse local revisits and long traversals in both first- and third-person views. Each sequence also includes aligned ground-truth depth, normals, optical flow, and material buffers. To improve long-horizon consistency, we also develop a geometry-guided memory mechanism that retrieves complementary historical views as references for subsequent generation. Trained on WorldRender, the resulting model produces high-quality videos and surpasses state-of-the-art closed-source models in revisit consistency. Finally, we introduce a benchmark to evaluate appearance memory across scenes and revisit intervals, enabling systematic comparisons of how well models retain generated content under proxy control.",
+      "authors": [
+        "Chaofan Luo",
+        "Zihao Yang",
+        "Wangbo Yu",
+        "Wenbo Hu",
+        "Xiao-Lei Li",
+        "Yiran Wang",
+        "Zhihang Zhong",
+        "Shaofeng Zhang",
+        "Ying Shan",
+        "Yanyong Zhang"
+      ],
+      "url": "http://arxiv.org/abs/2612.11702v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "22 pages, 12 figures, including supplementary material",
+      "score": 61,
+      "priority": "skim",
+      "summary_cn": "Recent advances in LLM-based 3D modeling have made it possible to pair agent-built coarse proxies with video diffusion renderers, enabling a hybrid generation paradigm for interactive video world models.",
+      "contribution_cn": "To address these limitations, we introduce WorldRender, a comprehensive dataset for proxy-conditioned world modeling.",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video world model, interactive, video diffusion",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.13701",
+      "date": "2026-12-08",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Twin-in-the-Loop: Digital Twins as Persistent Shared State for Multi-Agent Video World Models",
+      "abstract": "When several people act in a shared virtual world, a change made by one must persist after it leaves view and appear to everyone who looks later. Video generators can synthesize realistic interactions, but maintaining the resulting object states across views and over time remains difficult. We introduce Twin-in-the-Loop, which couples a video generator with a shared digital twin: the generator produces interactions, and the twin stores the resulting object poses. Given renders of the twin and the participants' body motions, the generator jointly produces the two participants' egocentric views. Recovering shared object states from partial views requires linking the generated observations to the same object geometry. Our geometry interpreter predicts object IDs, NOCS maps, and depth to establish correspondences between generated pixels and the twin's known geometry. We combine these correspondences across views to recover object poses, which update the twin and condition later views through its renders. We construct two-person interaction data with synchronized egocentric videos and ground-truth object states for training and evaluation. Our experiments show that updating the twin from generated video makes later views more consistent with object changes made by another participant. Our demonstrations in rooms reconstructed from real captures show how video generation and persistent shared state can support worlds that evolve through participants' interactions.",
+      "authors": [
+        "Byungjun Kim",
+        "Hyunsoo Cha",
+        "Shengze Wang",
+        "Alex Trevithick",
+        "Shalini De Mello",
+        "Hanbyul Joo"
+      ],
+      "url": "http://arxiv.org/abs/2612.13701v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project page: https://twin-in-the-loop.github.io/",
+      "score": 61,
+      "priority": "skim",
+      "summary_cn": "When several people act in a shared virtual world, a change made by one must persist after it leaves view and appear to everyone who looks later.",
+      "contribution_cn": "We introduce Twin-in-the-Loop, which couples a video generator with a shared digital twin: the generator produces interactions, and the twin stores the resulting object poses.",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video world model, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    }
+  ],
+  "cursor_summaries_completed": 2
+}

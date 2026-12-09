@@ -1,37 +1,7 @@
 {
-  "generated_at": "2026-12-08T22:40:12+00:00",
+  "generated_at": "2026-12-09T08:03:33+00:00",
   "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
   "papers": [
-    {
-      "id": "2612.10366",
-      "date": "2026-12-07",
-      "topics": [
-        "World Models"
-      ],
-      "title": "SemWM: Data-Efficient Streaming World Models with Semantic Action Priors",
-      "abstract": "Building interactive streaming world models typically requires large-scale action-labeled data and dedicated control branches trained from scratch. Meanwhile, converting an offline model to a few-step streaming generator under lightweight fine-tuning easily degrades model performance. We present SemWM, which builds first-person and third-person four-step streaming world models on the frozen MiniMax-H3 backbone with roughly 10K labeled clips each. To better use the pretrained text-following prior, we initialize a learnable semantic action bank from motion-descriptive sentences and optimize it jointly with attention LoRA during offline training. We introduce full-clip block-wise causal attention, a sliding-window KV cache, and a first-chunk attention sink in stages to prevent simultaneous changes in causal direction and history truncation from degrading control. We then apply online causal consistency distillation and autoregressive distribution matching distillation to obtain a four-step streaming generator. Action-control and VBench evaluations on held-out test sets show that both models achieve reliable action following, smooth switching, and consistent visual quality at four denoising steps. Ablations confirm that semantic initialization and joint updates are essential for data-efficient control. Under the same training budget, staged streaming adaptation outperforms direct sliding-window training on both interactive control and visual quality. These results suggest that language-guided action conditioning and staged streaming adaptation can effectively turn pretrained video models into streaming world models under low data and parameter budgets. Project page, code, and model weights are available at https://liyuyao1216.github.io/SemWM/.",
-      "authors": [
-        "Yuyao Li",
-        "Ziyang Zhang",
-        "Yubin Jing",
-        "Haofan Wang",
-        "Yichen Gong"
-      ],
-      "url": "http://arxiv.org/abs/2612.10366v1",
-      "categories": [
-        "cs.CV"
-      ],
-      "comment": "",
-      "score": 80,
-      "priority": "must-read",
-      "summary_cn": "SemWM 将冻结的 MiniMax-H3 视频扩散模型适配为支持第一人称和第三人称交互的四步流式世界模型。方法利用描述可见运动的自然语言句子初始化可学习动作表示，并与注意力 LoRA 联合训练；随后依次进行全片段分块因果适配、滑动窗口与首块注意力汇聚点适配，以及在线因果一致性蒸馏和自回归分布匹配蒸馏。使用约 1 万个动作标注片段的实验显示，模型能够在恒定内存和较低采样步数下实现较好的动作跟随、动作切换、停止控制和视觉连续性，且分阶段适配优于直接滑动窗口训练。",
-      "contribution_cn": "1. 提出语义初始化的可学习动作库：用运动描述句子的预训练词嵌入初始化离散动作表示，并与注意力 LoRA 联合优化，在有限标注数据下提升动作可控性。2. 提出分阶段的离线到流式适配流程：先学习全片段分块因果依赖，再适应滑动窗口 KV 缓存和首块注意力汇聚点，最后进行因果一致性蒸馏与分布匹配蒸馏。3. 在 MiniMax-H3 上构建第一人称和第三人称四步交互式流式世界模型，仅使用约 1 万个动作标注片段，并在动作控制和 VBench 指标上取得较好的结果。4. 通过消融实验验证语义初始化、动作库联合更新和分阶段流式适配的有效性。",
-      "relevance_cn": "该论文直接面向视频生成、视频扩散和动作条件视觉世界模型。它将预训练视频扩散模型转化为可交互的闭环流式生成器，支持用户在生成过程中连续输入离散动作，并通过自回归生成历史实现长时段滚动。四步去噪、在线因果一致性蒸馏、分布匹配蒸馏、滑动窗口 KV 缓存和首块注意力汇聚点分别对应研究重点中的实时生成、少步蒸馏、因果与流式生成、缓存复用和长视频上下文管理。分阶段改变注意力因果性与历史窗口的策略，也为提升轻量微调下的控制稳定性提供了具体方案。",
-      "limitations_cn": "论文未设置专门的局限性章节。根据论文内容可见的限制包括：模型主要支持离散键盘动作，而非连续控制或更丰富的多模态动作接口；滑动窗口容量固定为 3 个片段，长期历史信息会被截断，首块汇聚点也可能不足以表达复杂长期依赖；每个生成片段约为 0.7 秒，论文没有明确报告端到端实际帧率、硬件占用或与实时交互之间的详细延迟关系；训练数据混合了游戏、真实视频和合成视频，且第一人称与第三人称模型分别使用有限规模数据，跨领域泛化能力仍需进一步验证；评估主要基于离线保留测试集、预设动作序列、VBench 和有限的人类偏好比较，论文未明确说明在真实用户闭环交互或更长时间跨度下的性能上限。",
-      "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "构建交互式流式世界模型通常需要大规模的动作标注数据，以及从头训练的专用控制分支。同时，在轻量微调条件下将离线模型转换为少步流式生成器，容易导致模型性能下降。我们提出 SemWM：在冻结的 MiniMax-H3 主干上，分别使用约 1 万个带标注片段，构建第一人称和第三人称的四步流式世界模型。为了更好地利用预训练模型的文本跟随先验，我们根据描述运动的句子初始化一个可学习的语义动作库，并在离线训练期间将其与注意力 LoRA 联合优化。我们分阶段引入全片段分块因果注意力、滑动窗口 KV 缓存和首块注意力汇聚点，以避免因果方向与历史截断同时变化而削弱控制能力。随后，我们应用在线因果一致性蒸馏和自回归分布匹配蒸馏，获得四步流式生成器。在保留测试集上的动作控制和 VBench 评估表明，两个模型在四次去噪步数下都能实现可靠的动作跟随、平滑切换和稳定的视觉质量。消融实验确认，语义初始化和联合更新对于数据高效控制都十分重要。在相同训练预算下，分阶段的流式适配在交互控制和视觉质量方面均优于直接进行滑动窗口训练。结果表明，在较低的数据量和参数预算下，语言引导的动作条件与分阶段流式适配能够有效地将预训练视频模型转化为流式世界模型。项目主页、代码和模型权重见：https://liyuyao1216.github.io/SemWM/。",
-      "note_path": "2026-12-08/2612.10366-semwm-data-efficient-streaming-world-models-with.md"
-    },
     {
       "id": "2612.11656",
       "date": "2026-12-07",
@@ -62,136 +32,44 @@
       "comment": "34 pages, 14 figures. Project page: https://joshmiao.github.io/UniWAVE/",
       "score": 76,
       "priority": "must-read",
-      "summary_cn": "UniWAVE 将 RGB 观测、机器人动作和点图统一表示为视频流，并通过共享的视频 VAE 与扩散 Transformer 进行建模。它把末端执行器位姿投影到机器人坐标系下的固定正交平面，形成紧凑、相机解耦的双臂动作视频，从而无需多视角生成或专门预训练即可直接预测动作。结合稀疏视觉记忆、结构化跨模态注意力和模态特定噪声配置，同一架构可用于策略生成、动作条件世界建模和逆动力学建模。UniWAVE 在 RoboDojo、RoboTwin 2.0 及真实机器人任务上取得较强结果，并实现较低推理延迟；但在随机化泛化和受扰动作条件下仍存在提升空间。",
-      "contribution_cn": "1. 提出以机器人为中心、与相机解耦且紧凑的动作视频表示，通过固定正交平面编码位姿，支持双臂操作和动作分块，并可从视频模型输出中恢复可执行动作。2. 提出统一的视频专用闭环策略框架，将 RGB、动作和点图作为视频流共同建模，利用稀疏记忆和结构化注意力进行高效推理。3. 在统一的流匹配架构中支持策略生成、动作条件世界建模和逆动力学建模，仅通过调整条件与噪声分配即可切换任务。4. 在仿真基准和真实机器人实验中验证了方法的有效性、动作恢复精度、闭环控制性能及对分布外条件的泛化能力。",
-      "relevance_cn": "该论文与研究重点高度相关：它直接研究动作条件视觉世界模型和闭环机器人控制，将未来 RGB、动作及点图联合生成，用视频模型学习物理动态与动作结果之间的关系。其视频专用策略可直接输出动作，避免传统 WAM 中额外动作专家或逆动力学模块造成的视觉预测—控制脱节。论文还采用稀疏视觉记忆、动作分块和共享视频潜变量以降低推理成本，面向长时序、流式闭环执行具有实际意义。UniWAVE 基于视频扩散/流匹配模型，但重点不在通用视频生成或蒸馏，而在将视频生成能力迁移到实时具身控制。",
-      "limitations_cn": "论文明确显示，RoboDojo 中的随机化泛化和开放词汇设置仍有较大提升空间；在 RoboTwin 2.0 的清洁到随机场景迁移中，部分经过具身预训练的基线仍然更强。受扰动作下，UniWAVE 的逆动力学位姿误差并非始终优于所有基线，OpenWAM 仍具有更好的位置恢复表现。点图在完整训练数据下可能带来轻微性能下降，论文认为这可能源于辅助几何信息需求降低及过拟合。论文未明确说明更大规模场景、更多机器人形态、极低延迟硬件部署或长期连续运行下的性能。",
+      "summary_cn": "UniWAVE 将 RGB 观测、机器人动作和点图统一表示为视频流，并利用共享的视频 VAE 与扩散 Transformer 进行联合建模。其核心是将双臂动作投影到机器人坐标系下三个固定正交平面，并将连续动作块压缩编码为动作帧，从而避免多视角生成、相机标定和额外动作专家。通过稀疏视觉记忆、结构化注意力和模态特定噪声分配，同一架构可执行策略生成、动作条件世界建模和逆动力学建模。实验表明，该方法在 RoboDojo、RoboTwin 2.0、逆动力学和真实机器人任务上具有较强性能，并在闭环控制中实现较低延迟。",
+      "contribution_cn": "1. 提出以机器人为中心、与相机解耦且紧凑的动作视频表示，通过固定正交投影编码位姿，支持双臂操作和动作分块，无需专门的多视角预训练或推理策略。2. 提出 UniWAVE 视频纯闭环策略，将 RGB、动作和点图统一为视频表示，并在单一架构中支持策略生成、动作条件世界建模和逆动力学建模。3. 通过仿真基准和真实机器人实验验证方法有效性；在分布外动作条件下也能较准确地建模视觉世界和逆动力学。",
+      "relevance_cn": "该论文与研究重点高度相关。它直接研究视频扩散模型在动作条件世界建模和闭环机器人控制中的应用，将未来 RGB、动作及点图作为多模态视频流联合生成。其结构化注意力结合初始观测、近期观测和当前观测形成稀疏视觉记忆，有助于长时序和闭环决策；动作分块与一次预测 32 个动作、执行部分动作后重新规划，体现了因果式滚动控制。固定投影、紧凑动作表示和共享视频 VAE 减少了多视角生成及额外动作专家带来的计算开销，重点解决视频策略的推理延迟问题。论文还报告了世界模型、逆动力学和实时性相关结果，因此对视频生成、动作条件模拟、缓存式记忆和高效闭环生成具有直接参考价值。",
+      "limitations_cn": "论文明确指出，随机化场景和开放词汇设置仍有较大提升空间。RoboTwin 2.0 的完整数据训练中，加入点图后的性能略低于不使用点图的版本，作者认为这可能是因为辅助几何信息需求有限并导致过拟合。动作表示依赖固定的机器人坐标系、与具体实体相关的工作空间边界和归一化设置，其跨机器人实体的适用范围仍未被充分验证。方法还使用轻量 CNN 辅助从压缩、含噪的动作视频中解码动作。论文未明确说明在更长时域、更多机器人类型、更高控制频率或更复杂真实环境中的扩展性，也未明确给出与所有相关实时视频生成方法统一条件下的系统吞吐量比较。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "世界动作模型（WAM）通过利用视频模型捕捉物理动力学并指导机器人行为，已成为具身智能领域一种很有前景的范式。然而，视频与机器人动作之间的表示鸿沟，通常需要额外的逆动力学模型（IDM）或动作专家，将生成的视频转换为可执行动作，导致视觉预测与机器人控制之间耦合松散。近期研究尝试直接在像素空间中渲染动作，从而为视频生成与机器人控制建立共享表示。但这些方法通常依赖通过专门预训练获得的、与相机相关的多视角生成能力来恢复三维动作，因此在不同机器人设置下的通用性受限。此外，多视角视频生成的高计算成本会带来显著的推理延迟，使这些方法不适用于闭环控制。本文提出 UniWAVE（Unifying World As Video for Embodied Intelligence），一种通用的视频专用框架，用于高效且准确的闭环机器人控制。具体而言，我们提出一种以机器人为中心、紧凑且与相机解耦的动作视频表示，使视频模型能够直接预测动作，而不对观测或动作配置施加特定要求。点图等其他输入模态也可以视频形式直接纳入该框架。UniWAVE 还在统一架构中支持策略生成、动作条件世界建模和逆动力学建模，并显著优于相应的基线方法。",
-      "note_path": "2026-12-08/2612.11656-uniwave-unifying-world-as-video-for-embodied-int.md"
+      "abstract_cn": "世界动作模型（WAM）通过利用视频模型捕捉物理动力学并指导机器人行为，已成为具身智能领域一种很有前景的范式。然而，视频与机器人动作之间的表示鸿沟通常需要额外的逆动力学模型（IDM）或动作专家，将生成的视频转换为可执行动作，使视觉预测与机器人控制之间的耦合较为松散。近期研究尝试直接在像素空间中渲染动作，从而为视频生成与机器人控制建立共享表示。但这些方法通常依赖通过专门预训练获得的、与相机相关的多视角生成能力来恢复三维动作，这限制了它们在不同机器人设置中的通用性。此外，多视角视频生成的高计算成本会带来显著的推理延迟，使这些方法不适用于闭环控制。本文提出 UniWAVE（Unifying World As Video for Embodied Intelligence），一种通用的视频纯方法，用于高效且准确的闭环机器人控制。具体而言，我们提出一种以机器人为中心、紧凑且与相机解耦的动作视频表示，使视频模型能够直接预测动作，而不对观测或动作配置施加特定要求。点图等其他输入模态也可以视频形式直接纳入该框架。UniWAVE 还在统一架构中支持策略生成、动作条件世界建模和逆动力学建模，并显著优于相应基线。在 RoboDojo 基准上，在没有专门预训练的情况下，UniWAVE 达到 21.11% 的成功率和 27.29 的得分。在 RoboTwin 2.0 以及真实世界实验中取得的强劲结果进一步证明了 UniWAVE 作为一种高效、稳健的闭环视频纯策略的有效性。",
+      "note_path": "2026-12-09/2612.11656-uniwave-unifying-world-as-video-for-embodied-int.md"
     },
     {
-      "id": "2612.10559",
+      "id": "2612.11880",
       "date": "2026-12-07",
       "topics": [
-        "World Models"
+        "Video Generation"
       ],
-      "title": "LinearEWM: Linear-Time Action-Conditioned Embodied World Model as Robot Simulator",
-      "abstract": "Robot policy learning requires extensive interaction, yet exploration on physical hardware is costly and poses safety risks. A substantial sim-to-real gap limits the transfer of policies trained in physics-based simulators. To address these challenges, we introduce LinearEWM, a video world model that acts as a fast, closed-loop simulator for robot manipulation. Given a sequence of end-effector poses and gripper states, it predicts what the head camera and the two wrist cameras will see next. Our robot action positional embedding RPE encodes dual-wrist poses using per-token ray-coordinate transforms with linear complexity. Multiview Plücker encodes robot actions as dense ray fields aligned with the head and wrist views and injects the resulting features as per-token residuals. Together, these encodings form Unified Robot Action Encoding URAE, a lightweight adapter (0.2x the backbone parameters) that conditions a pretrained video transformer on robot actions. Furthermore, LinearEWM pairs the hybrid-attention Sana Video 2.0 backbone with four-step distillation for closed-loop video generation. On the official TriWorldBench benchmark for video generation quality, LinearEWM achieves the state-of-the-art score. We also validate LinearEWM as a simulator for improving downstream robot policies. Policies trained on its generated videos gain 26.5 points on RoboTwin (from 71.5% to 98.0%) and 8.7 points on LIBERO (from 88.1% to 96.8%) over their SFT baselines. Finally, real-robot experiments show that a policy trained on LinearEWM rollouts achieves improvements comparable to one trained on real-robot data.",
+      "title": "EdenLive: Real-Time Generative Rendering from Any Visual Reference",
+      "abstract": "We present EdenLive, a real-time generative video renderer for interactive applications in the Project Eden series. EdenLive continuously renders enhanced and stylized video from reference videos of different geometric granularities that range from proxy videos, namely simplified renderings produced by a coding agent or a game engine, to directly recorded videos, with a target first frame and a text prompt as input to guide the appearance. This design conveys the world state to the model through the reference video and thereby decouples its interaction-induced evolution from visual rendering: the upstream code or engine maintains the game logic and world state explicitly and precisely, whereas EdenLive renders reference video into detailed visual output. This separation enables the world state to be inspected, modified, and tested directly, and interaction can extend to any quantity exposed by the upstream program. To handle references for diverse rendering scenarios, we employ a vision encoder that maps them into a shared feature space despite their differences in geometric granularity and appearance, and condition the video generation model on these features, which mitigates leakage of the reference appearance into the generated video. To enable streaming generation, we distill the generator into a few-step chunk-wise autoregressive model and deploy it in a serving system that pipelines program simulation, reference encoding, and generation with a one-chunk lookahead, so that the system presents the generated video in real time and responds to user interaction. Experiments on short- and long-horizon generation show that EdenLive achieves good reference control and visual quality, while generating 720P videos in real time at over 24 FPS on a single GPU.",
       "authors": [
-        "Hongyu Yan",
-        "Jiahang Cao",
-        "Hang Lai",
-        "Hangjun Ye",
-        "Tao Kong",
-        "Xinghang Li",
-        "Yadong Mu"
+        "Zehuan Huang",
+        "Tian-Xing Xu",
+        "Chunli Peng",
+        "Cheng Zhang",
+        "Zeyi Zheng",
+        "Yifei Song",
+        "Zekai Gu",
+        "Zhipeng Yu",
+        "Peng Wang",
+        "Yan-Pei Cao"
       ],
-      "url": "http://arxiv.org/abs/2612.10559v1",
-      "categories": [
-        "cs.RO"
-      ],
-      "comment": "",
-      "score": 76,
-      "priority": "must-read",
-      "summary_cn": "LinearEWM 是一个面向双臂机器人操作的动作条件视频世界模型，将头部和左右腕部摄像头的观测统一建模为三视角未来视频，并通过闭环交互为策略提供视觉模拟环境。其核心是 URAE：RPE 在潜变量切片级别利用射线坐标变换编码双臂位姿，多视角 Plücker 在帧级别注入与各摄像头视角对齐的稠密几何信息，同时结合夹爪命令和机器人状态。模型采用 Sana Video 2.0 的混合线性注意力主干和四步分布匹配蒸馏，以降低反复 rollout 的生成成本。在 TriWorldBench 上取得 67.63 的最高 TWB-Score，并在 LIBERO 长时视频生成中达到 72.7 FPS。利用其生成轨迹进行策略训练后，RoboTwin 平均成功率达到 98.0%，LIBERO 达到 96.8%；在三个真实机器人任务上，生成数据训练的策略平均成功率最高达到 48%，与人工 DAgger 相当。",
-      "contribution_cn": "1. 提出统一机器人动作编码 URAE，将双臂动作转换为逐潜变量切片的 RPE 几何编码和逐视频帧的多视角 Plücker 射线场，在不增加视频 token 序列长度的情况下控制预训练视频 Transformer，并保持头部与双腕视角同步。2. 将 URAE 与 Sana Video 2.0 的混合线性注意力架构及四步分布匹配蒸馏结合，实现面向闭环策略交互的快速视频生成；在单张 RTX 4090 上约 1 秒生成 40 帧、480p 视频。3. 在 TriWorldBench 上系统评估生成质量，并在 RoboTwin、LIBERO 和真实机器人上验证生成 rollout 对下游策略学习的作用。4. 实验证明，显式的动作几何编码能够提升轨迹准确性、时间一致性和多视角一致性，并改善长时程视频质量与策略成功率。",
-      "relevance_cn": "该论文与研究重点高度相关。它直接研究动作条件视频世界模型，将末端执行器位姿、夹爪状态和机器人状态作为条件，预测多视角未来观测，并通过策略提出动作、模型生成观测、策略再次行动的方式实现闭环仿真。其混合线性注意力、四步蒸馏和轻量级 URAE 面向实时及低延迟生成，适合反复调用的策略交互；模型在 LIBERO 上达到 72.7 FPS，并报告了对长视频 rollout 的质量保持能力。RPE 和多视角 Plücker 编码利用射线几何对齐机器人动作与摄像头视角，属于显式空间控制机制。论文还涉及双臂同步、多视角一致性、长时程生成、策略训练和真实机器人 sim-to-real 验证，但并非自回归 token 生成或显式缓存复用方法。",
-      "limitations_cn": "论文明确指出，真实机器人实验仅覆盖三个任务，且没有跨试验和随机种子的 uncertainty estimates；模型对其他物体、更长时间范围和其他机器人平台的泛化能力仍未验证。LinearEWM 只预测 RGB 观测，不预测接触力或机器人状态，因此看似合理的视频可能掩盖抓取失败或碰撞，相关误差也可能在闭环过程中累积。RPE 和多视角 Plücker 编码依赖视角同步和准确的摄像头标定。论文还指出，RPE 分支本身采用缩放点积注意力，具有 token 对之间的二次计算成本。真实机器人结果中，LinearEWM DAgger 在平均任务成功率上低于人工 DAgger，且最终接触密集步骤仍较难建模；硬件实验规模有限。对于模型在更广泛场景中的安全性、校准不确定性以及长期 rollout 的系统性失效，论文未明确说明。",
-      "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "机器人策略学习需要大量交互，但在实体硬件上进行探索成本高且存在安全风险。基于物理的模拟器训练出的策略受到显著的仿真到现实差距限制。为应对这些挑战，我们提出 LinearEWM，这是一种视频世界模型，可作为用于机器人操作的快速闭环模拟器。给定一系列末端执行器位姿和夹爪状态，它预测头部摄像头及左右腕部摄像头接下来将看到的内容。我们的机器人动作位置嵌入（RPE）通过逐 token 的射线坐标变换，以线性复杂度编码双腕位姿。多视角 Plücker 编码将机器人动作表示为与头部和腕部视角对齐的稠密射线场，并将生成的特征作为逐 token 残差注入。二者共同构成统一机器人动作编码（URAE），这是一个轻量级适配器，其参数量约为主干网络的 0.2 倍，用于使预训练视频 Transformer 受机器人动作条件控制。此外，LinearEWM 将混合注意力 Sana Video 2.0 主干网络与四步蒸馏结合，用于闭环视频生成。在官方 TriWorldBench 视频生成质量基准上，LinearEWM 获得了当前最佳成绩。我们还验证了 LinearEWM 作为模拟器提升下游机器人策略的能力。在其生成视频上训练的策略，相比 SFT 基线，在 RoboTwin 上提升了 26.5 个百分点（从 71.5% 提升至 98.0%），在 LIBERO 上提升了 8.7 个百分点（从 88.1% 提升至 96.8%）。最后，真实机器人实验表明，在 LinearEWM 生成的 rollout 上训练的策略能够取得与使用真实机器人数据训练的策略相当的提升。",
-      "note_path": "2026-12-08/2612.10559-linearewm-linear-time-action-conditioned-embodie.md"
-    },
-    {
-      "id": "2612.10325",
-      "date": "2026-12-07",
-      "topics": [
-        "World Models",
-        "Autoregressive and Streaming Video"
-      ],
-      "title": "Source Motion Forcing for Trajectory-Consistent Causal Video Generation",
-      "abstract": "Block-causal autoregressive (AR) video diffusion is widely adopted for streaming generation and world modeling because it pairs parallel teacher-forcing flow matching (FM) during training with key-value (KV) caching at inference. However, FM supervises denoising only at noisy future destinations, propagating gradients to clean historical object tokens solely through cross-chunk attention and leaving the source states that write the KV cache without direct motion supervision. Analyzing cached representations shows that future displacement emerges in intermediate clean-history states upstream of KV routing. We therefore propose Source Motion Forcing (SMF), which attaches a lightweight, training-only head to directly regress next-chunk 2D displacements from intermediate clean-history object tokens, overcoming indirect cross-chunk credit assignment with zero inference overhead. On pretrained Wan2.1, SMF accelerates convergence to match 70-epoch FM by epoch 50, raises five-epoch parabolic test accuracy from 37.99% to 48.32% (reducing latent prediction MSE by 24.8%), and lowers rollout trajectory error in 3D billiards over FM and geometry attention distillation across multi-seed evaluations.",
-      "authors": [
-        "Kai Wu",
-        "Lesi Wei",
-        "Xinji Tan",
-        "Shuning Jia",
-        "Jiabo Zhan",
-        "Hao Yu",
-        "Chun Yuan"
-      ],
-      "url": "http://arxiv.org/abs/2612.10325v1",
+      "url": "http://arxiv.org/abs/2612.11880v1",
       "categories": [
         "cs.CV"
       ],
-      "comment": "",
-      "score": 75,
-      "priority": "skim",
-      "summary_cn": "Block-causal autoregressive (AR) video diffusion is widely adopted for streaming generation and world modeling because it pairs parallel teacher-forcing flow matching (FM) during training with key-value (KV) caching at inference.",
-      "contribution_cn": "请快速查看方法图和主要实验表确认具体贡献。",
-      "relevance_cn": "匹配研究线：streaming video, efficient generation；关键词：world model, autoregressive, causal video, streaming, distillation, cache",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2612.07837",
-      "date": "2026-12-04",
-      "topics": [
-        "Video Generation",
-        "World Models"
-      ],
-      "title": "Beyond Pixels: Grounding Video World Models with State-Centric Information",
-      "abstract": "Video world models are trained to predict future video frames from a stream of input actions, with the hope of unlocking fast, interactive and physics-accurate simulation environments from video data only. Many state-of-the-art world models rely on off-the-shelf VAE encoders of text-to-video generative models, thus inheriting from their ad-hoc latent space, which is also hard to interpret or control, and is not built with the task of world modeling in mind. In contrast, in settings where hard-coded physics simulations are standard (e.g., autonomous driving or robotics), world models often rely on explicit 3D, sensor information or dedicated logic engines. In this work, we study how explicit state information can be used alongside video data to unlock new properties of video world models: We first show that a modular training recipe enables improved efficiency. We also exploit the structure of the state space to infuse LLM priors during training as a form of data augmentation to correct policy bias or introduce novel actions. Second, we propose a dual-stream model where states and frames are noised separately, such that the model can also train on unpaired data: With only 10% of the clips paired and the rest video-only, it comes within 0.4 gFID of the fully paired model with the same state error. We show that modeling both the states and video streams jointly also induces a natural measure of uncertainty of the full world state, which may only be partially observable in the video. Finally, we design state-based metrics for the Rocket Science dataset to evaluate the world model's in-game physics understanding, and confirm our main findings on a second game, ViZDoom.",
-      "authors": [
-        "Alyx Liao",
-        "Vaclav Volhejn",
-        "Amelie Royer"
-      ],
-      "url": "http://arxiv.org/abs/2612.07837v1",
-      "categories": [
-        "cs.CV",
-        "cs.AI"
-      ],
-      "comment": "http://kyutai.org/beyondpixels",
-      "score": 75,
-      "priority": "skim",
-      "summary_cn": "Video world models are trained to predict future video frames from a stream of input actions, with the hope of unlocking fast, interactive and physics-accurate simulation environments from video data only.",
-      "contribution_cn": "Second, we propose a dual-stream model where states and frames are noised separately, such that the model can also train on unpaired data: With only 10% of the clips paired and the rest video-only, it comes within 0.4 gFID of the fully paired model with the same state error.",
-      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video world model, interactive, driving, simulation, text-to-video",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2612.10628",
-      "date": "2026-12-07",
-      "topics": [
-        "Efficient Video Diffusion"
-      ],
-      "title": "StudentProbe: What Survives Distillation in Training-Free Video Diffusion Acceleration",
-      "abstract": "Video generation is increasingly served by distilled students---few-step and autoregressive models that produce a clip in a handful of network calls---yet the training-free accelerators deployed on them, from feature caches to sparse attention, were designed and calibrated on 30--50-step teachers. Whether these accelerators survive distillation has so far been assumed rather than measured. We introduce StudentProbe, to our knowledge the first protocol that measures each student against its own teacher under controlled conditions: at matched noise level, on the states the student actually visits and on one GPU type, with predictions registered before held-out tests on a new family, scale, prompt set and GPU. Recent work concludes that distillation leaves little redundancy or sparsity to exploit; StudentProbe shows the opposite at the level of the network: students keep their teachers' attention concentration and features. What changes is the sampling grid, whose few wide steps remove step-to-step redundancy and amplify early errors, and the system, where the decoder and the attention kernel now cap the gain. This single picture explains why cache signals calibrated on teachers mis-rank the steps a student can skip, and why block-sparse attention over position blocks, even with oracle selection or compensation, drifts further than running one step fewer at equal latency. StudentProbe replaces teacher-side calibration with a few minutes of measurement on the student that predicts the speedup and the lowest-drift skip positions; guided by it, released components set a reference point of 2.5--3.5$\\times$ end to end on four students, at a measured cost in motion (all four) and aesthetics (three) on untouched prompts. We will release StudentProbe and its full registration record.",
-      "authors": [
-        "Runguo Li",
-        "Zhixuan Liang",
-        "Xuhan Sheng",
-        "Hongye Yang",
-        "Dezhen Lu",
-        "Chuangqi Li",
-        "Fei Shen",
-        "Chuang Yang",
-        "Xiaoshuai Hao",
-        "Li Zhang"
-      ],
-      "url": "http://arxiv.org/abs/2612.10628v1",
-      "categories": [
-        "cs.CV",
-        "cs.LG"
-      ],
-      "comment": "26 pages (main paper, references, supplementary material). Ancillary file: supplementary video (supp_video.mp4)",
-      "score": 70,
-      "priority": "skim",
-      "summary_cn": "Video generation is increasingly served by distilled students---few-step and autoregressive models that produce a clip in a handful of network calls---yet the training-free accelerators deployed on them, from feature caches to sparse attention, were designed and calibrated on 30--50-step teachers.",
-      "contribution_cn": "We introduce StudentProbe, to our knowledge the first protocol that measures each student against its own teacher under controlled conditions: at matched noise level, on the states the student actually visits and on one GPU type, with predictions registered before held-out tests on a new family, scale, prompt set and GPU.",
-      "relevance_cn": "匹配研究线：efficient generation, video generation；关键词：autoregressive, acceleration, few-step, distillation, sparse attention, cache",
+      "comment": "See project page at https://vast-eden.ai/?p=edenlive",
+      "score": 72,
+      "priority": "must-read",
+      "summary_cn": "We present EdenLive, a real-time generative video renderer for interactive applications in the Project Eden series.",
+      "contribution_cn": "We present EdenLive, a real-time generative video renderer for interactive applications in the Project Eden series.",
+      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：interactive, simulation, autoregressive, streaming, real-time, few-step",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     },
@@ -222,40 +100,39 @@
       "comment": "42 pages, 7 figures, including supplementary material. Haowen Gong, Qiming Qiu, and Mazeyu Ji contributed equally. Mazeyu Ji is the project lead. Fangneng Zhan is the corresponding author. Project page at https://boardersmoved.github.io/roboworld100-page/",
       "score": 70,
       "priority": "skim",
-      "summary_cn": "Action-conditioned world models promise learned simulators for robot policy evaluation and reinforcement learning, but must capture physical interactions beyond the execution patterns of individual tasks.",
-      "contribution_cn": "We introduce RoboWorld100, a framework and benchmark integrating human-play data collection with world-model training and evaluation.",
-      "relevance_cn": "匹配研究线：world model；关键词：world model, action-conditioned, closed-loop",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
+      "summary_cn": "论文提出 RoboWorld100，一个面向动作条件机器人世界模型的数据集与评估框架，包含104个任务—平台设置、10类交互、9种采集平台和6类相机视角，结合真实与仿真环境中的人类任务相关探索数据。作者在视觉质量之外，引入基于逆动力学的动作一致性、基于进度模型的任务进度一致性，以及连续长时滚动稳定性评估。实验比较了多个世界模型，显示探索数据在相同训练预算下可改善预测质量、动作和任务进度一致性；基于探索数据训练的模型还能更准确地估计策略成功率，并通过模型内强化学习提升真实机器人成功率。",
+      "contribution_cn": "提出覆盖广泛机器人平台、交互类别和观测配置的任务相关人类探索数据集，包含104个任务—平台设置和约1.3万条轨迹；提出将视觉质量、动作一致性和任务进度一致性结合的成对评估协议，并通过连续滚动评估长时稳定性；在匹配训练预算下验证探索数据对世界模型预测的价值；评估学习型模拟器在固定策略成功率估计、模型内强化学习和真实机器人迁移中的实用性。",
+      "relevance_cn": "论文直接研究动作条件视觉世界模型及其作为闭环机器人模拟器的应用，涵盖策略评估、模型内强化学习和仿真到真实迁移。其任务进度一致性和长时滚动评估与闭环模拟和长视频生成密切相关，因为模型需要在连续预测中保持动作后果和任务状态的一致性。数据集涉及多种机器人、相机和交互类型，有助于研究跨平台的物理交互建模。论文未重点讨论自回归架构、因果或流式生成、实时生成、蒸馏、稀疏注意力或缓存复用。",
+      "limitations_cn": "论文明确指出，现有指标不能直接评估接触和形变是否正确；测试的视觉语言模型无法可靠判断这些细粒度物理效果。人类探索数据受操作员经验、场景设计和采集成本影响，罕见交互以及学习策略可能遇到的状态可能覆盖不足。实验仍存在仿真到真实的性能差距，结果主要在所测试的任务和平台上验证。动作一致性依赖平台特定的逆动力学模型，任务进度一致性依赖固定的进度模型，因此这些指标并不等同于完整的物理正确性。论文未明确说明更广泛场景下的实时生成效率、推理延迟或计算成本。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "以动作条件为输入的世界模型有望成为用于机器人策略评估和强化学习的学习型模拟器，但必须捕捉超越单个任务执行模式的物理交互。与任务相关的探索能够突破既定解决方案，扩大交互覆盖范围；然而，现有探索数据集在任务、机器人平台和观测多样性方面仍然有限。我们提出 RoboWorld100，这是一个将人类探索数据采集与世界模型训练和评估相结合的框架与基准。该基准覆盖十类操作与物理交互，以及真实和仿真环境中的100多个任务—平台设置，涵盖多种机器人、采集方式和相机配置。除了视觉质量之外，我们的评估还衡量动作一致性和任务进度一致性，以判断预测是否忠实反映给定动作及其执行结果。闭环策略评估和模型内强化学习进一步考察学习到的动力学是否支持策略优化，以及性能改进能否迁移到真实机器人。"
     },
     {
-      "id": "2612.09450",
-      "date": "2026-12-06",
+      "id": "2612.12341",
+      "date": "2026-12-08",
       "topics": [
+        "Video Generation",
         "Autoregressive and Streaming Video"
       ],
-      "title": "Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction",
-      "abstract": "World models enable interactive generation by evolving virtual environments in response to user actions. While traditionally driven by discrete controls, real-time video-to-video world models support richer interactions by continuously responding to visual inputs. Such interactions can span long horizons, requiring the generated world to remain consistent with the input. However, these behaviors are often sparsely represented in training data and fragile in aggressively distilled autoregressive generators. Mode-seeking distillation can suppress rare interaction trajectories, leaving successful behaviors inaccessible to reinforcement learning; supervised fine-tuning on the few-step model can degrade generation quality. We introduce Recover, Then Reinforce (RTR), a two-stage post-training framework for enhancing long-horizon interactions in distilled autoregressive models. The recovery stage fine-tunes the non-distilled teacher on interaction data and transfers the resulting task vector to the distilled generator, making successful interactions reachable without redistillation. The reinforcement stage optimizes the recovered generator using its own rollouts through Dual-horizon Autoregressive Video Policy Optimization (DAVPO), which estimates each chunk's advantage at two horizons: short-horizon credit captures its immediate consequences, while long-horizon credit captures its impact over the remainder of the episode. We evaluate RTR on Lucy, a real-time video world model, across three interaction scenarios: ball interaction, cat following, and punching bag interaction. RTR reduces trajectory error by 73.6%, 67.8%, and 21.3% over the baseline. Live deployments demonstrate that these improvements persist during real-time interaction.",
+      "title": "ARMem: Autoregressive Latent Memory for Streaming Video Generation",
+      "abstract": "Long-horizon autoregressive (AR) video generation requires compact memory that preserves persistent information while adapting to evolving content. Existing methods typically preserve history through post-hoc selection or compression of previously generated visual representations and reuse them as static context. While effective for preserving past information, these static memories cannot adapt to evolving video dynamics and may lead to quality degradation during long rollouts. In this work, we introduce ARMem, an autoregressive memory paradigm that extends AR modeling from video generation to memory evolution. Specifically, memory is represented as compact latent tokens that are jointly denoised with video tokens in a shared diffusion transformer. At each step, the previous memory state guides video synthesis, while newly generated content is incorporated into the next memory state to support subsequent generation. To mitigate optimization conflicts between video generation and memory evolution, we introduce Dual-LoRA Self-Attention, which decouples their parameter adaptations. We further introduce a Historical Readout Task that explicitly supervises the evolving memory to retain future-useful information, such as subject identity. Extensive experiments on LTX and Wan demonstrate improved short-video quality and long-horizon performance under bounded memory constraints. The code is available at https://github.com/wangruoyu02/ARMem.",
       "authors": [
-        "Chuyang Ke",
-        "Nikhil Vemuri",
-        "Kuangxiao Gu",
-        "Gabriele Serussi",
-        "Kfir Aberman",
-        "Noam Malali",
-        "Chaim Baskin"
+        "Ruoyu Wang",
+        "Qingdong He",
+        "Xu Peng",
+        "Yu Wu",
+        "Yabiao Wang"
       ],
-      "url": "http://arxiv.org/abs/2612.09450v1",
+      "url": "http://arxiv.org/abs/2612.12341v1",
       "categories": [
-        "cs.CV",
-        "cs.LG"
+        "cs.CV"
       ],
       "comment": "",
-      "score": 70,
+      "score": 68,
       "priority": "skim",
-      "summary_cn": "World models enable interactive generation by evolving virtual environments in response to user actions.",
-      "contribution_cn": "We introduce Recover, Then Reinforce (RTR), a two-stage post-training framework for enhancing long-horizon interactions in distilled autoregressive models.",
-      "relevance_cn": "匹配研究线：efficient generation, world model；关键词：world model, video world model, interactive, autoregressive, real-time, few-step",
+      "summary_cn": "Long-horizon autoregressive (AR) video generation requires compact memory that preserves persistent information while adapting to evolving content.",
+      "contribution_cn": "In this work, we introduce ARMem, an autoregressive memory paradigm that extends AR modeling from video generation to memory evolution.",
+      "relevance_cn": "匹配研究线：streaming video, video generation；关键词：autoregressive, streaming, video generation, video synthesis",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     },
@@ -320,7 +197,133 @@
       "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, driving, simulation, cache, video generation",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.13170",
+      "date": "2026-12-08",
+      "topics": [
+        "World Models"
+      ],
+      "title": "ActRefiner: Spatially Grounded Action Conditioning for Precise Action Following in World Models",
+      "abstract": "World models learn real-world causal dynamics from action-conditioned videos. Applications in robotic data generation, motion planning, and policy evaluation require faithful action-conditioned visual predictions. However, existing methods largely prioritize visual quality over modeling the causal consequences of input actions. As a result, these models may generate visually plausible futures that do not faithfully follow the given actions. To address this limitation, we propose ActRefiner, an efficient plug-and-play module that enables predicted futures to follow the given actions more faithfully. ActRefiner spatially reweights the model's existing action-conditioning signals, concentrating them in action-relevant regions. Implemented as a Transformer with at most 200M parameters, ActRefiner requires only a single training run and can then be deployed across diverse world models. Meanwhile, we introduce ActBench, the first trajectory-based benchmark for precise action following in action-conditioned world models. By comparing generated and simulator keypoint trajectories, ActBench directly evaluates action-following fidelity and sensitivity to action perturbations without relying on black-box VLM judges. Across 9 world models, ActBench reveals that existing models struggle to faithfully respond to subtle action changes, with average errors of 69.8% in direction and 108.8% in magnitude. Across 9 world models, the same ActRefiner improves the aggregate action-following score by 21.0% while preserving video quality in every setting. This improved action fidelity further translates into downstream utility, increasing the F1 score of VLA outcome prediction by 9.8% over the corresponding unrefined world models. Notably, ActRefiner also mitigates optimistic bias in world-model-based policy evaluation, reducing false-success predictions by 28.7% on average.",
+      "authors": [
+        "Changhao Ju",
+        "Donghai Hong",
+        "Yangbo Bian",
+        "Yaodong Yang",
+        "Juntao Dai",
+        "Jiaming Ji",
+        "Boyuan Chen"
+      ],
+      "url": "http://arxiv.org/abs/2612.13170v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "comment": "25 pages, including supplementary material. Project page: https://actrefiner.github.io/",
+      "score": 63,
+      "priority": "skim",
+      "summary_cn": "World models learn real-world causal dynamics from action-conditioned videos.",
+      "contribution_cn": "To address this limitation, we propose ActRefiner, an efficient plug-and-play module that enables predicted futures to follow the given actions more faithfully.",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, action-conditioned, efficient",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.13428",
+      "date": "2026-12-08",
+      "topics": [
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "Improving Hybrid Attention for Efficient Autoregressive Video Generation",
+      "abstract": "Hybrid attention bounds the growing key-value cache in autoregressive video generation, yet adapting pretrained models without training from scratch hinges on two challenges: (\\textbf{i}) aligning compact memory updates with chunk-wise generation, and (\\textbf{ii}) selecting which layers to replace without compounding errors across depth. We propose \\textbf{Video Hybrid Attention (VHA)}, which pairs an overlapping local softmax window with joint multi-frame memory updates. Rather than updating memory frame by frame, VHA constrains a shared-prior state jointly across correlated outgoing frames via a single linear solve, removing sequential write-order dependence while preserving temporal position. To select replacement layers under an exact budget, we introduce \\textbf{Discrete Layer Selection (DLS)}, which optimizes discrete layer sets through full-network feature alignment to capture cross-layer interactions rather than scoring layers in isolation. Combined with three-stage distillation, VHA and DLS preserve teacher quality at 50\\% replacement on VBench Short and Long, while a nominal 75\\% budget achieves a 2.14$\\times$ speedup and 51.7\\% peak memory reduction at 921 frames alongside a 4.19$\\times$ faster layer selection.",
+      "authors": [
+        "Liuzhou Zhang",
+        "Disen Lan",
+        "Harold Haodong Chen",
+        "Yuanlei Wang",
+        "Jingwen Wu",
+        "Kexu Cheng",
+        "Zhenhao Zhang",
+        "Haoqin Hong",
+        "Xinye Li",
+        "Harry Yang"
+      ],
+      "url": "http://arxiv.org/abs/2612.13428v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "",
+      "score": 62,
+      "priority": "skim",
+      "summary_cn": "Hybrid attention bounds the growing key-value cache in autoregressive video generation, yet adapting pretrained models without training from scratch hinges on two challenges: (\\textbf{i}) aligning compact memory updates with chunk-wise generation, and (\\textbf{ii}) selecting which layers to replace without compounding errors across depth.",
+      "contribution_cn": "We propose \\textbf{Video Hybrid Attention (VHA)}, which pairs an overlapping local softmax window with joint multi-frame memory updates.",
+      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：autoregressive, distillation, cache, efficient, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.11702",
+      "date": "2026-12-07",
+      "topics": [
+        "World Models"
+      ],
+      "title": "WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling",
+      "abstract": "Recent advances in LLM-based 3D modeling have made it possible to pair agent-built coarse proxies with video diffusion renderers, enabling a hybrid generation paradigm for interactive video world models. Scaling this paradigm requires models to handle diverse proxy types and varying levels of detail while maintaining consistent appearance across long trajectories and repeated visits. However, existing datasets are limited in scale and cover a narrow range of proxy fidelities and modalities, with short trajectories that lack sufficient loop closures for learning long-term consistency. To address these limitations, we introduce WorldRender, a comprehensive dataset for proxy-conditioned world modeling. It pairs RGB videos with colored and white-box proxies at three levels of detail, covering diverse local revisits and long traversals in both first- and third-person views. Each sequence also includes aligned ground-truth depth, normals, optical flow, and material buffers. To improve long-horizon consistency, we also develop a geometry-guided memory mechanism that retrieves complementary historical views as references for subsequent generation. Trained on WorldRender, the resulting model produces high-quality videos and surpasses state-of-the-art closed-source models in revisit consistency. Finally, we introduce a benchmark to evaluate appearance memory across scenes and revisit intervals, enabling systematic comparisons of how well models retain generated content under proxy control.",
+      "authors": [
+        "Chaofan Luo",
+        "Zihao Yang",
+        "Wangbo Yu",
+        "Wenbo Hu",
+        "Xiao-Lei Li",
+        "Yiran Wang",
+        "Zhihang Zhong",
+        "Shaofeng Zhang",
+        "Ying Shan",
+        "Yanyong Zhang"
+      ],
+      "url": "http://arxiv.org/abs/2612.11702v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "22 pages, 12 figures, including supplementary material",
+      "score": 61,
+      "priority": "skim",
+      "summary_cn": "Recent advances in LLM-based 3D modeling have made it possible to pair agent-built coarse proxies with video diffusion renderers, enabling a hybrid generation paradigm for interactive video world models.",
+      "contribution_cn": "To address these limitations, we introduce WorldRender, a comprehensive dataset for proxy-conditioned world modeling.",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video world model, interactive, video diffusion",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.13701",
+      "date": "2026-12-08",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Twin-in-the-Loop: Digital Twins as Persistent Shared State for Multi-Agent Video World Models",
+      "abstract": "When several people act in a shared virtual world, a change made by one must persist after it leaves view and appear to everyone who looks later. Video generators can synthesize realistic interactions, but maintaining the resulting object states across views and over time remains difficult. We introduce Twin-in-the-Loop, which couples a video generator with a shared digital twin: the generator produces interactions, and the twin stores the resulting object poses. Given renders of the twin and the participants' body motions, the generator jointly produces the two participants' egocentric views. Recovering shared object states from partial views requires linking the generated observations to the same object geometry. Our geometry interpreter predicts object IDs, NOCS maps, and depth to establish correspondences between generated pixels and the twin's known geometry. We combine these correspondences across views to recover object poses, which update the twin and condition later views through its renders. We construct two-person interaction data with synchronized egocentric videos and ground-truth object states for training and evaluation. Our experiments show that updating the twin from generated video makes later views more consistent with object changes made by another participant. Our demonstrations in rooms reconstructed from real captures show how video generation and persistent shared state can support worlds that evolve through participants' interactions.",
+      "authors": [
+        "Byungjun Kim",
+        "Hyunsoo Cha",
+        "Shengze Wang",
+        "Alex Trevithick",
+        "Shalini De Mello",
+        "Hanbyul Joo"
+      ],
+      "url": "http://arxiv.org/abs/2612.13701v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project page: https://twin-in-the-loop.github.io/",
+      "score": 61,
+      "priority": "skim",
+      "summary_cn": "When several people act in a shared virtual world, a change made by one must persist after it leaves view and appear to everyone who looks later.",
+      "contribution_cn": "We introduce Twin-in-the-Loop, which couples a video generator with a shared digital twin: the generator produces interactions, and the twin stores the resulting object poses.",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video world model, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
     }
   ],
-  "cursor_summaries_completed": 3
+  "cursor_summaries_completed": 2
 }
