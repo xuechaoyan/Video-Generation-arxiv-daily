@@ -1,4 +1,4 @@
-## Updated on 2026.12.10
+## Updated on 2026.12.11
 > Welcome to Video Generation papers! 
 
 > [Read the ranked daily research digest](docs/digests/latest.md) and [must-read notes](docs/notes/index.md).
@@ -17,6 +17,17 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-10**|**Self-Rendered Conditioning: Video Diffusion Models Predict the Depth to Control Their Own Camera**|Ahmed Bourouis et.al.|[2612.16863](http://arxiv.org/abs/2612.16863)|null|
+|**2026-12-10**|**WorldWithin: Native 3D Scene Generation in World Space with Video Diffusion Priors**|Zeyi Zheng et.al.|[2612.16406](http://arxiv.org/abs/2612.16406)|null|
+|**2026-12-10**|**AudioMixdown: Specialize with Multi-Reward RL, Then Distill into One Video-to-Audio Generative Model**|Sichen Zhu et.al.|[2612.16135](http://arxiv.org/abs/2612.16135)|null|
+|**2026-12-10**|**Recurrent Vision in Parallel: Spectral Convolutional State Space Models**|Drew Linsley et.al.|[2612.15938](http://arxiv.org/abs/2612.15938)|null|
+|**2026-12-09**|**Self-Supervised Camera-Controllable World Models with Latent Transform Attention**|Youngjoon Jeong et.al.|[2612.15909](http://arxiv.org/abs/2612.15909)|null|
+|**2026-12-09**|**Beyond Motion Copying: Instruction-Guided Character Animation via Instruction Contrast**|Luchao Qi et.al.|[2612.15464](http://arxiv.org/abs/2612.15464)|null|
+|**2026-12-09**|**Object Anchor:Scaling Instance-Centric Generative Video Rendering**|Liujia Ma et.al.|[2612.14777](http://arxiv.org/abs/2612.14777)|null|
+|**2026-12-09**|**Latent Motion Alignment for Video Diffusion**|Nick Stracke et.al.|[2612.14631](http://arxiv.org/abs/2612.14631)|null|
+|**2026-12-09**|**Rig Attention: Training-Free Multi-Camera Video Generation**|Or Greenberg et.al.|[2612.14551](http://arxiv.org/abs/2612.14551)|null|
+|**2026-12-09**|**DeSMo: Unlocking the Potential of Image Data for Video DiTs via Decoupling Subject-Motion**|Jie Qin et.al.|[2612.14313](http://arxiv.org/abs/2612.14313)|null|
+|**2026-12-09**|**Out of Nowhere: Geometry-Grounded, Training-Free Insertion of Vulnerable Road Users for Stress-Testing Driving Models**|Nima Sedaghat et.al.|[2612.14180](http://arxiv.org/abs/2612.14180)|null|
 |**2026-12-08**|**FORGE-Bench: Factory-Oriented Reasoning and Generation Evaluation for Industrial Video Generation**|Donggang Li et.al.|[2612.13637](http://arxiv.org/abs/2612.13637)|null|
 |**2026-12-08**|**Robust, Then Precise: Making Video Models Great Point Trackers**|Kolja Bauer et.al.|[2612.13468](http://arxiv.org/abs/2612.13468)|null|
 |**2026-12-08**|**WorldAA: A Unified Framework for World Model Evaluation and Capability Analysis**|Junshu Pan et.al.|[2612.13258](http://arxiv.org/abs/2612.13258)|null|
@@ -33,7 +44,7 @@
 |**2026-12-06**|**ViPFixer: View-Aware Video Diffusion with Anchored Photographic Memory for Repairing 3D Gaussian Splatting Renders**|Minh-Quan Viet Bui et.al.|[2612.09748](http://arxiv.org/abs/2612.09748)|null|
 |**2026-12-06**|**CamPrompt: Camera-Controlled Video-to-Video Generation from Text Prompt**|Xinhao Liu et.al.|[2612.09374](http://arxiv.org/abs/2612.09374)|null|
 |**2026-12-06**|**Upshot: Measuring and Repairing Action Consequences in Game World Models**|Xi He et.al.|[2612.09260](http://arxiv.org/abs/2612.09260)|null|
-|**2026-12-05**|**EdgeWAM: An Efficient One-Step World Action Model for Low-Cost Edge Device Manipulation**|Dake Zhong et.al.|[2612.08581](http://arxiv.org/abs/2612.08581)|null|
+|**2026-12-09**|**EdgeWAM: An Efficient One-Step World Action Model for Low-Cost Edge Device Manipulation**|Dake Zhong et.al.|[2612.08581](http://arxiv.org/abs/2612.08581)|null|
 |**2026-12-08**|**GeoFix: Repairing Sparse-View 3DGS Renders with Multi-View Geometric Diffusion**|Tanushree Banerjee et.al.|[2612.08438](http://arxiv.org/abs/2612.08438)|null|
 |**2026-12-04**|**AVANT: Agentic Audio-Video Editing with Attention Control**|Wen Zhang et.al.|[2612.08199](http://arxiv.org/abs/2612.08199)|null|
 |**2026-12-04**|**Denoising Predictive Coding: End-to-End Generative World Models**|Dongwon Kim et.al.|[2612.07941](http://arxiv.org/abs/2612.07941)|null|
@@ -1731,12 +1742,42 @@
 |**2023-07-11**|**Physics-Driven Diffusion Models for Impact Sound Synthesis from Videos**|Kun Su et.al.|[2303.16897](http://arxiv.org/abs/2303.16897)|null|
 |**2022-10-06**|**Imagen Video: High Definition Video Generation with Diffusion Models**|Jonathan Ho et.al.|[2210.02303](http://arxiv.org/abs/2210.02303)|null|
 
-<p align=right>(<a href=#updated-on-20261210>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261211>back to top</a>)</p>
 
 ## World Models
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-10**|**Video and World Models Should Understand the Arrow of Time, but Can Secretly Cheat with Compression Artifacts Instead**|Jessica Bader et.al.|[2612.17284](http://arxiv.org/abs/2612.17284)|null|
+|**2026-12-10**|**Understanding and Harnessing Latent Knowledge in Large Foundation Models**|Fei Shen et.al.|[2612.17246](http://arxiv.org/abs/2612.17246)|null|
+|**2026-12-10**|**Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation**|Le Liu et.al.|[2612.17206](http://arxiv.org/abs/2612.17206)|null|
+|**2026-12-10**|**3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications**|Junwei He et.al.|[2612.17181](http://arxiv.org/abs/2612.17181)|null|
+|**2026-12-10**|**PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent**|Ruiyang Si et.al.|[2612.17172](http://arxiv.org/abs/2612.17172)|null|
+|**2026-12-10**|**DONK: Multiplayer World Models with Generative World State**|Guian Fang et.al.|[2612.17162](http://arxiv.org/abs/2612.17162)|null|
+|**2026-12-10**|**Real-Time VLAs with World Model Foresight**|Kangye Ji et.al.|[2612.17132](http://arxiv.org/abs/2612.17132)|null|
+|**2026-12-10**|**Boosting Driving World Models with LiDAR Supervision**|Stéphane Eilles-Chan Way et.al.|[2612.17126](http://arxiv.org/abs/2612.17126)|null|
+|**2026-12-10**|**From My Robot to Yours: Turning Local Experience into Transferable Robot Skills**|Peiyan Li et.al.|[2612.17072](http://arxiv.org/abs/2612.17072)|null|
+|**2026-12-10**|**DriveVerse: Agentic Driving World Modeling for Generation, Simulation and Evaluation**|Tianyi Yang et.al.|[2612.17071](http://arxiv.org/abs/2612.17071)|null|
+|**2026-12-10**|**Diagnose Before You Distill: Few-Step World-Action Models Without Training**|Zihan Su et.al.|[2612.17052](http://arxiv.org/abs/2612.17052)|null|
+|**2026-12-10**|**PersistentMem: Continual 3D Memory for Long-Horizon Video World Models**|Jiaxing Yu et.al.|[2612.16990](http://arxiv.org/abs/2612.16990)|null|
+|**2026-12-10**|**Think Like Doctor Strange: Marginalizing over Imagined Futures in Latent World-Action Models**|Jiayi Zhou et.al.|[2612.16972](http://arxiv.org/abs/2612.16972)|null|
+|**2026-12-10**|**PhysDuo: Learning Self and Pairwise Contact Dynamics for Compositional Multi-Object Simulation**|Zhuoman Liu et.al.|[2612.16958](http://arxiv.org/abs/2612.16958)|null|
+|**2026-12-10**|**When Good Plans Rank Low: A Geometry-Guided Planner for Visual World Models**|Dongquan Zheng et.al.|[2612.16738](http://arxiv.org/abs/2612.16738)|null|
+|**2026-12-10**|**PhAIL: Real-Robot Policy Benchmarking from First Principles**|Sergey Arkhangelskiy et.al.|[2612.16633](http://arxiv.org/abs/2612.16633)|null|
+|**2026-12-10**|**ResWAM: Causal Tracing and Restoring of Action Errors in Adversarial World Action Models**|Siyi Tang et.al.|[2612.16481](http://arxiv.org/abs/2612.16481)|null|
+|**2026-12-10**|**AssetWeave: Closing the Asset-to-Data Loop for Contact-Rich Robot Learning**|Zhifei Teng et.al.|[2612.16464](http://arxiv.org/abs/2612.16464)|null|
+|**2026-12-10**|**TrackBack: Improving Humanoid Motion Executability via Closed-Loop Execution Feedback**|Tianyu Xiong et.al.|[2612.16392](http://arxiv.org/abs/2612.16392)|null|
+|**2026-12-10**|**Vfly: Learning Visual Dynamics for Drone Flight**|Zhao Tao et.al.|[2612.16377](http://arxiv.org/abs/2612.16377)|null|
+|**2026-12-10**|**GeoAlign-WAM: A 4D World Action Model for Generalizable and Robust Robot Manipulation Using Video Foundation Prior**|Zirui Li et.al.|[2612.16256](http://arxiv.org/abs/2612.16256)|null|
+|**2026-12-10**|**Learning Latent Skills for Hierarchical World Models**|Muyang Lyu et.al.|[2612.16244](http://arxiv.org/abs/2612.16244)|null|
+|**2026-12-10**|**EPIC: Robust Self-Intersection Handling via Early Prevention in Neural Cloth Simulation**|Sinan Wang et.al.|[2612.16189](http://arxiv.org/abs/2612.16189)|null|
+|**2026-12-10**|**Film2World: Reconstructing Worlds from Edited Films through Semantic and Geometric Reasoning**|Yijiang Liu et.al.|[2612.16144](http://arxiv.org/abs/2612.16144)|null|
+|**2026-12-10**|**ExFlow: Learning Executable Control Plans through Rollout-Grounded Training across Diverse World Models**|Jiaxiang Zhou et.al.|[2612.16079](http://arxiv.org/abs/2612.16079)|null|
+|**2026-12-10**|**BodyHarness: An Efficient Path Toward General-Purpose Humanoid Autonomy**|Zhen Yang et.al.|[2612.16041](http://arxiv.org/abs/2612.16041)|null|
+|**2026-12-10**|**The Answer Lies Within: Inferring Hidden Physics from a World Model's Own Jacobian**|Chenxu Zhang et.al.|[2612.16033](http://arxiv.org/abs/2612.16033)|null|
+|**2026-12-10**|**Look Ahead, Speak Once: Latent Reasoning Distilled from Privileged Solver Plans for Long-Horizon Visual Puzzles**|Amirhossein Abaskohi et.al.|[2612.15943](http://arxiv.org/abs/2612.15943)|null|
+|**2026-12-09**|**Self-Supervised Camera-Controllable World Models with Latent Transform Attention**|Youngjoon Jeong et.al.|[2612.15909](http://arxiv.org/abs/2612.15909)|null|
+|**2026-12-09**|**Spatial Transport Error Models for Addressing Structural Biases in Aerosol Climate Simulations**|Erik A. Bensen et.al.|[2612.15752](http://arxiv.org/abs/2612.15752)|null|
 |**2026-12-08**|**Twin-in-the-Loop: Digital Twins as Persistent Shared State for Multi-Agent Video World Models**|Byungjun Kim et.al.|[2612.13701](http://arxiv.org/abs/2612.13701)|null|
 |**2026-12-08**|**OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents**|Yaoyin Zhang et.al.|[2612.13675](http://arxiv.org/abs/2612.13675)|null|
 |**2026-12-08**|**VAGA: Towards Scalable Subtask Supervision for Robot Foundation Models**|Zijing Hu et.al.|[2612.13611](http://arxiv.org/abs/2612.13611)|null|
@@ -3381,12 +3422,16 @@
 |**2026-08-18**|**Electromagnetic World Model for 6G: A Unified Framework for Joint Environment Reconstruction and Channel Prediction**|Yizhu Zhao et.al.|[2608.17769](http://arxiv.org/abs/2608.17769)|null|
 |**2026-08-18**|**Offline Multi-Agent Reinforcement Learning with a Physics-Informed World Model for Cooperative Mixed Traffic Control**|Lu Liu et.al.|[2608.17739](http://arxiv.org/abs/2608.17739)|null|
 
-<p align=right>(<a href=#updated-on-20261210>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261211>back to top</a>)</p>
 
 ## Autoregressive and Streaming Video
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-09**|**SuBitKV: Sub-Bit KV Cache Compression for Autoregressive Video Generation**|Bowen Lin et.al.|[2612.15740](http://arxiv.org/abs/2612.15740)|null|
+|**2026-12-09**|**RePhase Forcing: Training-Free Long Video Generation via Temporal RoPE Rephasing**|Taiquan Chen et.al.|[2612.15158](http://arxiv.org/abs/2612.15158)|null|
+|**2026-12-09**|**Reference Forcing: Multi-Round Interactive Streaming Video Generation with Visual References**|Minghao Yang et.al.|[2612.15059](http://arxiv.org/abs/2612.15059)|null|
+|**2026-12-09**|**From Local Scores to Local Laws: Limits and Guarantees of Temporal Locality in Video Diffusion**|Junwei Su et.al.|[2612.14941](http://arxiv.org/abs/2612.14941)|null|
 |**2026-12-08**|**Improving Hybrid Attention for Efficient Autoregressive Video Generation**|Liuzhou Zhang et.al.|[2612.13428](http://arxiv.org/abs/2612.13428)|null|
 |**2026-12-08**|**ARMem: Autoregressive Latent Memory for Streaming Video Generation**|Ruoyu Wang et.al.|[2612.12341](http://arxiv.org/abs/2612.12341)|null|
 |**2026-12-07**|**Source Motion Forcing for Trajectory-Consistent Causal Video Generation**|Kai Wu et.al.|[2612.10325](http://arxiv.org/abs/2612.10325)|null|
@@ -3577,13 +3622,13 @@
 |**2026-07-22**|**Diffusion ReRoll: Revisable Denoising for Robotic Sequential Prediction**|Seonsoo Kim et.al.|[2607.19919](http://arxiv.org/abs/2607.19919)|null|
 |**2026-07-20**|**Surprise Forcing: What to Remember, When to Skip in Long Video Generation**|Shuwei Shi et.al.|[2607.18436](http://arxiv.org/abs/2607.18436)|null|
 
-<p align=right>(<a href=#updated-on-20261210>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261211>back to top</a>)</p>
 
 ## Efficient Video Diffusion
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
-|**2026-12-07**|**Inference-Time Self-Aligned Drift for Few-Step Flow Matching**|Shigui Li et.al.|[2612.11580](http://arxiv.org/abs/2612.11580)|null|
+|**2026-12-09**|**Inference-Time Self-Aligned Drift for Few-Step Flow Matching**|Shigui Li et.al.|[2612.11580](http://arxiv.org/abs/2612.11580)|null|
 |**2026-12-07**|**StudentProbe: What Survives Distillation in Training-Free Video Diffusion Acceleration**|Runguo Li et.al.|[2612.10628](http://arxiv.org/abs/2612.10628)|null|
 |**2026-12-03**|**Semantic Token Ordering for Faithful Video Diffusion Acceleration**|Qinfeng Xiao et.al.|[2612.05158](http://arxiv.org/abs/2612.05158)|null|
 |**2026-12-02**|**Native Autoregressive Few-step Video Diffusion Model**|Haoyu Wu et.al.|[2612.04334](http://arxiv.org/abs/2612.04334)|null|
@@ -3626,5 +3671,5 @@
 |**2025-02-27**|**Real-Time Video Generation with Pyramid Attention Broadcast**|Xuanlei Zhao et.al.|[2408.12588](http://arxiv.org/abs/2408.12588)|null|
 |**2024-03-19**|**AnimateDiff-Lightning: Cross-Model Diffusion Distillation**|Shanchuan Lin et.al.|[2403.12706](http://arxiv.org/abs/2403.12706)|null|
 
-<p align=right>(<a href=#updated-on-20261210>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261211>back to top</a>)</p>
 

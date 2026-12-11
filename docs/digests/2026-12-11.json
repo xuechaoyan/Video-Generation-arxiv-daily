@@ -1,0 +1,337 @@
+{
+  "generated_at": "2026-12-11T04:49:20+00:00",
+  "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
+  "papers": [
+    {
+      "id": "2612.17071",
+      "date": "2026-12-10",
+      "topics": [
+        "World Models"
+      ],
+      "title": "DriveVerse: Agentic Driving World Modeling for Generation, Simulation and Evaluation",
+      "abstract": "Controllable video generation synthesizes high-fidelity driving views, offering a promising foundation for interactive driving simulation. However, traffic events and participant behavior remain encoded in externally supplied layouts and trajectories rather than generated autonomously as the world evolves. We introduce DriveVerse, an agentic driving world model that autonomously constructs safety-critical scenarios and supports closed-loop interaction with driving policies. Built around a shared harness, DriveVerse integrates VLM-based subagents, a traffic execution layer, and a controllable multi-view video generator. Its inner interaction loop couples event composition, online actor control, state updates, and multi-view synthesis, while its outer refinement loop uses reference-grounded solvability assessment and experience memory to guide scenario construction. Using this framework, we construct the DriveVerse Benchmark of 90 Waymo-grounded scenarios featuring compound traffic conflicts, each supported by a successful reference rollout. Across 720 closed-loop rollouts, eight driving-policy configurations achieve success rates of only 20--50%, exposing substantial capability gaps. Further experiments validate targeted online actor control, reference-policy competence, and experience-guided scenario refinement. Our pipeline and benchmark will be publicly released.",
+      "authors": [
+        "Tianyi Yang",
+        "Chenjin Wang",
+        "Zexuan Wen",
+        "Tiangang Luo",
+        "Tianle Chen",
+        "Zihan Zhou",
+        "Jun Gao",
+        "Wenzheng Chen"
+      ],
+      "url": "http://arxiv.org/abs/2612.17071v1",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "comment": "",
+      "score": 76,
+      "priority": "must-read",
+      "summary_cn": "论文提出 DriveVerse，一个结合视觉语言模型子智能体、可执行交通状态和可控多视角视频生成的智能体驾驶世界模型。系统通过内部闭环交互循环，根据自车动作在线控制其他交通参与者、更新交通状态并生成视觉观测；通过外部优化循环，利用参考策略的成功运行和经验记忆不断改进场景。作者基于 90 个 Waymo 场景构建了包含复合交通冲突的基准，并对 8 种驾驶策略进行了 720 次闭环测试。尽管每个场景都有成功的参考运行，测试策略成功率仅为 20%–50%，说明该基准能够揭示驾驶策略的能力缺口。实验还表明，智能体对抗控制能生成有针对性的安全关键交互，参考策略具有较强的可解性验证能力，适度规模的经验记忆有助于发现更多能力缺口。",
+      "contribution_cn": "1. 提出 DriveVerse 智能体驾驶世界模型，将可执行交通状态、可控多视角视频生成与视觉语言模型智能体结合，用于主动构建和运行交互式驾驶世界。2. 设计闭环交互与经验引导的场景优化机制，通过在线响应式参与者控制、参考策略可解性评估和经验记忆生成具有挑战性且可验证可解的场景。3. 构建包含 90 个复合交通冲突场景的 DriveVerse 基准，并在 720 次闭环运行中评估 8 种驾驶策略，揭示其在交互式驾驶中的能力缺口。4. 验证智能体对抗参与者控制、参考策略以及经验记忆对场景生成和评估的有效性。",
+      "relevance_cn": "与研究重点高度相关。该工作直接研究面向驾驶的动作条件视频世界模型和闭环仿真：驾驶策略的动作与其他参与者的在线动作共同更新世界状态，视频生成器据此生成后续多视角观测。系统采用按时间推进的闭环交互，并使用连续生成窗口和历史潜帧缓存来生成后续视频片段，涉及因果、流式和缓存复用思想。论文还讨论了实时自回归动作条件视频生成等相关工作，但 DriveVerse 本身主要将现有的 OpenDWM 作为视频生成器，重点贡献在智能体场景构建、在线控制、可解性评估和基准评测，而非提出新的视频扩散架构、蒸馏方法或稀疏注意力机制。",
+      "limitations_cn": "论文的系统依赖现有的 OpenDWM 视频生成器，未展示新的视频生成或扩散架构；其视觉生成覆盖五个摄像头、448×256 分辨率，适用范围可能受生成质量和视图一致性限制。基准仅包含 90 个基于 Waymo 的场景，场景还经过专家筛选，因此规模和分布的广泛代表性有限。评估依赖 GPT-6 Astra 驱动的智能体、特定的参考策略和 8 种测试策略，结果可能受策略、提示和实现配置影响。参考策略使用特权状态信息，而测试策略使用视觉观测，两者存在信息不对称。实验显示经验记忆过度增长会引入冗余上下文并削弱提示指导，因此记忆规模存在限制。仿真在模型推理期间暂停以同步状态、观测和策略决策，论文未明确说明该设置在实际实时部署中的延迟和吞吐表现。除此之外，论文未明确说明更大规模场景、不同数据集或真实车辆上的泛化能力。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "可控视频生成能够合成高保真的驾驶视角，为交互式驾驶仿真提供了有前景的基础。然而，交通事件和参与者行为仍然编码在外部提供的布局与轨迹中，而不是随着世界演化自主生成。我们提出 DriveVerse，一种智能体驾驶世界模型，能够自主构建安全关键场景，并支持与驾驶策略进行闭环交互。DriveVerse 构建于一个共享框架之上，集成了基于视觉语言模型的子智能体、交通执行层和可控多视角视频生成器。其内部交互循环将事件组合、在线参与者控制、状态更新和多视角合成相结合；外部优化循环则利用基于参考的可解性评估和经验记忆来指导场景构建。基于这一框架，我们构建了 DriveVerse 基准，其中包含 90 个以 Waymo 场景为基础、具有复合交通冲突的场景，每个场景均有一次成功的参考运行作为支持。在 720 次闭环运行中，8 种驾驶策略配置的成功率仅为 20%–50%，揭示出显著的能力差距。进一步实验验证了有针对性的在线参与者控制、参考策略能力以及经验引导的场景优化。我们的流程和基准将公开发布。",
+      "note_path": "2026-12-11/2612.17071-driveverse-agentic-driving-world-modeling-for-ge.md"
+    },
+    {
+      "id": "2612.17132",
+      "date": "2026-12-10",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Real-Time VLAs with World Model Foresight",
+      "abstract": "The high inference latency of vision-language-action (VLA) policies remains a major obstacle to real-time robot control. Asynchronous action chunking overlaps VLA inference with robot execution, but each new chunk is still planned from a stale visual observation, causing observation-execution misalignment. We propose WM4VLA, a real-time VLA inference framework that mitigates this misalignment by forecasting the execution-time observation. WM4VLA follows an execution-aligned schedule that coordinates ongoing robot execution with sequential world-model forecasting and VLA inference. As the robot executes committed actions, the world model first forecasts the execution-time observation, and the VLA then plans the next chunk from that forecast. Because forecasting precedes VLA inference, every millisecond of world-model latency extends the required forecast horizon, tightly coupling forecasting accuracy and speed. WM4VLA addresses this coupling through two key designs, namely a horizon-conditioned world model that learns action-conditioned dynamics and directly forecasts the observation at the scheduled horizon without generating intermediate frames, and an end-to-end acceleration scheme that reduces latency from 4.18 s to 31.3 ms on a single consumer-grade NVIDIA RTX 4090 GPU. To evaluate WM4VLA, we conduct challenging experiments in simulation on Kinetix and Meta-World, and on a real-world dynamic conveyor-picking task. Our method outperforms real-time asynchronous VLA baselines both without and with policy retraining, demonstrating the feasibility of world-model foresight for high-fidelity real-time control.",
+      "authors": [
+        "Kangye Ji",
+        "Lei Bai",
+        "Huanan Liu",
+        "Ye Li",
+        "Hanyun Cui",
+        "Liuyang Song",
+        "Chenglei Wu",
+        "Hongbo Zhang",
+        "Yuan Meng",
+        "Zhi Wang"
+      ],
+      "url": "http://arxiv.org/abs/2612.17132v1",
+      "categories": [
+        "cs.RO",
+        "cs.AI",
+        "cs.CV"
+      ],
+      "comment": "",
+      "score": 74,
+      "priority": "must-read",
+      "summary_cn": "本文针对VLA策略推理延迟导致的异步控制视觉观测过时问题，提出WM4VLA。该方法在VLA推理前，利用已提交动作和当前观测预测动作块真正开始执行时的RGB观测，再据此生成下一段动作；同时使用时域条件世界模型直接预测目标时刻，避免逐帧生成，并通过无引导推理、DMD2蒸馏、轻量VAE、整图编译、仅编码源图像和选择性解码，将图像到图像延迟从4.18秒降至31.3毫秒。在Kinetix、Meta-World MT50和真实传送带抓取实验中，WM4VLA及其适配版本WM4VLA+均表现出更强的延迟鲁棒性，真实任务成功率达到62%。",
+      "contribution_cn": "1. 提出执行对齐的WM4VLA实时VLA推理框架，通过预测执行时刻的视觉观测缓解异步推理中的观测—执行错位。2. 设计时域条件、动作条件的世界模型，直接预测调度目标时刻的观测，支持多种预测时域并避免中间帧误差累积。3. 提出端到端推理加速方案，将世界模型延迟从4178.7毫秒降低到31.3毫秒，在RTX 4090上实现133.5倍加速。4. 提出WM4VLA+，使用与部署一致的预测观测对VLA进行适配训练，以缩小真实观测与预测观测之间的分布差异。5. 在Kinetix、Meta-World MT50和真实动态传送带抓取任务上验证了方法在冻结和适配策略下的延迟鲁棒性与实时控制效果。",
+      "relevance_cn": "与研究重点高度相关。该工作直接研究动作条件视觉世界模型、闭环机器人控制和实时视觉预测：世界模型根据已提交动作预测未来执行时刻的RGB观测，VLA再据此生成后续动作，形成预测驱动的闭环控制。它还涉及实时生成和推理加速，包括DMD2少步蒸馏、无分类器引导、轻量VAE、静态图编译以及选择性解码。论文明确讨论了长预测时域中的误差累积，并指出多帧历史和流式KV缓存可改善运动信息建模，因此也与缓存复用和更长时域生成相关。其重点是机器人控制中的未来观测预测，而不是通用视频生成、视频扩散采样或自回归长视频生成。",
+      "limitations_cn": "论文明确指出：世界模型与VLA共同部署会增加GPU显存需求，可能阻碍资源受限边缘设备上的部署；仅使用单帧视觉输入限制了对独立运动物体速度的显式感知；更长预测时域会累积预测误差。论文建议使用多帧历史或流式KV缓存来获得更丰富的运动线索，但这些方向尚未在本文中实现或验证。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "视觉-语言-动作（VLA）策略的高推理延迟仍是实现实时机器人控制的主要障碍。异步动作分块将VLA推理与机器人执行重叠起来，但每个新动作块仍基于过时的视觉观测进行规划，从而导致观测与执行不对齐。我们提出WM4VLA，一种实时VLA推理框架，通过预测执行时刻的观测来缓解这种不对齐。WM4VLA采用执行对齐的调度机制，协调正在进行的机器人执行、连续的世界模型预测和VLA推理。当机器人执行已提交的动作时，世界模型首先预测执行时刻的观测，随后VLA根据该预测规划下一个动作块。由于预测先于VLA推理，每增加一毫秒的世界模型延迟，所需的预测时域就会相应延长，使预测精度与速度紧密耦合。WM4VLA通过两项关键设计解决这一耦合问题：一种能够学习动作条件动态、并直接预测调度指定时刻观测的时域条件世界模型，无需生成中间帧；以及一种端到端加速方案，在单张消费级NVIDIA RTX 4090 GPU上将延迟从4.18秒降低至31.3毫秒。为评估WM4VLA，我们在Kinetix和Meta-World仿真环境以及真实世界动态传送带抓取任务中开展了具有挑战性的实验。无论是否进行策略再训练，我们的方法都优于实时异步VLA基线，证明了世界模型前瞻预测用于高保真实时控制的可行性。",
+      "note_path": "2026-12-11/2612.17132-real-time-vlas-with-world-model-foresight.md"
+    },
+    {
+      "id": "2612.17181",
+      "date": "2026-12-10",
+      "topics": [
+        "World Models"
+      ],
+      "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+      "abstract": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions. For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models. We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits. Finally, we analyze applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discuss open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI.",
+      "authors": [
+        "Junwei He",
+        "Hongbo Ma",
+        "Qinfeng Xiao",
+        "Jiakui Hu",
+        "Heyuan Li",
+        "Xiangchen Yin",
+        "Meng Luo",
+        "Runyi Yang",
+        "Liaoyuan Fan",
+        "Yapeng Mi",
+        "Song Wang",
+        "Yanjun Zhao",
+        "Yuanhao Su",
+        "Xiao Cui",
+        "Jie Huang",
+        "Zhe Cao",
+        "Dubing Chen",
+        "Sibo Wang",
+        "Shuangkang Fang",
+        "Guanting Dong",
+        "Guanyu Jiang",
+        "Rui Huang",
+        "Yiwu Zhong",
+        "Xiaoguang Han",
+        "Chenfanfu Jiang",
+        "Houqiang Li",
+        "Ping Luo",
+        "Marc Pollefeys",
+        "Luc Van Gool"
+      ],
+      "url": "http://arxiv.org/abs/2612.17181v1",
+      "categories": [
+        "cs.GR"
+      ],
+      "comment": "115 pages, 10 figures, 8 tables. Project page: https://halley-lab.github.io/3d-coding",
+      "score": 65,
+      "priority": "skim",
+      "summary_cn": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing.",
+      "contribution_cn": "请快速查看方法图和主要实验表确认具体贡献。",
+      "relevance_cn": "匹配研究线：world model；关键词：world model, video world model, interactive, driving, simulation, embodied",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.17126",
+      "date": "2026-12-10",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Boosting Driving World Models with LiDAR Supervision",
+      "abstract": "Driving world models have made significant progress in generating realistic future frames conditioned on ego vehicle actions. Effective approaches rely on image-derived geometric supervision, however, overlook accurate $360^\\circ$ LiDAR measurements available in many autonomous driving settings. We introduce JoLI, to the best of our knowledge, the first open driving world model that jointly generates RGB videos and LiDAR range images. Our dual-stream architecture uses ray-based cross-modal attention to leverage LiDAR measurements for improved video generation, without requiring LiDAR observations at inference. We further propose trajectory-aligned AdaLN with raxel-based conditioning for spatially explicit motion guidance and a ray-local coordinate system for cross-modal geometric alignment. Extensive experiments show state-of-the-art video quality and trajectory adherence on nuScenes, achieving an FVD of 59 and reducing mean ADE by 43% compared with the strongest competing baseline. Our method also demonstrates strong zero-shot generalization across driving datasets, and competitive LiDAR generation. Code is available at https://github.com/stephecw/JoLI.",
+      "authors": [
+        "Stéphane Eilles-Chan Way",
+        "Nicolas Sereyjol-Garros",
+        "Renaud Marlet",
+        "Nermin Samet",
+        "Victor Besnier"
+      ],
+      "url": "http://arxiv.org/abs/2612.17126v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "comment": "",
+      "score": 64,
+      "priority": "skim",
+      "summary_cn": "Driving world models have made significant progress in generating realistic future frames conditioned on ego vehicle actions.",
+      "contribution_cn": "We introduce JoLI, to the best of our knowledge, the first open driving world model that jointly generates RGB videos and LiDAR range images.",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, driving, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.17162",
+      "date": "2026-12-10",
+      "topics": [
+        "World Models"
+      ],
+      "title": "DONK: Multiplayer World Models with Generative World State",
+      "abstract": "Multiplayer world models must synthesize consistent views of a shared environment while preserving the consequences of each player's actions. Existing approaches either leave physical state implicit in visual features or separate its evolution from video generation through an external state model. We present DONK, a multiplayer world model that jointly generates multi-view video and explicit entity states. Shared-state diffusion represents each entity as a token in a shared state row and denoises these tokens together with the video in one network. This formulation couples physical dynamics with visual synthesis, grounds all views in a common world state, and enables state readout and editing throughout a rollout. Shared-state distillation combines flow-map learning with on-policy distribution matching to produce video and state in a single step, and aligns every view with the generated state. On four-player Rocket League, our method achieves state-of-the-art performance, and its one-step model runs in real time while surpassing every compared method in visual quality, control, and cross-view consistency and giving the best one-minute rollouts. Edits of the generated state carry over to all four views, and experiments on Counter-Strike 2 show that the same design transfers to a second multiplayer game.",
+      "authors": [
+        "Guian Fang",
+        "Dongyue Lu",
+        "Shengju Qian",
+        "Xin Wang",
+        "Mike Zheng Shou"
+      ],
+      "url": "http://arxiv.org/abs/2612.17162v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Technical Report, 19 pages, 6 figures, 12 tables; Project page at https://enderfga.cn/DONK and Code at https://github.com/Enderfga/DONK and Weights at https://huggingface.co/Enderfga/DONK",
+      "score": 63,
+      "priority": "skim",
+      "summary_cn": "Multiplayer world models must synthesize consistent views of a shared environment while preserving the consequences of each player's actions.",
+      "contribution_cn": "We present DONK, a multiplayer world model that jointly generates multi-view video and explicit entity states.",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, distillation, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.13428",
+      "date": "2026-12-08",
+      "topics": [
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "Improving Hybrid Attention for Efficient Autoregressive Video Generation",
+      "abstract": "Hybrid attention bounds the growing key-value cache in autoregressive video generation, yet adapting pretrained models without training from scratch hinges on two challenges: (\\textbf{i}) aligning compact memory updates with chunk-wise generation, and (\\textbf{ii}) selecting which layers to replace without compounding errors across depth. We propose \\textbf{Video Hybrid Attention (VHA)}, which pairs an overlapping local softmax window with joint multi-frame memory updates. Rather than updating memory frame by frame, VHA constrains a shared-prior state jointly across correlated outgoing frames via a single linear solve, removing sequential write-order dependence while preserving temporal position. To select replacement layers under an exact budget, we introduce \\textbf{Discrete Layer Selection (DLS)}, which optimizes discrete layer sets through full-network feature alignment to capture cross-layer interactions rather than scoring layers in isolation. Combined with three-stage distillation, VHA and DLS preserve teacher quality at 50\\% replacement on VBench Short and Long, while a nominal 75\\% budget achieves a 2.14$\\times$ speedup and 51.7\\% peak memory reduction at 921 frames alongside a 4.19$\\times$ faster layer selection.",
+      "authors": [
+        "Liuzhou Zhang",
+        "Disen Lan",
+        "Harold Haodong Chen",
+        "Yuanlei Wang",
+        "Jingwen Wu",
+        "Kexu Cheng",
+        "Zhenhao Zhang",
+        "Haoqin Hong",
+        "Xinye Li",
+        "Harry Yang"
+      ],
+      "url": "http://arxiv.org/abs/2612.13428v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "",
+      "score": 62,
+      "priority": "skim",
+      "summary_cn": "Hybrid attention bounds the growing key-value cache in autoregressive video generation, yet adapting pretrained models without training from scratch hinges on two challenges: (\\textbf{i}) aligning compact memory updates with chunk-wise generation, and (\\textbf{ii}) selecting which layers to replace without compounding errors across depth.",
+      "contribution_cn": "We propose \\textbf{Video Hybrid Attention (VHA)}, which pairs an overlapping local softmax window with joint multi-frame memory updates.",
+      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：autoregressive, distillation, cache, efficient, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.13701",
+      "date": "2026-12-08",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Twin-in-the-Loop: Digital Twins as Persistent Shared State for Multi-Agent Video World Models",
+      "abstract": "When several people act in a shared virtual world, a change made by one must persist after it leaves view and appear to everyone who looks later. Video generators can synthesize realistic interactions, but maintaining the resulting object states across views and over time remains difficult. We introduce Twin-in-the-Loop, which couples a video generator with a shared digital twin: the generator produces interactions, and the twin stores the resulting object poses. Given renders of the twin and the participants' body motions, the generator jointly produces the two participants' egocentric views. Recovering shared object states from partial views requires linking the generated observations to the same object geometry. Our geometry interpreter predicts object IDs, NOCS maps, and depth to establish correspondences between generated pixels and the twin's known geometry. We combine these correspondences across views to recover object poses, which update the twin and condition later views through its renders. We construct two-person interaction data with synchronized egocentric videos and ground-truth object states for training and evaluation. Our experiments show that updating the twin from generated video makes later views more consistent with object changes made by another participant. Our demonstrations in rooms reconstructed from real captures show how video generation and persistent shared state can support worlds that evolve through participants' interactions.",
+      "authors": [
+        "Byungjun Kim",
+        "Hyunsoo Cha",
+        "Shengze Wang",
+        "Alex Trevithick",
+        "Shalini De Mello",
+        "Hanbyul Joo"
+      ],
+      "url": "http://arxiv.org/abs/2612.13701v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project page: https://twin-in-the-loop.github.io/",
+      "score": 61,
+      "priority": "skim",
+      "summary_cn": "When several people act in a shared virtual world, a change made by one must persist after it leaves view and appear to everyone who looks later.",
+      "contribution_cn": "We introduce Twin-in-the-Loop, which couples a video generator with a shared digital twin: the generator produces interactions, and the twin stores the resulting object poses.",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video world model, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.16990",
+      "date": "2026-12-10",
+      "topics": [
+        "World Models"
+      ],
+      "title": "PersistentMem: Continual 3D Memory for Long-Horizon Video World Models",
+      "abstract": "Video world models predict future states through video generation conditioned on scene history and interactive controls.Maintaining spatial consistency remains challenging over long-horizons, particularly when revisiting previously established scenes. Recent advances in memory mechanisms have improved generation consistency, yet their effectiveness degrades as generation extends. We present PersistentMem, a continual 3D memory mechanism for long-horizon video world models. Our method maintains a persistent RGB-D memory through geometric alignment and constructs 3D geometry for subsequent video generation. We further introduce a training strategy to effectively integrate this memory into long-term video generation. Extensive experiments demonstrate that PersistentMem maintains more stable spatial consistency than existing methods over extended rollouts.",
+      "authors": [
+        "Jiaxing Yu",
+        "Dongyang Ren",
+        "Yishuo Xu",
+        "Xiaoyu Zhan",
+        "Dongjie Fu",
+        "Xiaohong Zhang",
+        "Yuanqi Li",
+        "Jie Guo",
+        "Yanwen Guo"
+      ],
+      "url": "http://arxiv.org/abs/2612.16990v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "comment": "",
+      "score": 61,
+      "priority": "skim",
+      "summary_cn": "Video world models predict future states through video generation conditioned on scene history and interactive controls.Maintaining spatial consistency remains challenging over long-horizons, particularly when revisiting previously established scenes.",
+      "contribution_cn": "We present PersistentMem, a continual 3D memory mechanism for long-horizon video world models.",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video world model, interactive, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.15740",
+      "date": "2026-12-09",
+      "topics": [
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "SuBitKV: Sub-Bit KV Cache Compression for Autoregressive Video Generation",
+      "abstract": "Autoregressive video generation relies on a growing key-value (KV) cache to retain information from previous frames, which raises a memory challenge as video length increases. However, retaining the full KV cache at high precision becomes impractical under limited GPU memory. Discarding past states or reducing their precision saves memory but can compromise consistency in appearance, structure, and motion over time. To address this challenge, we introduce SuBitKV, a training-free KV cache compression framework that supports storage below one bit per original KV element. Its key idea is to preserve a low-memory approximation of the retained KV cache as a persistent base, then allocate additional bits across the KV cache within the memory budget to improve reconstruction fidelity. We construct this persistent base using residual vector quantization, which jointly represents the elements of each key or value vector with a small set of compact indices rather than storing each element separately. As the cache grows, SuBitKV reduces these extra bits to stay within budget while retaining the persistent base. Experiments on three video-generation and world-model backbones show a strong memory-quality trade-off. On WorldPlay AR-distilled Wan2.2-5B, SuBitKV achieves $21.42\\times$ compression with near-BF16 VBench scores and reaches $30.09\\times$ under tighter memory budgets. Code: https://github.com/linbowen0719-beep/SuBitKV",
+      "authors": [
+        "Bowen Lin",
+        "Zhenghui Guo",
+        "Fanjiang Ye",
+        "Boyuan Zhang",
+        "Sheng Di",
+        "Chengming Zhang"
+      ],
+      "url": "http://arxiv.org/abs/2612.15740v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "22 pages, including references and appendices. Code available at https://github.com/linbowen0719-beep/SuBitKV",
+      "score": 61,
+      "priority": "skim",
+      "summary_cn": "Autoregressive video generation relies on a growing key-value (KV) cache to retain information from previous frames, which raises a memory challenge as video length increases.",
+      "contribution_cn": "To address this challenge, we introduce SuBitKV, a training-free KV cache compression framework that supports storage below one bit per original KV element.",
+      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：autoregressive, cache, kv cache, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.15158",
+      "date": "2026-12-09",
+      "topics": [
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "RePhase Forcing: Training-Free Long Video Generation via Temporal RoPE Rephasing",
+      "abstract": "Autoregressive video diffusion enables continuous generation with a fixed-size key-value (KV) cache, yet long rollouts still suffer from identity drift and quality degradation. Recent sink-based approaches retain opening frames as persistent anchors and remap their temporal positions within a sliding window. However, retaining these frames does not ensure that they are used. At the far end of the window they are attended far less than the frames near the current chunk, and moving them closer affects each temporal Rotary Position Embedding (RoPE) band differently. We introduce RePhase Forcing, a training-free framework for selective temporal rephasing. For a given cache layout, it automatically selects bands for rephasing from frame-wise attention responses, within a range set by the temporal scale of the cache. During denoising, it shifts the encoded sink positions closer to current queries only within these selected bands, strengthening long-range anchoring while preserving relative inter-frame spacing. Requiring no parameter updates or additional KV-cache budget, RePhase Forcing improves subject consistency across minute-long and multi-minute generation while maintaining competitive motion dynamics, and achieves the highest VBench-Long Total score among training-free methods on Self Forcing. Applied without modification to Causal Forcing and LongLive, it brings consistent gains on both. Project page: https://ubinaroy.tech/RePhase-Forcing/",
+      "authors": [
+        "Taiquan Chen",
+        "Chunshi Wang",
+        "Yawei Luo"
+      ],
+      "url": "http://arxiv.org/abs/2612.15158v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "19 pages, 16 figures, 12 tables. Project page: https://ubinaroy.tech/RePhase-Forcing/",
+      "score": 61,
+      "priority": "skim",
+      "summary_cn": "Autoregressive video diffusion enables continuous generation with a fixed-size key-value (KV) cache, yet long rollouts still suffer from identity drift and quality degradation.",
+      "contribution_cn": "We introduce RePhase Forcing, a training-free framework for selective temporal rephasing.",
+      "relevance_cn": "匹配研究线：streaming video, video generation；关键词：autoregressive, long video, cache, video generation, video diffusion",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    }
+  ],
+  "cursor_summaries_completed": 2
+}
