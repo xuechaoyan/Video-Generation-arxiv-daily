@@ -1,4 +1,4 @@
-## Updated on 2026.12.11
+## Updated on 2026.12.12
 > Welcome to Video Generation papers! 
 
 > [Read the ranked daily research digest](docs/digests/latest.md) and [must-read notes](docs/notes/index.md).
@@ -17,6 +17,8 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-10**|**SoPhy: Physically Plausible Video Generation via Self-Distillation**|Md Haider Zama et.al.|[2612.17344](http://arxiv.org/abs/2612.17344)|null|
+|**2026-12-10**|**Agentic Video Motion Editing with Point Tracks**|Cheng-De Fan et.al.|[2612.17336](http://arxiv.org/abs/2612.17336)|null|
 |**2026-12-10**|**Self-Rendered Conditioning: Video Diffusion Models Predict the Depth to Control Their Own Camera**|Ahmed Bourouis et.al.|[2612.16863](http://arxiv.org/abs/2612.16863)|null|
 |**2026-12-10**|**WorldWithin: Native 3D Scene Generation in World Space with Video Diffusion Priors**|Zeyi Zheng et.al.|[2612.16406](http://arxiv.org/abs/2612.16406)|null|
 |**2026-12-10**|**AudioMixdown: Specialize with Multi-Reward RL, Then Distill into One Video-to-Audio Generative Model**|Sichen Zhu et.al.|[2612.16135](http://arxiv.org/abs/2612.16135)|null|
@@ -1742,12 +1744,13 @@
 |**2023-07-11**|**Physics-Driven Diffusion Models for Impact Sound Synthesis from Videos**|Kun Su et.al.|[2303.16897](http://arxiv.org/abs/2303.16897)|null|
 |**2022-10-06**|**Imagen Video: High Definition Video Generation with Diffusion Models**|Jonathan Ho et.al.|[2210.02303](http://arxiv.org/abs/2210.02303)|null|
 
-<p align=right>(<a href=#updated-on-20261211>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261212>back to top</a>)</p>
 
 ## World Models
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-10**|**CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids**|Gaoxiang Zhao et.al.|[2612.17317](http://arxiv.org/abs/2612.17317)|null|
 |**2026-12-10**|**Video and World Models Should Understand the Arrow of Time, but Can Secretly Cheat with Compression Artifacts Instead**|Jessica Bader et.al.|[2612.17284](http://arxiv.org/abs/2612.17284)|null|
 |**2026-12-10**|**Understanding and Harnessing Latent Knowledge in Large Foundation Models**|Fei Shen et.al.|[2612.17246](http://arxiv.org/abs/2612.17246)|null|
 |**2026-12-10**|**Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation**|Le Liu et.al.|[2612.17206](http://arxiv.org/abs/2612.17206)|null|
@@ -3422,7 +3425,7 @@
 |**2026-08-18**|**Electromagnetic World Model for 6G: A Unified Framework for Joint Environment Reconstruction and Channel Prediction**|Yizhu Zhao et.al.|[2608.17769](http://arxiv.org/abs/2608.17769)|null|
 |**2026-08-18**|**Offline Multi-Agent Reinforcement Learning with a Physics-Informed World Model for Cooperative Mixed Traffic Control**|Lu Liu et.al.|[2608.17739](http://arxiv.org/abs/2608.17739)|null|
 
-<p align=right>(<a href=#updated-on-20261211>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261212>back to top</a>)</p>
 
 ## Autoregressive and Streaming Video
 
@@ -3622,7 +3625,7 @@
 |**2026-07-22**|**Diffusion ReRoll: Revisable Denoising for Robotic Sequential Prediction**|Seonsoo Kim et.al.|[2607.19919](http://arxiv.org/abs/2607.19919)|null|
 |**2026-07-20**|**Surprise Forcing: What to Remember, When to Skip in Long Video Generation**|Shuwei Shi et.al.|[2607.18436](http://arxiv.org/abs/2607.18436)|null|
 
-<p align=right>(<a href=#updated-on-20261211>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261212>back to top</a>)</p>
 
 ## Efficient Video Diffusion
 
@@ -3671,5 +3674,5 @@
 |**2025-02-27**|**Real-Time Video Generation with Pyramid Attention Broadcast**|Xuanlei Zhao et.al.|[2408.12588](http://arxiv.org/abs/2408.12588)|null|
 |**2024-03-19**|**AnimateDiff-Lightning: Cross-Model Diffusion Distillation**|Shanchuan Lin et.al.|[2403.12706](http://arxiv.org/abs/2403.12706)|null|
 
-<p align=right>(<a href=#updated-on-20261211>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261212>back to top</a>)</p>
 
