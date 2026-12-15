@@ -1,0 +1,349 @@
+{
+  "generated_at": "2026-12-15T08:58:40+00:00",
+  "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
+  "papers": [
+    {
+      "id": "2612.18615",
+      "date": "2026-12-11",
+      "topics": [
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "DECODE: Decoupling Unpredictable Content from Drift in Self-Distillation for Long Autoregressive Video Generation",
+      "abstract": "Autoregressive (AR) video generation, with its streaming and interactive nature, has become a key building block for world models, game engines, and virtual companions, but suffers from severe drift as errors accumulate over long rollouts. Recently, methods based on on-policy self-distillation (OPSD) have been introduced to address this problem, as they provide denser supervision over longer windows than Forcing-based methods. However, existing OPSD-based methods either suffer from severe degradation or achieve only limited gains. In this work, we first find that the drift co-occurs with natural motion, and the resulting unpredictable content degrades the output under the regression loss of OPSD. To this end, we propose DECODE, a novel self-distillation framework that decouples the unpredictable content from the drift on both the data and the training sides. On the data side, we propose Drift Grafting, which adds the difference between the student's online rollout and the real video onto the clean history, preserving the real content while carrying the student's own drift. To further avoid the unpredictable high-frequency details superimposed by grafting, on the training side, we propose Target Projection Supervision, which makes the teacher supervise the student only in the low-frequency band. Besides, we introduce a Content-root Anchor to keep the opening clean. We conduct extensive experiments and demonstrate that DECODE surpasses current state-of-the-art self-distillation methods on VBench-Long and additional drift-sensitive metrics.",
+      "authors": [
+        "Xiaoxi Liang",
+        "Yishan Huang",
+        "Jiasheng Zhang",
+        "Renlong Chen"
+      ],
+      "url": "http://arxiv.org/abs/2612.18615v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "comment": "28 pages, 13 figures, 16 tables. Project page: https://shawksliang.github.io/DECODE/ Code: https://github.com/shawksliang/DECODE",
+      "score": 78,
+      "priority": "must-read",
+      "summary_cn": "Autoregressive (AR) video generation, with its streaming and interactive nature, has become a key building block for world models, game engines, and virtual companions, but suffers from severe drift as errors accumulate over long rollouts.",
+      "contribution_cn": "To this end, we propose DECODE, a novel self-distillation framework that decouples the unpredictable content from the drift on both the data and the training sides.",
+      "relevance_cn": "匹配研究线：world model, streaming video；关键词：world model, interactive, autoregressive, streaming, distillation, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.21014",
+      "date": "2026-12-13",
+      "topics": [
+        "Video Generation",
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "Spatially-Grounded Long Video Generation with Self Geometry Forcing",
+      "abstract": "Recent video generative models can produce photorealistic short clips, but struggle with long-horizon generation under dynamic camera control, often suffering from viewpoint drift, geometric inconsistency, and error accumulation. We propose Joint Appearance-Geometry Diffusion Transformer (JAG), a spatially-grounded causal video diffusion model that explicitly integrates 3D perception for long and consistent video generation. It adopts a novel dual-branch causal architecture that jointly models visual appearance and scene geometry. Building upon this formulation, we introduce Self Geometry Forcing, a geometry-aware distillation scheme that conditions current generation on self-predicted geometric structures as persistent long-term memory and imposes self-verified geometric rewards on intermediate rollouts, effectively mitigating error accumulation over long horizons. Extensive experiments show that JAG can generate long videos with superior coherent appearance and geometry at constant per-frame computation, improving long-horizon controllability, geometric consistency, and visual fidelity over previous state-of-the-art methods.",
+      "authors": [
+        "Chenguo Lin",
+        "Panwang Pan",
+        "Bowen Xue",
+        "Ruijie Lu",
+        "Yuchen Lin",
+        "Chenxin Li",
+        "Brandon Y. Feng",
+        "Yadong Mu"
+      ],
+      "url": "http://arxiv.org/abs/2612.21014v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Accepted to NeurIPS 2026. Project page: https://chenguolin.github.io/projects/jag",
+      "score": 76,
+      "priority": "must-read",
+      "summary_cn": "论文提出JAG，用于动态相机控制下的长视频因果扩散生成。模型通过外观与几何双分支架构，从同一噪声潜变量中联合预测视频内容、深度和相机信息；通过滑动窗口、首片段frame sink及重分配RoPE支持固定上下文中的流式生成。进一步提出Self Geometry Forcing，将自预测的三维结构构建为持久空间记忆，并利用视角遵循和跨视角一致性奖励进行几何感知蒸馏，以缓解训练—推理差异、视角漂移和长期误差累积。在约10万段视频上的实验显示，JAG在405帧长序列的可控性、回访一致性和视觉一致性方面优于因果及双向基线，并可在单张H20上以15.1 FPS流式生成。",
+      "contribution_cn": "1. 提出JAG空间落地的因果视频扩散框架，以双分支架构联合建模外观与显式三维几何，并利用预训练Depth-Anything-3的几何先验。2. 提出Self Geometry Forcing，将自滚动预测的深度和相机结构 unproject 到统一坐标系，形成可持续更新和检索的长期空间记忆。3. 设计自验证几何奖励，包括相机视角遵循奖励和静态区域跨视角重投影一致性奖励，并将其用于几何感知蒸馏。4. 结合滑动窗口、首片段frame sink和re-RoPE，在固定上下文和近似恒定逐帧计算量下支持数百帧的因果流式生成。5. 通过消融和对比实验验证几何分支、几何先验、空间记忆及几何奖励对长期可控性和一致性的作用。",
+      "relevance_cn": "与研究重点高度相关。JAG直接面向视频扩散、因果与自回归长视频生成，并针对动态相机控制下的行动/相机条件世界建模和闭环式长期模拟中的视角漂移与空间不一致问题。其Self Geometry Forcing使用模型自身的三维预测作为长期记忆和内部奖励，属于面向闭环滚动生成的自监督稳定机制；滑动窗口、KV缓存、frame sink和re-RoPE对应稀疏注意力与缓存复用。论文还报告单张H20上15.1 FPS的流式推理，并在四步采样下保持实时生成能力。不过，论文主要验证相机轨迹控制，未充分展示一般动作条件下的交互式物理世界建模。",
+      "limitations_cn": "论文正文指出或实验体现的局限包括：JAG的显式几何分支和持久空间记忆使其相较Self Forcing吞吐量下降约10%，峰值显存增加4.3 GB；在单张H20、288×512设置下，其速度为15.1 FPS，仍低于无几何分支的Self Forcing的16.8 FPS。模型依赖Depth-Anything-3等预训练几何先验、约10万段带深度和相机标注的视频，以及相机轨迹条件，训练和部署成本较高。跨视角奖励只在高置信度、主要为静态场景的深度区域计算，因此对动态物体的一致性约束有限。实验数据主要来自RealEstate10K、DL3DV和MiraData，且测试场景与训练数据同分布，论文未明确说明对更复杂动态环境、真实机器人动作控制、未见分布或更长时间尺度的泛化能力。论文提到附录C讨论局限与未来工作，但所给文本未包含其具体内容。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "近年来的视频生成模型能够生成逼真的短视频片段，但在动态相机控制下进行长时域生成时仍面临困难，常出现视角漂移、几何不一致和误差累积。我们提出联合外观—几何扩散变换器（Joint Appearance-Geometry Diffusion Transformer，JAG），一种空间落地的因果视频扩散模型，通过显式融合三维感知实现长时域且一致的视频生成。JAG采用新颖的双分支因果架构，联合建模视觉外观与场景几何。在此基础上，我们提出自几何强制（Self Geometry Forcing），一种几何感知的蒸馏方案：它以模型自身预测的几何结构作为持久的长期记忆来条件化当前生成，并在中间滚动过程中施加自验证的几何奖励，从而有效减轻长时域生成中的误差累积。大量实验表明，JAG能够以恒定的逐帧计算量生成具有更连贯外观和几何结构的长视频；与此前最先进的方法相比，它在长时域可控性、几何一致性和视觉保真度方面均有所提升。",
+      "note_path": "2026-12-15/2612.21014-spatially-grounded-long-video-generation-with-se.md"
+    },
+    {
+      "id": "2612.17132",
+      "date": "2026-12-10",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Real-Time VLAs with World Model Foresight",
+      "abstract": "The high inference latency of vision-language-action (VLA) policies remains a major obstacle to real-time robot control. Asynchronous action chunking overlaps VLA inference with robot execution, but each new chunk is still planned from a stale visual observation, causing observation-execution misalignment. We propose WM4VLA, a real-time VLA inference framework that mitigates this misalignment by forecasting the execution-time observation. WM4VLA follows an execution-aligned schedule that coordinates ongoing robot execution with sequential world-model forecasting and VLA inference. As the robot executes committed actions, the world model first forecasts the execution-time observation, and the VLA then plans the next chunk from that forecast. Because forecasting precedes VLA inference, every millisecond of world-model latency extends the required forecast horizon, tightly coupling forecasting accuracy and speed. WM4VLA addresses this coupling through two key designs, namely a horizon-conditioned world model that learns action-conditioned dynamics and directly forecasts the observation at the scheduled horizon without generating intermediate frames, and an end-to-end acceleration scheme that reduces latency from 4.18 s to 31.3 ms on a single consumer-grade NVIDIA RTX 4090 GPU. To evaluate WM4VLA, we conduct challenging experiments in simulation on Kinetix and Meta-World, and on a real-world dynamic conveyor-picking task. Our method outperforms real-time asynchronous VLA baselines both without and with policy retraining, demonstrating the feasibility of world-model foresight for high-fidelity real-time control.",
+      "authors": [
+        "Kangye Ji",
+        "Lei Bai",
+        "Huanan Liu",
+        "Ye Li",
+        "Hanyun Cui",
+        "Liuyang Song",
+        "Chenglei Wu",
+        "Hongbo Zhang",
+        "Yuan Meng",
+        "Zhi Wang"
+      ],
+      "url": "http://arxiv.org/abs/2612.17132v2",
+      "categories": [
+        "cs.RO",
+        "cs.AI",
+        "cs.CV"
+      ],
+      "comment": "",
+      "score": 74,
+      "priority": "must-read",
+      "summary_cn": "论文提出WM4VLA，通过世界模型预测机器人执行下一个动作块时将看到的未来RGB观测，解决异步VLA因视觉信息过时而产生的观测—执行错位问题。该方法采用执行对齐的串行调度，以已提交动作和预测时域为条件，直接跳跃预测目标时刻观测，并结合无引导推理、DMD2蒸馏、轻量VAE、静态图编译、仅源图编码和选择性解码，将世界模型延迟从4.18秒降至31.3毫秒。WM4VLA+进一步用预测观测适配VLA。在Kinetix、Meta-World MT50及真实动态传送带抓取实验中，该方法提升了延迟条件下的成功率，真实任务达到62%的成功率。",
+      "contribution_cn": "1. 提出执行对齐的WM4VLA实时VLA推理框架，在VLA规划前预测动作执行时刻的视觉观测，以缓解异步推理中的观测—执行错位。2. 提出时域条件世界模型，根据源图像、已提交动作前缀和目标时域直接预测目标观测，避免中间帧生成及误差累积。3. 提出包含无分类器引导、DMD2蒸馏、LightVAE、全图编译、仅源图编码和选择性解码的端到端加速方案，在RTX 4090上实现31.3毫秒延迟和133.5倍加速。4. 提出WM4VLA+，使用与部署一致的预测观测对VLA进行适配训练。5. 在Kinetix、Meta-World MT50和真实传送带抓取任务上验证了方法在不同延迟下的有效性。",
+      "relevance_cn": "论文与研究重点高度相关。它将动作条件世界模型用于闭环机器人控制，通过已提交动作预测未来视觉状态，属于面向行动条件视觉世界模型和闭环模拟的实时应用。其核心是直接进行执行时刻的跳跃式视觉预测，而不是生成完整中间视频，涉及长时域预测与时域条件建模。论文还重点研究实时生成和推理加速，包括DMD2少步蒸馏、轻量VAE、静态图编译、源图缓存式编码和选择性解码。论文明确讨论了多帧历史和流式KV缓存作为未来方向，但当前方法本身主要使用单帧视觉输入，未采用自回归或视频流式生成。",
+      "limitations_cn": "世界模型与VLA共同部署会增加GPU显存需求，可能限制其在资源受限边缘设备上的部署。世界模型仅以单个视觉帧为条件，难以显式感知独立运动物体的速度信息。更长的预测时域会累积预测误差。论文提出多帧历史或流式KV缓存可能改善运动信息，但这些方案尚未在本文中实现或验证。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "视觉-语言-动作（VLA）策略的高推理延迟仍是实现实时机器人控制的主要障碍。异步动作分块将VLA推理与机器人执行重叠起来，但每个新动作块仍然基于过时的视觉观测进行规划，从而造成观测与执行的不一致。我们提出WM4VLA，一种实时VLA推理框架，通过预测执行时刻的观测来缓解这种不一致。WM4VLA采用与执行对齐的调度机制，协调正在进行的机器人执行、连续的世界模型预测和VLA推理。当机器人执行已提交的动作时，世界模型首先预测执行时刻的观测，随后VLA根据该预测结果规划下一个动作块。由于预测先于VLA推理进行，世界模型的每一毫秒延迟都会延长所需的预测时域，使预测精度与速度紧密耦合。WM4VLA通过两项关键设计解决这一耦合问题：一种具有时域条件的世界模型，学习动作条件动态，并直接预测调度时刻的观测，而无需生成中间帧；以及一种端到端加速方案，在单张消费级NVIDIA RTX 4090 GPU上将延迟从4.18秒降低到31.3毫秒。为评估WM4VLA，我们在Kinetix和Meta-World仿真环境以及真实世界动态传送带抓取任务中开展了具有挑战性的实验。无论是否重新训练策略，我们的方法都优于实时异步VLA基线，证明了世界模型前瞻用于高保真实时控制的可行性。",
+      "note_path": "2026-12-15/2612.17132-real-time-vlas-with-world-model-foresight.md"
+    },
+    {
+      "id": "2612.21024",
+      "date": "2026-12-13",
+      "topics": [
+        "World Models"
+      ],
+      "title": "ReGen: Agentic Video World Modeling with Synergized Reasoning and Generation",
+      "abstract": "Video world models aim to simulate environmental dynamics under interaction. However, most existing approaches entangle transition reasoning with pixel-level generation within a single model, thereby limiting narrative continuity and long-horizon coherence. We reformulate video world modeling as an agentic process that synergizes reasoning and generation, and present ReGen, which couples a streaming vision-language planner with a causal diffusion generator. At each step, the planner infers a structured action-state specification from history, while the generator realizes it as the next video segment. The planner further verifies the outcome and decides to continue, end, or re-generate, forming a closed-loop sense-plan-act-verify pipeline. To support this formulation, we carefully construct a large-scale action-grounded video dataset with over 2M segments that instantiates the planner-generator interface, and introduce action-grounded reward alignment that turns the action specification into an enforced reward and mitigates semantic drift across segments. Experiments show that ReGen improves long-horizon narrative coherence over prior work, supporting autonomous long-horizon rollouts without step-by-step user intervention.",
+      "authors": [
+        "Chenguo Lin",
+        "Yu Tang",
+        "Weiqiao Zheng",
+        "Enhua Jiang",
+        "Zhiguang Liu",
+        "Maomao Li",
+        "Muxi Chen",
+        "Xiaojia Chen",
+        "Shisheng Huang",
+        "Jianhuan Zhuo",
+        "Zilin Yang",
+        "Jiarong Ou",
+        "Rui Chen",
+        "Yadong Mu"
+      ],
+      "url": "http://arxiv.org/abs/2612.21024v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Accepted to NeurIPS 2026. Project page: https://chenguolin.github.io/projects/regen",
+      "score": 72,
+      "priority": "skim",
+      "summary_cn": "Video world models aim to simulate environmental dynamics under interaction.",
+      "contribution_cn": "请快速查看方法图和主要实验表确认具体贡献。",
+      "relevance_cn": "匹配研究线：world model, streaming video；关键词：world model, video world model, closed-loop, streaming",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.22924",
+      "date": "2026-12-14",
+      "topics": [
+        "Video Generation",
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "Surround: Camera-Controllable 360° Video Generation from Sparse Views via Persistent 3D Conditioning",
+      "abstract": "Generating camera-controllable 360° video from a few perspective images enables immersive exploration of real-world scenes. Existing novel-view synthesis (NVS) methods often combine 3D reconstruction with video diffusion priors, but generate perspective videos with a narrow field of view. Current 360° generative models either perform only panoramic outpainting or require a panorama as input, so they cannot use multiple unordered perspective images. We propose Surround, which generates camera-controllable 360° video from a variable number of unordered perspective images by fine-tuning a pretrained video diffusion model with minimal changes. Like recent perspective methods, Surround conditions on point-cloud renders instead of Plucker rays for more accurate camera control with less post-training. Perspective renders become empty when the camera leaves the input field of view, but 360° renders tend to keep the reconstructed points in view and thus continue to guide Surround. As the renders are sparse and lack appearance detail, Surround also takes the input images as context. We further distill Surround into a few-step autoregressive generator that streams long 360° video at up to 6.8 frames per second. Surround outperforms perspective NVS methods as well as a perspective version of itself, and produces temporally consistent videos, which we attribute to generating the whole scene at once. It also surpasses existing 360° generative methods in video quality and camera control, and its videos yield better 3D Gaussian Splatting reconstructions than those of perspective methods.",
+      "authors": [
+        "Khiem Vuong",
+        "Nikhil Keetha",
+        "Johannes Schönberger",
+        "Lorenzo Bertoni",
+        "Christian Richardt",
+        "Samuel Rota Bulò",
+        "Deva Ramanan",
+        "Srinivasa Narasimhan",
+        "Peter Kontschieder",
+        "Peter Hedman"
+      ],
+      "url": "http://arxiv.org/abs/2612.22924v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project page: https://facebookresearch.github.io/surround/",
+      "score": 67,
+      "priority": "skim",
+      "summary_cn": "Generating camera-controllable 360° video from a few perspective images enables immersive exploration of real-world scenes.",
+      "contribution_cn": "We propose Surround, which generates camera-controllable 360° video from a variable number of unordered perspective images by fine-tuning a pretrained video diffusion model with minimal changes.",
+      "relevance_cn": "匹配研究线：video generation, streaming video；关键词：autoregressive, few-step, video generation, video diffusion",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.17181",
+      "date": "2026-12-10",
+      "topics": [
+        "World Models"
+      ],
+      "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+      "abstract": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, yet many such outputs do not directly expose construction history or parameter dependencies for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions. For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models. We catalog 50 curated corpora and datasets and 71 benchmarks, identify four confounders that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits. Finally, we analyze applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discuss open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI.",
+      "authors": [
+        "Junwei He",
+        "Hongbo Ma",
+        "Qinfeng Xiao",
+        "Jiakui Hu",
+        "Heyuan Li",
+        "Xiangchen Yin",
+        "Meng Luo",
+        "Runyi Yang",
+        "Liaoyuan Fan",
+        "Yapeng Mi",
+        "Song Wang",
+        "Yanjun Zhao",
+        "Yuanhao Su",
+        "Xiao Cui",
+        "Jie Huang",
+        "Zhe Cao",
+        "Dubing Chen",
+        "Sibo Wang",
+        "Shuangkang Fang",
+        "Guanting Dong",
+        "Guanyu Jiang",
+        "Rui Huang",
+        "Yiwu Zhong",
+        "Yanye Lu",
+        "Xiaoguang Han",
+        "Chenfanfu Jiang",
+        "Hao Zhang",
+        "Peter Wonka",
+        "Yizhou Yu",
+        "Houqiang Li",
+        "Ping Luo",
+        "Marc Pollefeys",
+        "Luc Van Gool"
+      ],
+      "url": "http://arxiv.org/abs/2612.17181v2",
+      "categories": [
+        "cs.GR"
+      ],
+      "comment": "115 pages, 10 figures, 8 tables. Project page: https://halley-lab.github.io/3d-coding",
+      "score": 65,
+      "priority": "skim",
+      "summary_cn": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, yet many such outputs do not directly expose construction history or parameter dependencies for editing, simulation, and manufacturing.",
+      "contribution_cn": "请快速查看方法图和主要实验表确认具体贡献。",
+      "relevance_cn": "匹配研究线：world model；关键词：world model, video world model, interactive, driving, simulation, embodied",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.17126",
+      "date": "2026-12-10",
+      "topics": [
+        "World Models"
+      ],
+      "title": "JoLI: Boosting Driving World Models with LiDAR Supervision",
+      "abstract": "Driving world models have made significant progress in generating realistic future frames conditioned on ego vehicle actions. Effective approaches rely on image-derived geometric supervision, however, overlook accurate $360^\\circ$ LiDAR measurements available in many autonomous driving settings. We introduce JoLI, to the best of our knowledge, the first open driving world model that jointly generates RGB videos and LiDAR range images. Our dual-stream architecture uses ray-based cross-modal attention to leverage LiDAR measurements for improved video generation, without requiring LiDAR observations at inference. We further propose trajectory-aligned AdaLN with raxel-based conditioning for spatially explicit motion guidance and a ray-local coordinate system for cross-modal geometric alignment. Extensive experiments show state-of-the-art video quality and trajectory adherence on nuScenes, achieving an FVD of 59 and reducing mean ADE by 43% compared with the strongest competing baseline. Our method also demonstrates strong zero-shot generalization across driving datasets, and competitive LiDAR generation. Code is available at https://github.com/stephecw/JoLI.",
+      "authors": [
+        "Stéphane Eilles-Chan Way",
+        "Nicolas Sereyjol-Garros",
+        "Renaud Marlet",
+        "Nermin Samet",
+        "Victor Besnier"
+      ],
+      "url": "http://arxiv.org/abs/2612.17126v2",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "comment": "",
+      "score": 64,
+      "priority": "skim",
+      "summary_cn": "Driving world models have made significant progress in generating realistic future frames conditioned on ego vehicle actions.",
+      "contribution_cn": "We introduce JoLI, to the best of our knowledge, the first open driving world model that jointly generates RGB videos and LiDAR range images.",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, driving, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.17162",
+      "date": "2026-12-10",
+      "topics": [
+        "World Models"
+      ],
+      "title": "DONK: Multiplayer World Models with Generative World State",
+      "abstract": "Multiplayer world models must synthesize consistent views of a shared environment while preserving the consequences of each player's actions. Existing approaches either leave physical state implicit in visual features or separate its evolution from video generation through an external state model. We present DONK, a multiplayer world model that jointly generates multi-view video and explicit entity states. Shared-state diffusion represents each entity as a token in a shared state row and denoises these tokens together with the video in one network. This formulation couples physical dynamics with visual synthesis, grounds all views in a common world state, and enables state readout and editing throughout a rollout. Shared-state distillation combines flow-map learning with on-policy distribution matching to produce video and state in a single step, and aligns every view with the generated state. On four-player Rocket League, our method achieves state-of-the-art performance, and its one-step model runs in real time while surpassing every compared method in visual quality, control, and cross-view consistency and giving the best one-minute rollouts. Edits of the generated state carry over to all four views, and experiments on Counter-Strike 2 show that the same design transfers to a second multiplayer game.",
+      "authors": [
+        "Guian Fang",
+        "Dongyue Lu",
+        "Shengju Qian",
+        "Xin Wang",
+        "Mike Zheng Shou"
+      ],
+      "url": "http://arxiv.org/abs/2612.17162v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Technical Report, 19 pages, 6 figures, 12 tables; Project page at https://enderfga.cn/DONK and Code at https://github.com/Enderfga/DONK and Weights at https://huggingface.co/Enderfga/DONK",
+      "score": 63,
+      "priority": "skim",
+      "summary_cn": "Multiplayer world models must synthesize consistent views of a shared environment while preserving the consequences of each player's actions.",
+      "contribution_cn": "We present DONK, a multiplayer world model that jointly generates multi-view video and explicit entity states.",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, distillation, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.22331",
+      "date": "2026-12-14",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Drift-JEPA: Drift-Aware Joint-Embedding Predictive World Models for Long-Horizon Visual Planning",
+      "abstract": "Action-conditioned latent world models enable visual planning without pixel reconstruction, but their long-horizon predictions suffer from a mismatch between training and autoregressive inference. The predictor is trained on clean encoder features and must then consume its own increasingly drifted predictions during planning. This mismatch causes errors to accumulate throughout autoregressive rollouts, preventing accurate prediction of distant future states. To address this problem, we present Drift-JEPA, a drift-aware latent world model for robust long-horizon prediction. Drift-JEPA combines a drift experience pool that captures model-specific self-conditioning drift with a drift risk estimator that identifies state-dependent vulnerabilities from the current context and actions. The recovery training built on these two components further teaches the predictor to forecast future states from observations affected by autoregressive drift, thereby reducing cumulative error during long-horizon autoregressive inference and improving future-prediction accuracy. As a result, Drift-JEPA substantially improves inference-time planning success across six goal-conditioned navigation and manipulation tasks while retaining the same planner and adding no inference-time module.",
+      "authors": [
+        "Menghao Yin",
+        "Jiaju Yin",
+        "Ke Zhang",
+        "Kangye Ji",
+        "Zhenhui Zhang",
+        "Taoguang Dai",
+        "Xiyue Dong",
+        "Renjing Xu"
+      ],
+      "url": "http://arxiv.org/abs/2612.22331v1",
+      "categories": [
+        "cs.RO"
+      ],
+      "comment": "Accepted by 2027 AAAI",
+      "score": 62,
+      "priority": "skim",
+      "summary_cn": "Action-conditioned latent world models enable visual planning without pixel reconstruction, but their long-horizon predictions suffer from a mismatch between training and autoregressive inference.",
+      "contribution_cn": "To address this problem, we present Drift-JEPA, a drift-aware latent world model for robust long-horizon prediction.",
+      "relevance_cn": "匹配研究线：world model, streaming video；关键词：world model, action-conditioned, autoregressive",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.21682",
+      "date": "2026-12-14",
+      "topics": [
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "Hot-Swapping On-Screen Content in Streaming Video Generation",
+      "abstract": "Streaming video generation promises interactive applications such as swapping a game character or changing the scene, which require abrupt prompt switches that replace on-screen content while the ongoing motion continues. Existing prompt-switching methods mainly target gradual transitions; under an abrupt switch, the cached visual history keeps reproducing the old content. The old content persists in two parts of the visual memory: a persistent sink that serves as the long-term anchor of the stream, and a local KV cache that carries recent frames. We present HotSwap, a training-free pipeline that updates the sink and the local cache together at each switch. First, Regional Anchor Reconstruction grounds the content named by the changed text and regenerates only these regions of the anchor with the frozen generator. Second, Selective History Masking hides the same content in recent frames from attention, so it no longer competes with the reconstructed anchor, while the rest of the history carries the motion forward. Third, Temporal Anchor Tethering keeps the anchor at a fixed temporal distance from the current frames, which would otherwise grow with the stream under native rotary encoding. Together, these operations realize the requested change while preserving unedited content and ongoing motion. On HotSwapBench, a prompt-switching benchmark that we construct, HotSwap nearly doubles the text-video directional alignment (CLIP-Dir) of the strongest prior method (0.21 vs. 0.11), while matching the best VBench quality among prior methods.",
+      "authors": [
+        "Hengyuan Cao",
+        "Mingyu Qi",
+        "Mingxuan Liu",
+        "Yunhong Lu",
+        "Min Zhang"
+      ],
+      "url": "http://arxiv.org/abs/2612.21682v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "",
+      "score": 61,
+      "priority": "skim",
+      "summary_cn": "Streaming video generation promises interactive applications such as swapping a game character or changing the scene, which require abrupt prompt switches that replace on-screen content while the ongoing motion continues.",
+      "contribution_cn": "We present HotSwap, a training-free pipeline that updates the sink and the local cache together at each switch.",
+      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：interactive, streaming, cache, kv cache, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    }
+  ],
+  "cursor_summaries_completed": 2
+}
