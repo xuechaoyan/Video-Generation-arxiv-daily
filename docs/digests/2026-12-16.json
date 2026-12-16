@@ -1,0 +1,344 @@
+{
+  "generated_at": "2026-12-16T05:17:05+00:00",
+  "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
+  "papers": [
+    {
+      "id": "2612.23210",
+      "date": "2026-12-14",
+      "topics": [
+        "World Models"
+      ],
+      "title": "RoboWorld4D: A Coherent 4D World Model Toward Real-Time Scene Forecasting for Robotic Manipulation",
+      "abstract": "Predictive world models for robotic manipulation face a trade-off between computational cost and physical fidelity. While generative video and latent models require heavy computation and lack metric 3D precision, point-based approaches either compute dense flow across static backgrounds or track isolated query points without capturing the coherent motion of interacting scenes. We introduce RoboWorld4D, a 4D world model that predicts metric 3D scene motion at arbitrary query locations in a single feed-forward pass. By separating scene encoding from trajectory decoding, RoboWorld4D focuses computation selectively on interacting bodies. To capture the intrinsic co-motion of the physical world without object masks, we introduce Rigid Motion Coupling (RMC), which estimates pairwise motion affinities and pulls point predictions towards shared rigid motions via differentiable registration. RoboWorld4D integrates physically coherent trajectories as an explicit 3D goal flow to guide a closed-loop action policy. Across simulation benchmarks, RoboWorld4D achieves success rates of 96.1% on LIBERO and 87.2% on ManiSkill3 while running nearly 20$\\times$ faster than Diffusion Transformer-based baselines. On a Franka arm, RoboWorld4D turns coherent 3D scene forecasts into real-time guidance at 10 Hz, outperforming the evaluated real-world baselines in success rate and efficiency, with a success rate exceeding that of the Diffusion-Transformer baseline by over 2$\\times$. Project page: https://cnlintum.github.io/RoboWorld4D/",
+      "authors": [
+        "Penglin Li",
+        "Weihang Li",
+        "Wanli Ma",
+        "Qizhen Ying",
+        "Yuan Feng",
+        "Brian Sheil",
+        "Guangming Wang",
+        "Benjamin Busam"
+      ],
+      "url": "http://arxiv.org/abs/2612.23210v1",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "comment": "19 pages, 13 figures, 10 tables. Project page: https://cnlintum.github.io/RoboWorld4D/",
+      "score": 74,
+      "priority": "must-read",
+      "summary_cn": "Predictive world models for robotic manipulation face a trade-off between computational cost and physical fidelity.",
+      "contribution_cn": "We introduce RoboWorld4D, a 4D world model that predicts metric 3D scene motion at arbitrary query locations in a single feed-forward pass.",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, closed-loop, simulation, real-time",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.22924",
+      "date": "2026-12-14",
+      "topics": [
+        "Video Generation",
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "Surround: Camera-Controllable 360° Video Generation from Sparse Views via Persistent 3D Conditioning",
+      "abstract": "Generating camera-controllable 360° video from a few perspective images enables immersive exploration of real-world scenes. Existing novel-view synthesis (NVS) methods often combine 3D reconstruction with video diffusion priors, but generate perspective videos with a narrow field of view. Current 360° generative models either perform only panoramic outpainting or require a panorama as input, so they cannot use multiple unordered perspective images. We propose Surround, which generates camera-controllable 360° video from a variable number of unordered perspective images by fine-tuning a pretrained video diffusion model with minimal changes. Like recent perspective methods, Surround conditions on point-cloud renders instead of Plucker rays for more accurate camera control with less post-training. Perspective renders become empty when the camera leaves the input field of view, but 360° renders tend to keep the reconstructed points in view and thus continue to guide Surround. As the renders are sparse and lack appearance detail, Surround also takes the input images as context. We further distill Surround into a few-step autoregressive generator that streams long 360° video at up to 6.8 frames per second. Surround outperforms perspective NVS methods as well as a perspective version of itself, and produces temporally consistent videos, which we attribute to generating the whole scene at once. It also surpasses existing 360° generative methods in video quality and camera control, and its videos yield better 3D Gaussian Splatting reconstructions than those of perspective methods.",
+      "authors": [
+        "Khiem Vuong",
+        "Nikhil Keetha",
+        "Johannes Schönberger",
+        "Lorenzo Bertoni",
+        "Christian Richardt",
+        "Samuel Rota Bulò",
+        "Deva Ramanan",
+        "Srinivasa Narasimhan",
+        "Peter Kontschieder",
+        "Peter Hedman"
+      ],
+      "url": "http://arxiv.org/abs/2612.22924v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project page: https://facebookresearch.github.io/surround/",
+      "score": 67,
+      "priority": "skim",
+      "summary_cn": "论文提出SURROUND，用少量无序透视图像、重建点云的全景渲染以及文本条件，微调预训练视频扩散模型，生成可沿任意6-DoF相机路径运动的360°视频。点云渲染负责几何与相机控制，输入图像前缀负责外观细节。作者还通过Self-Forcing和DMD将双向模型蒸馏为四步自回归模型，在固定大小缓存下以最高6.8 FPS流式生成长视频。实验表明，360°输出在稀疏视图NVS、相机控制、时间一致性和3DGS重建方面优于透视方法及多种360°基线。",
+      "contribution_cn": "1. 提出SURROUND框架，将全景点云渲染与无序输入透视图像上下文结合，从稀疏视图生成可控的360°视频。2. 通过受控实验表明，在相同骨干网络和训练数据下，生成完整360°场景比生成透视视频更适合稀疏视图新视角合成。3. 将模型蒸馏为少步数因果自回归生成器，在固定大小KV缓存下以最高6.8 FPS流式生成1920×960长时360°视频。4. 展示生成的360°视频能够提供更完整且全局一致的观测，从而获得优于透视视频的3D高斯泼溅重建。",
+      "relevance_cn": "与研究重点高度相关。该方法直接面向视频扩散和长视频生成，并使用因果、自回归、少步蒸馏和固定大小缓存实现实时流式生成。它通过全景点云条件实现显式的6-DoF相机控制和空间一致性，适用于可探索的视觉世界模型与闭环仿真场景。虽然论文主要评估的是相机路径控制而非动作条件控制或机器人闭环策略，但其360°全场景表示、持久3D条件和生成视频到3DGS的重建能力，为动作条件世界模型和闭环环境模拟提供了相关技术基础。",
+      "limitations_cn": "论文明确指出，SURROUND依赖重建的3D几何，重建误差可能传播到生成视频中；生成360°视频的成本高于生成透视视频，尤其是在高分辨率下；固定大小缓存可能无法保留长时间处于遮挡状态的区域。论文还指出，将生成视频反馈到3D表示中可能缓解这一问题并形成更完整的3D场景。除此之外，论文未明确说明其在动作条件控制、机器人闭环交互或真实在线部署中的性能。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "从少量透视图像生成可由相机控制的360°视频，可以实现对真实场景的沉浸式探索。现有新视角合成（NVS）方法通常将三维重建与视频扩散先验结合，但生成的通常是视场较窄的透视视频。现有360°生成模型要么只能进行全景外推，要么要求输入全景图，因此无法利用多张无序的透视图像。我们提出SURROUND，通过对预训练视频扩散模型进行最小幅度的微调，从数量可变的无序透视图像生成可由相机控制的360°视频。与近期的透视方法类似，SURROUND使用点云渲染而非Plücker射线作为条件，从而以更少的后训练获得更准确的相机控制。当相机离开输入视场时，透视渲染会变为空白；而360°渲染通常仍能保持重建点位于视野中，因此可以继续为SURROUND提供引导。由于这些渲染结果较为稀疏且缺乏外观细节，SURROUND还将输入图像作为上下文。我们进一步将SURROUND蒸馏为一个少步数的自回归生成器，以最高每秒6.8帧的速度流式生成长时360°视频。SURROUND不仅优于透视NVS方法及其自身的透视版本，还能生成时间一致的视频；我们认为这得益于模型能够一次性生成整个场景。与现有360°生成方法相比，SURROUND在视频质量和相机控制方面也更优，并且由其视频重建得到的3D高斯泼溅场景优于透视方法生成的视频所得到的重建结果。"
+    },
+    {
+      "id": "2612.24777",
+      "date": "2026-12-15",
+      "topics": [
+        "Video Generation",
+        "World Models"
+      ],
+      "title": "Predicting Semantic Latents for Robust and Efficient World-Action Models",
+      "abstract": "World-Action Models (WAMs) adapt pretrained video generative models for robot control by jointly predicting future pixels and actions. But pixel generation can be sensitive to nuisance factors such as lighting and appearance that are irrelevant to robot control. We argue that pixel generation is the right pre-training objective because it scales well and teaches models general priors about dynamics, but the wrong post-training objective because sensitivity to nuisance factors can reduce policy robustness. We introduce Semantic Latent Action Post-Training (SLAP), a pipeline for post-training video generation models to predict future semantic latents (e.g., encodings of future frames from a frozen DINO model) and actions. We explore design choices that enable post-training with limited robot data and real-time deployment on a robot. We design SLAP as an inverse dynamics model (IDM) that first regresses future semantic latents in a single forward pass, eliminating the need for expensive iterative video denoising during deployment. SLAP then conditions action denoising on the intermediate keys and values cached during semantic latent prediction. We further show that reading out features from intermediate layers of the video transformer and discarding the remaining layers improves both the accuracy and efficiency of action generation. On real-world manipulation tasks with 30 demonstrations per task, SLAP outperforms the vision-language-action model $π_{0.5}$, particularly under out-of-distribution perturbations. On LIBERO-Plus, a challenging out-of-distribution simulation benchmark, SLAP achieves near-state-of-the-art results, matching the performance of Flex-$π$ (joint) while running over twice as fast and using only 1/50 as much robot training data.",
+      "authors": [
+        "Yiming Gong",
+        "Peter Schaldenbrand",
+        "Sandeep Zachariah",
+        "Kaihua Chen",
+        "Tarasha Khurana",
+        "Deva Ramanan"
+      ],
+      "url": "http://arxiv.org/abs/2612.24777v1",
+      "categories": [
+        "cs.RO"
+      ],
+      "comment": "",
+      "score": 67,
+      "priority": "skim",
+      "summary_cn": "论文提出 SLAP，一种基于预训练视频扩散模型的世界动作模型。它将后训练目标从未来像素预测改为未来语义视觉潜变量预测，并联合生成机器人动作，以减少对光照、背景和外观等无关因素的敏感性。SLAP 通过单次前向传播预测语义潜变量，缓存视觉分支的键值供动作扩散反复使用，并从中间 Transformer 层读取特征，从而降低闭环控制延迟。在 LIBERO-Plus 和真实机器人任务中，SLAP 展现出较强的分布外鲁棒性、数据效率和推理效率。",
+      "contribution_cn": "1. 提出 SLAP，将预训练视频生成模型的后训练目标改为未来语义潜变量与动作的联合预测，以提升机器人策略对环境变化的鲁棒性。2. 将模型设计为逆动力学模型，通过单次前向传播预测未来语义表征，避免部署时迭代式视频去噪。3. 缓存视觉分支的中间键和值，并在动作去噪过程中复用，以减少闭环推理计算。4. 提出中间层读取设计，丢弃视频 Transformer 的后续生成专用层，在提升控制性能的同时降低延迟。5. 在 LIBERO、LIBERO-Plus、RoboTwin 和真实机器人任务上进行评估，验证了语义监督、预训练视频先验和未来潜变量预测的重要性。",
+      "relevance_cn": "论文与视频生成和视频扩散高度相关：它以 WAN2.2 TI2V 5B 视频扩散 Transformer 为骨干，并将其改造为面向机器人控制的世界动作模型。它直接涉及动作条件视觉世界模型和闭环仿真，通过预测未来视觉语义状态并生成动作来支持闭环操作。其单次视觉前向预测、KV 缓存复用、中间层裁剪和稀疏视觉-动作注意力，分别对应实时生成、缓存复用和高效推理。模型在推理时仅对动作分支进行多步去噪，视觉分支只运行一次；在实验中达到约 3.5 Hz，单个动作块延迟 279.9 ms，比联合式 Flex-π 快 2.2 倍，比 LingBot-VA 快约 19 倍。论文主要面向机器人动作控制，而非直接生成可观看的长视频。",
+      "limitations_cn": "论文明确指出，SLAP 的有效性尚未在更大规模的训练数据和训练规模上得到验证，这受研究范围和计算资源限制。真实机器人实验每项任务仅使用 30 次示范，且每种评估条件只有 5 次独立试验，统计规模有限。数据规模扩展实验仅在 LIBERO 上进行，没有在更大的机器人数据集上开展全面的扩展研究。方法依赖预训练 WAN 视频模型；随机初始化的模型在 LIBERO 和 LIBERO-Plus 上明显更差，说明其性能依赖视频预训练获得的动力学和世界知识。论文未明确说明语义潜变量预测在更长时间跨度、更多样机器人平台或更复杂真实环境中的泛化能力。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "世界动作模型（WAM）通过联合预测未来像素和动作，将预训练视频生成模型用于机器人控制。然而，像素生成可能对光照和外观等与机器人控制无关的干扰因素敏感。我们认为，像素生成适合作为预训练目标，因为它易于扩展并能教会模型关于动力学的一般先验；但不适合作为后训练目标，因为对干扰因素的敏感性可能降低策略的鲁棒性。我们提出语义潜变量动作后训练（SLAP），这是一种对视频生成模型进行后训练的流程，使其预测未来语义潜变量（例如冻结的 DINO 模型对未来帧的编码）和动作。我们探索了在有限机器人数据下进行后训练并实现机器人实时部署的设计选择。我们将 SLAP 设计为逆动力学模型（IDM）：首先通过一次前向传播回归未来语义潜变量，从而消除部署时昂贵的迭代式视频去噪。随后，SLAP 使用语义潜变量预测过程中缓存的中间键和值来调节动作去噪。我们进一步表明，从视频 Transformer 的中间层读取特征并丢弃其余层，可以同时提升动作生成的准确性和效率。在每项任务仅使用 30 次示范的真实世界操作任务中，SLAP 的表现优于视觉-语言-动作模型 π₀.₅，尤其是在分布外扰动条件下。在具有挑战性的分布外仿真基准 LIBERO-Plus 上，SLAP 达到接近当前最优的结果：性能与 Flex-π（联合式）相当，但运行速度快两倍以上，使用的机器人训练数据仅为其五十分之一。"
+    },
+    {
+      "id": "2612.25011",
+      "date": "2026-12-15",
+      "topics": [
+        "World Models"
+      ],
+      "title": "BADAS-3-Edge: A Driving World Model That Runs on the Dashcam",
+      "abstract": "Driving world models learn rich representations of how scenes evolve, and models built on them can anticipate collisions, predict future trajectories and estimate ego-motion from a single dashcam. Their size, input resolution and per-frame window recomputation, however, put them far beyond the inexpensive processors inside production dashcams. We present BADAS-3-Edge, a 29M-parameter causal video transformer that carries all four outputs of the 1.04B-parameter BADAS-3.0 model (collision risk, six candidate trajectories with a selector, ego pose and speed) onto a dashcam with a 1 GB NPU. The student is initialised from an in-domain driving world model and distilled from the teacher. A key-value cache and two phase-shifted, weight-shared streams replace the window recomputation and give one output per frame at 8 Hz; over an hour of sustained operation on the camera no step exceeded the frame period. The student ranks collision risk within a few hundredths of AP of models ten to thirty-six times larger, and selecting one of its candidate plans, rather than averaging them, doubles the number of reconstructed real crashes it passes. Controlled studies show that the in-domain world-model prior matters as much as depth for a model this small, and that training through the cache recovers most of the trajectory accuracy that a window-trained model loses when it streams. The student is offered as a hosted model.",
+      "authors": [
+        "Roni Goldshmidt",
+        "Yossi Kindi",
+        "Hamish Scott",
+        "Lorenzo Niccolini"
+      ],
+      "url": "http://arxiv.org/abs/2612.25011v1",
+      "categories": [
+        "cs.CV",
+        "cs.CL"
+      ],
+      "comment": "",
+      "score": 65,
+      "priority": "skim",
+      "summary_cn": "Driving world models learn rich representations of how scenes evolve, and models built on them can anticipate collisions, predict future trajectories and estimate ego-motion from a single dashcam.",
+      "contribution_cn": "We present BADAS-3-Edge, a 29M-parameter causal video transformer that carries all four outputs of the 1.04B-parameter BADAS-3.0 model (collision risk, six candidate trajectories with a selector, ego pose and speed) onto a dashcam with a 1 GB NPU.",
+      "relevance_cn": "匹配研究线：world model, streaming video；关键词：world model, driving, causal video, cache",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.22331",
+      "date": "2026-12-14",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Drift-JEPA: Drift-Aware Joint-Embedding Predictive World Models for Long-Horizon Visual Planning",
+      "abstract": "Action-conditioned latent world models enable visual planning without pixel reconstruction, but their long-horizon predictions suffer from a mismatch between training and autoregressive inference. The predictor is trained on clean encoder features and must then consume its own increasingly drifted predictions during planning. This mismatch causes errors to accumulate throughout autoregressive rollouts, preventing accurate prediction of distant future states. To address this problem, we present Drift-JEPA, a drift-aware latent world model for robust long-horizon prediction. Drift-JEPA combines a drift experience pool that captures model-specific self-conditioning drift with a drift risk estimator that identifies state-dependent vulnerabilities from the current context and actions. The recovery training built on these two components further teaches the predictor to forecast future states from observations affected by autoregressive drift, thereby reducing cumulative error during long-horizon autoregressive inference and improving future-prediction accuracy. As a result, Drift-JEPA substantially improves inference-time planning success across six goal-conditioned navigation and manipulation tasks while retaining the same planner and adding no inference-time module.",
+      "authors": [
+        "Menghao Yin",
+        "Jiaju Yin",
+        "Ke Zhang",
+        "Kangye Ji",
+        "Zhenhui Zhang",
+        "Taoguang Dai",
+        "Xiyue Dong",
+        "Renjing Xu"
+      ],
+      "url": "http://arxiv.org/abs/2612.22331v1",
+      "categories": [
+        "cs.RO"
+      ],
+      "comment": "Accepted by 2027 AAAI",
+      "score": 62,
+      "priority": "skim",
+      "summary_cn": "Action-conditioned latent world models enable visual planning without pixel reconstruction, but their long-horizon predictions suffer from a mismatch between training and autoregressive inference.",
+      "contribution_cn": "To address this problem, we present Drift-JEPA, a drift-aware latent world model for robust long-horizon prediction.",
+      "relevance_cn": "匹配研究线：world model, streaming video；关键词：world model, action-conditioned, autoregressive",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.23828",
+      "date": "2026-12-15",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Worlds Teach, Actions Execute: Decoupled World-to-Action Distillation for Robot Manipulation",
+      "abstract": "World action models improve robot control by learning to predict future scenes alongside robot actions. However, running a large video model during control is costly. Recent methods reduce or skip video generation, but still need to run the video backbone at deployment. We introduce DAWN (Decoupled Action from World kNowledge), which uses a world model only as a training-time teacher and deploys a standalone action model. However, the teacher's future-scene features encode both object and gripper motion and visual appearance, such as background textures. Direct feature matching can therefore divert the action model's capacity toward visual details irrelevant to control. We address this by introducing an auxiliary image-generation branch to model appearance. During training, this branch and the action model jointly reconstruct the teacher's future-scene features, encouraging the action model to focus on changes relevant to manipulation. After training, both the world model and the auxiliary branch are dropped; the action model predicts actions directly from current observations and language instructions. Experiments on LIBERO, LIBERO-Plus, RoboTwin 2.0, and six real-world tasks demonstrate competitive manipulation performance. In our RTX 4090 comparison, DAWN reduces the reported inference latency from 148.5 to 79.6 ms (a 46.4% reduction) in comparison to a variant that always runs the world model, while achieving similar benchmark success rates.",
+      "authors": [
+        "Yajie Li",
+        "Bozhou Zhang",
+        "Chun Gu",
+        "Xiaofei Wei",
+        "Nan Song",
+        "Xiatian Zhu",
+        "Li Zhang"
+      ],
+      "url": "http://arxiv.org/abs/2612.23828v1",
+      "categories": [
+        "cs.RO"
+      ],
+      "comment": "",
+      "score": 59,
+      "priority": "skim",
+      "summary_cn": "World action models improve robot control by learning to predict future scenes alongside robot actions.",
+      "contribution_cn": "We introduce DAWN (Decoupled Action from World kNowledge), which uses a world model only as a training-time teacher and deploys a standalone action model.",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, distillation, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.24587",
+      "date": "2026-12-15",
+      "topics": [
+        "World Models",
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "World Models for Visual Fusion: Persistent Scene Estimation under Sensor Degradation",
+      "abstract": "Visual fusion seeks to recover a coherent physical scene from complementary sensors for dependable open-world perception. Existing methods fuse raw observations directly, causing dynamic degradations and multi-frame blackouts to entangle transient sensor faults with scene structure. Because physical scenes evolve under continuous causal dynamics while corruptions fluctuate locally, modeling the underlying world state offers a natural way to decouple reliability from scene representation. From this perspective, we present OmniSpec-World, a visual fusion world model that reframes registered image and video fusion as persistent causal scene estimation. A 2.54B-parameter 3D block-causal world model pairs Continuous Noise-Bridged Diffusion Forcing (CN-BDF) with six-block latent memory, mapping per-sensor reliability into adaptive noise phases to track scene dynamics across videos and stills while predicting missing modalities across blind outages without future frames. Guided by this world state, a modality-asymmetric zero-phase cascade passes clean streams through an exact bypass and restores degraded streams by clearing local interference before global scattering and illumination recovery, followed by signed band-bounded detail readout within source envelopes. Across clean stills, compound corruptions, full-length videos, sensor blackouts, and downstream perception, one unified checkpoint delivers strong fidelity, outage recovery, and semantic utility, while its frozen world encoder with lightweight readouts transfers across multi-focus, multi-exposure, and medical imaging.",
+      "authors": [
+        "Xilai Li",
+        "Lei Zhu"
+      ],
+      "url": "http://arxiv.org/abs/2612.24587v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "22 pages, 11 figures. Project page: https://ixilai.github.io/OmniSpec-World",
+      "score": 58,
+      "priority": "skim",
+      "summary_cn": "Visual fusion seeks to recover a coherent physical scene from complementary sensors for dependable open-world perception.",
+      "contribution_cn": "From this perspective, we present OmniSpec-World, a visual fusion world model that reframes registered image and video fusion as persistent causal scene estimation.",
+      "relevance_cn": "匹配研究线：world model, streaming video；关键词：world model, diffusion forcing",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.22951",
+      "date": "2026-12-14",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+      "abstract": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view. Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time. Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors. Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. The video model generates each clip from these 2D boxes together with past clips retrieved by camera pose. Because 2D boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3D annotations or scene reconstruction. Experiments show that JiT-World brings on-demand world construction, persistent user and NPC interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone. By delegating world construction and behavior to coding agents and visual realization to video models, JiT-World can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically.",
+      "authors": [
+        "Canyu Zhao",
+        "Xunzhi Xiang",
+        "Zhu Yu",
+        "Wenbo Hu",
+        "Kunhao Liu",
+        "Hao Chen",
+        "Mingyu Liu",
+        "Weijie Wang",
+        "Hua Geng",
+        "Duochao Shi",
+        "Liyang Li",
+        "Ying Shan",
+        "Chunhua Shen"
+      ],
+      "url": "http://arxiv.org/abs/2612.22951v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "comment": "Homepage: https://volcverse.github.io/JiT-World, Code: https://github.com/volcverse/JiT-World",
+      "score": 58,
+      "priority": "skim",
+      "summary_cn": "We aim for a world that is not authored in advance but grows wherever the user goes.",
+      "contribution_cn": "Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes.",
+      "relevance_cn": "匹配研究线：world model, streaming video；关键词：world model, interactive, streaming",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.24933",
+      "date": "2026-12-15",
+      "topics": [
+        "World Models"
+      ],
+      "title": "HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling",
+      "abstract": "Building generalist robots requires learning from diverse world experience beyond robot demonstrations. We introduce HWM-0 (Horizon World Model), a unified world model that integrates embodied understanding, world prediction, and action prediction. By jointly modeling task semantics, visual dynamics, and shared task-space actions, HWM-0 learns from over 100,000 hours of human, robot, and simulated experience. A single checkpoint achieves competitive performance across five robot benchmarks without benchmark-specific post-training. Scaling egocentric experience improves action prediction and closed-loop robot execution. HWM-0 achieves leading performance across multiple robot benchmarks and demonstrates strong instruction following in understanding, prediction, and execution. Real-world experiments further demonstrate generalist manipulation, dexterous adaptation, and agent-guided execution. These results support unified world modeling as a scalable foundation for robot learning.",
+      "authors": [
+        "Xinjiang Wang",
+        "Xia Chen",
+        "Zhihao Sun",
+        "Taojun Ding",
+        "Wenhao Hu",
+        "Tingyang Xiao",
+        "Wei Feng",
+        "Yuhan Guo",
+        "Haoyi Jiang",
+        "Yu Zhong",
+        "Wenkang Hu",
+        "Jiawei Li",
+        "Yiwei Jin",
+        "Sicheng Yu",
+        "Mengao Zhao",
+        "Ziang Li",
+        "Chaodong Huang",
+        "Hongyu Xie",
+        "Xinjie Wang",
+        "Sen Wang",
+        "Mengchen Ma",
+        "Zihao Chen",
+        "Zhengmao Sun",
+        "Kun Wu",
+        "Haoran Wang",
+        "Jinchuan Zhang",
+        "Wei Xu",
+        "Ruigang Yang",
+        "Liu Liu",
+        "Zhizhong Su"
+      ],
+      "url": "http://arxiv.org/abs/2612.24933v1",
+      "categories": [
+        "cs.RO"
+      ],
+      "comment": "51 pages, 14 figures",
+      "score": 57,
+      "priority": "skim",
+      "summary_cn": "Building generalist robots requires learning from diverse world experience beyond robot demonstrations.",
+      "contribution_cn": "We introduce HWM-0 (Horizon World Model), a unified world model that integrates embodied understanding, world prediction, and action prediction.",
+      "relevance_cn": "匹配研究线：world model；关键词：world model, closed-loop, embodied",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.23913",
+      "date": "2026-12-15",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space",
+      "abstract": "World-action models (WAMs) couple future forecasting with robotic control, but their reliance on large video generators makes training costly and slows inference with iterative future synthesis. Our key insight is that the latent states that condition the generator of a video world model carry the motion priors it needs from the prompt, so a policy can exploit these states without generating videos. We therefore present Cosmos-Latent-Policy, an efficient two-stage framework that trains a lightweight latent gateway through the generator of the world model and learns to act through it, saving training resources while remaining competitive with WAMs. First, learnable queries with only about 1M parameters form the sole conditioning interface between the frozen vision-language reasoner and video generator of Cosmos3-Nano. Trained with the generator's native denoising objective on curated web, egocentric, and robot videos, this gateway matches the original model in video quality and caption following. Second, a lightweight action expert reads task semantics from the query states and spatial details from the visual states without attending to the text, and is midtrained across embodiments with action supervision alone. As a result, Cosmos-Latent-Policy is the most robust to perturbed robot initial states on LIBERO-Plus (88.1%), surpasses all compared WAMs on SimplerEnv, and is on par with the best on LIBERO (99.1%) and RoboTwin 2.0 (90.8%). It also outperforms its 16B base WAM with 9B parameters, 2.7x/1.9x fewer post-training FLOPs/GPU-hours at matched SimplerEnv success, and up to 5x lower action-chunk latency. On five real-world tasks, it reaches 81.0% average success versus 54.5% for the best baseline.",
+      "authors": [
+        "Ziyu Shan",
+        "Xiao Ma",
+        "Gaoyuan Wu",
+        "Dikai Liu",
+        "Yatian Pang",
+        "Lu Shi",
+        "Daquan Zhou",
+        "Ruihua Zhang",
+        "Duomin Wang",
+        "Ming-Yu Liu",
+        "Ziwei Wang"
+      ],
+      "url": "http://arxiv.org/abs/2612.23913v1",
+      "categories": [
+        "cs.RO"
+      ],
+      "comment": "Project page: https://zyshan0929.github.io/Cosmos-Latent-Policy/",
+      "score": 55,
+      "priority": "skim",
+      "summary_cn": "World-action models (WAMs) couple future forecasting with robotic control, but their reliance on large video generators makes training costly and slows inference with iterative future synthesis.",
+      "contribution_cn": "请快速查看方法图和主要实验表确认具体贡献。",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, video world model, efficient",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    }
+  ],
+  "cursor_summaries_completed": 2
+}
