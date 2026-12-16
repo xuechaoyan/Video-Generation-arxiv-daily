@@ -1,6 +1,6 @@
 # Generation Research Daily Digest
 
-> 生成时间：2026-12-16T05:17:05+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
+> 生成时间：2026-12-16T20:27:00+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
 > 精读只保留短目录；详细笔记按日期放在 [docs/notes](../notes/index.md)。
 
 ## 优先精读
@@ -20,14 +20,14 @@
 - **评分**：67/100
 - **作者**：Khiem Vuong, Nikhil Keetha, Johannes Schönberger et al.
 - **方向**：Video Generation, Autoregressive and Streaming Video
-- **一句话**：论文提出SURROUND，用少量无序透视图像、重建点云的全景渲染以及文本条件，微调预训练视频扩散模型，生成可沿任意6-DoF相机路径运动的360°视频。点云渲染负责几何与相机控制，输入图像前缀负责外观细节。作者还通过Self-Forcing和DMD将双向模型蒸馏为四步自回归模型，在固定大小缓存下以最高6.8 FPS流式生成长视频。实验表明，360°输出在稀…
+- **一句话**：论文提出SURROUND，从一张或多张无序透视图像、文本描述和用户指定的6自由度相机路径生成可控的360°视频。方法先由输入图像重建点云，并沿相机路径渲染为全景图，以提供几何和相机控制；同时将输入视图编码为前缀上下文，以补充外观信息。作者在预训练视频扩散模型上进行少量微调，并通过Self-Forcing与分布匹配蒸馏得到四步因果自回归模型。实验表明，360…
 
 ### 2. [Predicting Semantic Latents for Robust and Efficient World-Action Models](http://arxiv.org/abs/2612.24777v1)
 
 - **评分**：67/100
 - **作者**：Yiming Gong, Peter Schaldenbrand, Sandeep Zachariah et al.
 - **方向**：Video Generation, World Models
-- **一句话**：论文提出 SLAP，一种基于预训练视频扩散模型的世界动作模型。它将后训练目标从未来像素预测改为未来语义视觉潜变量预测，并联合生成机器人动作，以减少对光照、背景和外观等无关因素的敏感性。SLAP 通过单次前向传播预测语义潜变量，缓存视觉分支的键值供动作扩散反复使用，并从中间 Transformer 层读取特征，从而降低闭环控制延迟。在 LIBERO-Plus…
+- **一句话**：论文提出 SLAP，一种面向机器人控制的世界动作模型后训练方法。它保留大规模视频预训练带来的动力学和交互先验，但将后训练目标从未来像素预测改为未来语义视觉潜变量预测，并联合生成动作。SLAP通过单次前向传播预测语义潜变量、缓存视觉分支的键值以支持动作去噪，并从视频 Transformer 中间层读出特征，从而降低闭环控制延迟。在 LIBERO-Plus 和…
 
 ### 3. [BADAS-3-Edge: A Driving World Model That Runs on the Dashcam](http://arxiv.org/abs/2612.25011v1)
 
