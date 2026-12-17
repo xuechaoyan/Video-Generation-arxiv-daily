@@ -17,6 +17,8 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-16**|**Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation**|Chao Liu et.al.|[2612.27215](http://arxiv.org/abs/2612.27215)|null|
+|**2026-12-16**|**AuraWorld: An Agent Harness for Self-Evolving Code to World**|Yaqi Zhao et.al.|[2612.26709](http://arxiv.org/abs/2612.26709)|null|
 |**2026-12-16**|**WorldMax: Agentic Long Video Generation from a Code World**|Renhua Ding et.al.|[2612.25832](http://arxiv.org/abs/2612.25832)|null|
 |**2026-12-15**|**Agentic Programming of Articulated Motion for Video Authoring and Editing**|Maxwell Jones et.al.|[2612.25288](http://arxiv.org/abs/2612.25288)|null|
 |**2026-12-15**|**Predicting Semantic Latents for Robust and Efficient World-Action Models**|Yiming Gong et.al.|[2612.24777](http://arxiv.org/abs/2612.24777)|null|
@@ -34,7 +36,7 @@
 |**2026-12-14**|**CanoST: Learning Canonical Generative States for Continuous Space-Time Video Super-Resolution**|Geunhyuk Youk et.al.|[2612.21557](http://arxiv.org/abs/2612.21557)|null|
 |**2026-12-13**|**SurgForecast: Motion-Aware Adaptation of Video Priors for 3D Surgical Instrument Forecasting**|Adway Kanhere et.al.|[2612.21190](http://arxiv.org/abs/2612.21190)|null|
 |**2026-12-13**|**Spatially-Grounded Long Video Generation with Self Geometry Forcing**|Chenguo Lin et.al.|[2612.21014](http://arxiv.org/abs/2612.21014)|null|
-|**2026-12-13**|**Minimax H3 Restyle: Taming 33B Video Generation Models for Content-Preserving Style Transfer**|Shiwen Zhang et.al.|[2612.20806](http://arxiv.org/abs/2612.20806)|null|
+|**2026-12-16**|**Minimax H3 Restyle: Taming 33B Video Generation Models for Content-Preserving Style Transfer**|Shiwen Zhang et.al.|[2612.20806](http://arxiv.org/abs/2612.20806)|null|
 |**2026-12-12**|**Coloring Plato's Cave: Generative Single-View 3D Reconstruction from RGB and Two-Bounce LiDAR**|Eli Underwood et.al.|[2612.20292](http://arxiv.org/abs/2612.20292)|null|
 |**2026-12-12**|**Can Video Generation Models Really Learn to Reason?**|Hongji Chen et.al.|[2612.19990](http://arxiv.org/abs/2612.19990)|null|
 |**2026-12-12**|**LatentCycle: Multi-Step Correspondence Guidance for Coherent Video Generation**|Silpa Vadakkeeveetil Sreelatha et.al.|[2612.19919](http://arxiv.org/abs/2612.19919)|null|
@@ -1774,6 +1776,25 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-16**|**Cardea: Learning How Much Robot Policies Should Rely on Imagination**|Xiuyu Yang et.al.|[2612.27229](http://arxiv.org/abs/2612.27229)|null|
+|**2026-12-16**|**MOSAIC: Benchmarking Late-Bound Robotic Manipulation**|Tingyi Yang et.al.|[2612.27226](http://arxiv.org/abs/2612.27226)|null|
+|**2026-12-16**|**You Only Denoise Once: $L_1$ Fine-Tuning for One-Step Action Prediction in World Action Models**|Haodong Li et.al.|[2612.27170](http://arxiv.org/abs/2612.27170)|null|
+|**2026-12-16**|**HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction**|Junzhou Chen et.al.|[2612.27022](http://arxiv.org/abs/2612.27022)|null|
+|**2026-12-16**|**PAWM+: A Policy-Agnostic Plug-in World Model for Generalist Production Scheduling via Latent Action Imagination**|Ziyi Lu et.al.|[2612.26977](http://arxiv.org/abs/2612.26977)|null|
+|**2026-12-16**|**Generative Artificial Intelligence**|Raphaël Millière et.al.|[2612.26960](http://arxiv.org/abs/2612.26960)|null|
+|**2026-12-16**|**Autonomous Multi-Agent Collaboration for Healthcare IoT Service Loops**|Zhonghao Liu et.al.|[2612.26944](http://arxiv.org/abs/2612.26944)|null|
+|**2026-12-16**|**EtherWM: Large Video Models for Minute-Long Robot World Modeling**|Shiqin Nie et.al.|[2612.26939](http://arxiv.org/abs/2612.26939)|null|
+|**2026-12-16**|**TrustIntervene: Certified Interventions via World Modeling for Real-Robot Agentic Reinforcement Learning**|Zeyi Liu et.al.|[2612.26920](http://arxiv.org/abs/2612.26920)|null|
+|**2026-12-16**|**WAIM: Scaling Cross-Embodiment Manipulation with World Action Image Models**|Xuan Lv et.al.|[2612.26898](http://arxiv.org/abs/2612.26898)|null|
+|**2026-12-16**|**Towards a medical world model: architecture, roadmap and endgame**|Xiaofan Zhang et.al.|[2612.26808](http://arxiv.org/abs/2612.26808)|null|
+|**2026-12-16**|**AuraWorld: An Agent Harness for Self-Evolving Code to World**|Yaqi Zhao et.al.|[2612.26709](http://arxiv.org/abs/2612.26709)|null|
+|**2026-12-16**|**Context as Action: Composable Language Interventions for Time-Series World Models**|Gary Simethy et.al.|[2612.26681](http://arxiv.org/abs/2612.26681)|null|
+|**2026-12-16**|**TGS-Planner: Trajectory-Guided Surface Mapping and Planning for Ground Robot Navigation in Multi-Level Environments**|Xin Li et.al.|[2612.26670](http://arxiv.org/abs/2612.26670)|null|
+|**2026-12-16**|**BlueprintAgent v2: Relation-Level Agent Control for Constructing Structural Digital Assets from Technical Drawings**|Zhouyuan Xu et.al.|[2612.26617](http://arxiv.org/abs/2612.26617)|null|
+|**2026-12-16**|**Sampling-based Model Predictive Control over Latent World Models for Interaction-Aware Planning**|Andrei-Carlo Papuc et.al.|[2612.26579](http://arxiv.org/abs/2612.26579)|null|
+|**2026-12-16**|**CoLa-WAM: Learning Compact Task-Aware Latents for Real-Time World Action Models**|Zhinan Yu et.al.|[2612.26488](http://arxiv.org/abs/2612.26488)|null|
+|**2026-12-16**|**Inertial-JEPA: Efficient Object-Centric World Modeling Based on Inertial Residuals**|Tianchi Xu et.al.|[2612.26477](http://arxiv.org/abs/2612.26477)|null|
+|**2026-12-16**|**Correlation Is Not Agreement: Rethinking World Models as Robot Policy Evaluators**|Qin Zhao et.al.|[2612.26425](http://arxiv.org/abs/2612.26425)|null|
 |**2026-12-16**|**EventGate: Hand-Object Interaction-Weighted Event Gating for Proactive Robotic Assistance**|Lisheng Chen et.al.|[2612.26362](http://arxiv.org/abs/2612.26362)|null|
 |**2026-12-16**|**Digital World Models: Foresight on Cloud by Learning the Physics of Infrastructure**|Annah Augier et.al.|[2612.26213](http://arxiv.org/abs/2612.26213)|null|
 |**2026-12-16**|**LARO: Look-Ahead and Roll-Out with a Dual-Mode World-Action Model for Visual Navigation**|Zonghui Hua et.al.|[2612.26008](http://arxiv.org/abs/2612.26008)|null|
@@ -3526,6 +3547,7 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-16**|**Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation**|Chao Liu et.al.|[2612.27215](http://arxiv.org/abs/2612.27215)|null|
 |**2026-12-16**|**ReCast: Customizing and Recasting Subjects on the Fly in Streaming Video Generation**|Wenchuan Wang et.al.|[2612.25882](http://arxiv.org/abs/2612.25882)|null|
 |**2026-12-16**|**WorldMax: Agentic Long Video Generation from a Code World**|Renhua Ding et.al.|[2612.25832](http://arxiv.org/abs/2612.25832)|null|
 |**2026-12-15**|**World Models for Visual Fusion: Persistent Scene Estimation under Sensor Degradation**|Xilai Li et.al.|[2612.24587](http://arxiv.org/abs/2612.24587)|null|
