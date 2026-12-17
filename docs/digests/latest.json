@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T20:27:00+00:00",
+  "generated_at": "2026-12-17T03:36:01+00:00",
   "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
   "papers": [
     {
@@ -35,6 +35,38 @@
       "assessment_source": "heuristic"
     },
     {
+      "id": "2612.25882",
+      "date": "2026-12-16",
+      "topics": [
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "ReCast: Customizing and Recasting Subjects on the Fly in Streaming Video Generation",
+      "abstract": "Reference-guided subject switching replaces the subject of a causal streaming video when a new reference image arrives during generation. A successful switch must replace the subject, preserve the scene, and continue the video. However, changing the subject makes the cached history partially incompatible with the new reference, while that same history remains essential for scene and temporal continuity. Retaining or recaching it thus keeps the previous subject, whereas discarding it loses the scene. We show that the outcome depends not on how much history is removed but on which part, and that the generator's reference attention carries cues to subject locations. We therefore present ReCast, which keeps the causal backbone frozen and trains only lightweight components. Few-Step Conditioning Alignment and reference-conditioned Distribution Matching Distillation calibrate a pretrained reference branch to the few-step backbone. Role Memory reads a location map of each subject from the attention scores with a small head, and Memory-Guided History Routing withholds the previous subject's tokens from subsequent chunks after a reference update. We also introduce SwitchBench, a benchmark for subject switching. Among subject-to-video models of its scale, ReCast attains leading subject fidelity at over 10x lower latency. On SwitchBench, it switches the subject in 87.2% and 83.4% of the cases on two backbones, against at most 11.3% for retaining or recaching, with less than one fifth of the context distortion of discarding it.",
+      "authors": [
+        "Wenchuan Wang",
+        "Shaojin Wu",
+        "Mengqi Huang",
+        "Zhongwei Zhang",
+        "Xiaoxiao Sheng",
+        "Tianyu Huang",
+        "Keyu Tu",
+        "Zhendong Mao"
+      ],
+      "url": "http://arxiv.org/abs/2612.25882v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "",
+      "score": 69,
+      "priority": "skim",
+      "summary_cn": "论文研究因果流式视频生成中的在线主体替换问题：在生成过程中更换参考图像时，既要替换旧主体，又要保留场景和时间连续性。ReCast 冻结因果骨干网络，通过少步条件对齐和参考条件分布匹配蒸馏实现参考条件生成，再利用角色记忆从参考注意力中定位旧主体，并通过记忆引导的历史路由仅屏蔽旧主体对应的缓存标记。实验表明，该方法在保持较低延迟的同时显著提高主体切换成功率和场景保真度，并提出了 SwitchBench 基准。",
+      "contribution_cn": "1. 提出一种面向因果流式生成器的轻量级主体到视频生成流程，通过少步条件对齐和参考条件分布匹配蒸馏，仅训练参考分支并保持骨干网络冻结。\\n2. 提出角色记忆，从生成器自身的参考注意力中读取并保存历史缓存中各主体的位置。\\n3. 提出记忆引导的历史路由，在参考更新后仅移除旧主体对应的历史标记，从而实现主体替换、场景保留和时间连续性的兼顾。\\n4. 提出包含 162 个案例、5 类主体和 3 个切换位置的 SwitchBench 基准，用于评估主体切换、场景保留和时间连续性。\\n5. 在 LongLive 和 Causal Forcing 两种骨干上分别达到 87.2% 和 83.4% 的切换成功率，并以超过十倍的低延迟实现具有竞争力的主体保真度。",
+      "relevance_cn": "论文与研究重点高度相关。它直接面向视频扩散模型的因果、流式和长时生成，在视频生成过程中支持参考图像驱动的主体在线切换。其核心机制利用缓存历史、稀疏地屏蔽与旧主体相关的标记，并复用其余上下文来保持场景和运动连续性，属于缓存复用与选择性注意力路由。方法冻结少步采样的因果骨干，仅增加 2.46M 参数和约 2% 的每块生成时间，体现了实时生成和轻量蒸馏方向。论文不涉及动作条件或闭环世界模型，但其因果历史管理和持续生成机制可为交互式视觉世界模拟提供相关技术基础。",
+      "limitations_cn": "论文的评测主要覆盖两个 1.3B 骨干网络和 SwitchBench 的 162 个案例，主体类别和切换场景范围有限，尚不能说明方法对更大模型、更多主体或复杂场景的泛化能力。方法依赖生成器参考注意力能够可靠定位主体，并需要阈值和膨胀策略；定位误差可能影响切换和场景保留。训练角色记忆时使用 Grounding DINO 与 SAM2 生成监督标签，尽管推理阶段不需要外部模型，但训练流程仍依赖自动分割和匹配质量。论文主要研究替换已有主体，不覆盖主体插入、多个主体同时切换或更广泛的视频编辑任务。论文未明确说明在极长时间滚动、频繁连续切换以及复杂遮挡条件下的性能。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "参考引导的主体切换，是指在生成过程中接收到新的参考图像时，替换因果流式视频中的主体。成功的切换必须同时替换主体、保留场景并延续视频。然而，主体变化会使缓存历史与新参考部分不兼容，而相同的历史对于场景和时间连续性仍然至关重要。因此，保留或重新缓存历史会保留先前主体，丢弃历史则会丢失场景。我们发现，结果取决于移除的是历史的哪一部分，而不是移除了多少历史；此外，生成器的参考注意力包含主体位置的线索。基于此，我们提出 ReCast：冻结因果骨干网络，仅训练轻量组件。少步条件对齐和参考条件分布匹配蒸馏，使预训练参考分支适配少步骨干网络。角色记忆利用一个小型头部从注意力分数中读取每个主体的位置图；参考更新后，记忆引导的历史路由阻止先前主体的标记进入后续视频块。我们还提出了主体切换基准 SwitchBench。在同规模的主体到视频模型中，ReCast 以低十倍以上的延迟取得领先的主体保真度。在 SwitchBench 上，它在两个骨干网络上分别有 87.2% 和 83.4% 的案例成功切换主体，而保留或重新缓存历史的成功率最高仅为 11.3%；同时，其上下文失真低于清除历史方法的五分之一。"
+    },
+    {
       "id": "2612.22924",
       "date": "2026-12-14",
       "topics": [
@@ -62,12 +94,12 @@
       "comment": "Project page: https://facebookresearch.github.io/surround/",
       "score": 67,
       "priority": "skim",
-      "summary_cn": "论文提出SURROUND，从一张或多张无序透视图像、文本描述和用户指定的6自由度相机路径生成可控的360°视频。方法先由输入图像重建点云，并沿相机路径渲染为全景图，以提供几何和相机控制；同时将输入视图编码为前缀上下文，以补充外观信息。作者在预训练视频扩散模型上进行少量微调，并通过Self-Forcing与分布匹配蒸馏得到四步因果自回归模型。实验表明，360°输出在稀疏视图NVS、复杂相机路径控制和3DGS重建方面优于透视基线及现有360°方法；自回归版本可在1920×960分辨率下以最高6.8 FPS流式生成长视频。",
-      "contribution_cn": "1. 提出SURROUND框架，结合全景点云渲染与输入透视图像上下文，从无序稀疏视图生成可控的360°视频。2. 通过受控实验表明，在相同骨干网络和训练数据下，生成完整360°视频比生成透视视频更有利于稀疏视图新视角合成和全局场景一致性。3. 将双向视频扩散模型蒸馏为少步因果自回归模型，使用固定大小缓存实现长360°视频流式生成，速度最高达6.8 FPS。4. 展示生成视频可用于高质量3D高斯泼溅重建，并在重建质量上优于透视视频。",
-      "relevance_cn": "论文与研究重点高度相关：它直接研究视频扩散生成、360°视频生成、相机可控的新视角合成、稀疏视图条件和长视频自回归流式生成。点云渲染提供显式三维几何与相机路径条件，输入视图前缀提供外观上下文；全景帧作为覆盖整个场景的隐式记忆，使模型能够使用固定大小KV缓存进行长时生成，而无需复杂的历史帧检索。四步蒸馏模型在单张B200 GPU上达到6.8 FPS，体现了少步生成、缓存复用和实时化方向。生成的360°视频还可转换为3DGS场景，对视觉世界模型和闭环仿真中的全局一致场景表示具有潜在价值。",
-      "limitations_cn": "论文明确指出，SURROUND依赖重建的三维几何，因此重建误差可能传播到生成视频中；生成360°视频的计算成本高于透视视频，尤其是在高分辨率下；尽管360°帧可作为较强的场景记忆，固定大小缓存可能无法长期保留持续被遮挡区域的信息。论文还指出，将生成视频反馈到三维表示中可能缓解这一问题并形成更完整的三维场景。",
+      "summary_cn": "论文提出SURROUND，用无序的少量透视图像、点云渲染和文本提示生成可沿任意6-DoF相机路径浏览的360°视频。方法在预训练视频扩散模型中使用全景点云渲染提供几何与相机控制，并将输入图像作为视图前缀提供外观信息；随后通过Self-Forcing和DMD将双向模型蒸馏为少步自回归模型。实验表明，生成360°视频有助于保持全局场景一致性，在稀疏视图NVS、相机控制和3DGS重建方面优于多种基线，并可在1920×960分辨率下以最高6.8 FPS流式生成。",
+      "contribution_cn": "1. 提出SURROUND框架，将全景点云渲染与无序输入透视图像结合，用于从稀疏视图生成可控制相机的360°视频。2. 通过受控对比实验表明，在相同骨干网络和训练数据下，生成完整360°视频比生成透视视频更适合稀疏视图NVS。3. 将模型蒸馏为少步因果自回归生成器，利用固定大小的缓存以最高6.8 FPS流式生成长时360°视频。4. 展示生成的360°视频能够提供覆盖更完整、全局一致性更好的观测，从而重建出质量高于透视视频的3DGS场景。",
+      "relevance_cn": "论文直接面向视频生成、视频扩散和长视频流式生成。它使用预训练视频扩散模型，并通过点云渲染进行显式三维条件控制，使生成视频遵循用户指定的6-DoF相机路径。其自回归蒸馏、块因果注意力、Self-Forcing、DMD和固定大小KV缓存与因果、实时、长时视频生成及缓存复用高度相关；6.8 FPS的结果也体现了面向实时生成的优化。生成完整360°场景并保持全局一致性，还与视觉世界模型、可探索环境建模和闭环仿真所需的空间一致性基础能力相关，但论文主要评估的是相机可控的新视角合成，而非动作条件控制或机器人闭环交互。",
+      "limitations_cn": "论文明确指出，SURROUND依赖重建的三维几何，重建误差可能传播到生成视频中；生成360°视频的成本高于生成透视视频，尤其是在高分辨率下；固定大小的缓存可能无法长期保留持续被遮挡区域的信息。论文还指出，将生成视频反馈到三维表示中可能缓解这一问题并获得更完整的三维场景。此外，实验主要聚焦于稀疏视图新视角合成、相机控制和3DGS重建，未明确说明其在动作条件控制、机器人闭环仿真或真实部署环境中的性能。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "从少量透视图像生成可控制相机的360°视频，能够实现对真实场景的沉浸式探索。现有新视角合成（NVS）方法通常将三维重建与视频扩散先验结合，但生成的是视场较窄的透视视频。当前的360°生成模型要么只能进行全景外推，要么要求输入全景图，因此无法利用多张无序的透视图像。我们提出SURROUND：通过对预训练视频扩散模型进行少量修改和微调，从一张或多张无序透视图像生成可控制相机的360°视频。与近期的透视方法类似，SURROUND使用点云渲染而不是Plücker射线作为条件，从而以更少的后训练获得更准确的相机控制。当相机离开输入视场时，透视渲染会变为空白；而360°渲染通常仍能保持重建点位于视野内，因此可以继续为SURROUND提供引导。由于渲染结果稀疏且缺乏外观细节，SURROUND还将输入图像作为上下文。我们进一步将SURROUND蒸馏为少步自回归生成器，以最高每秒6.8帧的速度流式生成长360°视频。SURROUND优于透视NVS方法及其透视版本，并生成时间一致性更好的视频；我们认为这归因于模型能够一次性生成整个场景。与现有360°生成方法相比，SURROUND在视频质量和相机控制方面也更胜一筹，并且其视频能够产生比透视方法更好的三维高斯泼溅重建结果。"
+      "abstract_cn": "从少量透视图像生成可控制相机的360°视频，可以实现对真实场景的沉浸式探索。现有新视角合成（NVS）方法通常将三维重建与视频扩散先验结合，但生成的多为视场较窄的透视视频。当前的360°生成模型要么只能进行全景外推，要么要求输入全景图，因此无法利用多张无序的透视图像。我们提出SURROUND，通过对预训练视频扩散模型进行最小改动的微调，从数量可变的无序透视图像生成可控制相机的360°视频。与近期的透视方法类似，SURROUND使用点云渲染而非Plücker射线作为条件，从而以更少的后训练获得更准确的相机控制。当相机离开输入视场时，透视渲染往往变为空白；而360°渲染通常仍能保持重建点位于视野内，因此可以继续为SURROUND提供引导。由于这些渲染结果较为稀疏且缺乏外观细节，SURROUND还将输入图像作为上下文。我们进一步将SURROUND蒸馏为少步自回归生成器，以最高每秒6.8帧的速度流式生成长时360°视频。SURROUND优于透视NVS方法及其透视版本自身，并生成时间上一致的视频；我们认为这是因为模型一次性生成了整个场景。与现有360°生成方法相比，SURROUND在视频质量和相机控制方面也更优，并且其视频能够产生质量更高的三维高斯泼溅重建。"
     },
     {
       "id": "2612.24777",
@@ -93,12 +125,11 @@
       "comment": "",
       "score": 67,
       "priority": "skim",
-      "summary_cn": "论文提出 SLAP，一种面向机器人控制的世界动作模型后训练方法。它保留大规模视频预训练带来的动力学和交互先验，但将后训练目标从未来像素预测改为未来语义视觉潜变量预测，并联合生成动作。SLAP通过单次前向传播预测语义潜变量、缓存视觉分支的键值以支持动作去噪，并从视频 Transformer 中间层读出特征，从而降低闭环控制延迟。在 LIBERO-Plus 和真实机器人任务中，该方法在环境扰动下表现出较强鲁棒性，同时仅需少量机器人数据即可达到接近强基线的性能。",
-      "contribution_cn": "1. 提出 SLAP，将预训练视频生成模型的后训练视觉目标从像素级未来生成改为语义潜变量预测，以减少对光照、背景和外观等无关因素的敏感性。 2. 将 SLAP构造成逆动力学模型，通过一次前向传播预测未来语义表示，并缓存视觉分支的键和值，为动作扩散去噪提供条件，避免部署时迭代式视频去噪。 3. 提出中间层读出设计，使用视频 Transformer 中间层的特征进行语义和动作预测，删除后续生成专用层，以提升控制效果并降低计算成本。 4. 实验证明，SLAP在 LIBERO-Plus 和真实机器人扰动场景中具有较好的鲁棒性和数据效率；在相近性能下，其速度快于联合式 WAM，并且无需大规模机器人数据预训练。",
-      "relevance_cn": "论文与研究重点高度相关。它直接使用预训练视频生成模型构建面向动作控制的世界动作模型，预测未来语义视觉状态并生成动作，属于动作条件视觉世界模型和闭环仿真控制范畴。其单次视觉前向预测、动作分支的迭代去噪、视觉键值缓存和稀疏联合注意力，分别对应实时生成、缓存复用和稀疏注意力方向。中间层读出进一步减少了长视频 Transformer 的计算。论文重点是机器人策略控制而非视频生成质量，但其设计展示了如何将视频模型的动力学先验高效转化为低延迟、鲁棒的闭环动作预测。",
-      "limitations_cn": "论文明确指出，SLAP的有效性尚未在更大规模的训练数据和训练规模上得到验证，这受研究范围和计算资源限制。数据规模扩展实验仅在 LIBERO 上进行，未在更大的机器人数据集上开展全面研究。方法依赖冻结视觉编码器生成语义目标，论文虽然比较了 DINO、SigLIP 和 V-JEPA，但未明确说明不同编码器在更广泛场景中的泛化边界。真实机器人实验覆盖四项任务、每项任务 30 条示范，任务和平台范围有限，尚不足以证明其对更广泛机器人、任务或长时域场景的普适性。",
-      "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "世界动作模型（WAM）通过联合预测未来像素和动作，将预训练视频生成模型用于机器人控制。然而，像素生成可能对光照和外观等与机器人控制无关的干扰因素十分敏感。我们认为，像素生成是正确的预训练目标，因为它具有良好的规模扩展性，并能教会模型关于动力学的通用先验；但它不是正确的后训练目标，因为对干扰因素的敏感性会降低策略的鲁棒性。我们提出语义潜变量动作后训练（Semantic Latent Action Post-Training，SLAP），这是一种对视频生成模型进行后训练的流程，使其预测未来语义潜变量（例如冻结的 DINO 模型对未来帧的编码）和动作。我们探索了在有限机器人数据条件下进行后训练以及在机器人上实时部署的设计选择。我们将 SLAP 设计为逆动力学模型（IDM）：首先通过一次前向传播回归未来语义潜变量，从而消除部署时昂贵的迭代式视频去噪。随后，SLAP利用语义潜变量预测过程中缓存的中间键和值来对动作去噪进行条件控制。我们进一步表明，从视频 Transformer 的中间层读取特征并丢弃其余层，可以同时提升动作生成的准确性和效率。在每项任务仅使用 30 条示范的真实世界操作任务中，SLAP 的表现优于视觉语言动作模型 π₀.₅，尤其是在分布外扰动下。在具有挑战性的分布外仿真基准 LIBERO-Plus 上，SLAP 达到接近当前最优的结果：性能与 Flex-π（联合模式）相当，但运行速度快两倍以上，所需机器人训练数据仅为其五十分之一。"
+      "summary_cn": "World-Action Models (WAMs) adapt pretrained video generative models for robot control by jointly predicting future pixels and actions.",
+      "contribution_cn": "We introduce Semantic Latent Action Post-Training (SLAP), a pipeline for post-training video generation models to predict future semantic latents (e.g., encodings of future frames from a frozen DINO model) and actions.",
+      "relevance_cn": "匹配研究线：efficient generation, video generation；关键词：simulation, real-time, cache, efficient, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
     },
     {
       "id": "2612.25011",
@@ -129,33 +160,32 @@
       "assessment_source": "heuristic"
     },
     {
-      "id": "2612.22331",
-      "date": "2026-12-14",
+      "id": "2612.18661",
+      "date": "2026-12-15",
       "topics": [
-        "World Models"
+        "Video Generation"
       ],
-      "title": "Drift-JEPA: Drift-Aware Joint-Embedding Predictive World Models for Long-Horizon Visual Planning",
-      "abstract": "Action-conditioned latent world models enable visual planning without pixel reconstruction, but their long-horizon predictions suffer from a mismatch between training and autoregressive inference. The predictor is trained on clean encoder features and must then consume its own increasingly drifted predictions during planning. This mismatch causes errors to accumulate throughout autoregressive rollouts, preventing accurate prediction of distant future states. To address this problem, we present Drift-JEPA, a drift-aware latent world model for robust long-horizon prediction. Drift-JEPA combines a drift experience pool that captures model-specific self-conditioning drift with a drift risk estimator that identifies state-dependent vulnerabilities from the current context and actions. The recovery training built on these two components further teaches the predictor to forecast future states from observations affected by autoregressive drift, thereby reducing cumulative error during long-horizon autoregressive inference and improving future-prediction accuracy. As a result, Drift-JEPA substantially improves inference-time planning success across six goal-conditioned navigation and manipulation tasks while retaining the same planner and adding no inference-time module.",
+      "title": "From Diffusion to Real Time: A Character-Agnostic Recipe for Distilling Audio-Driven Talking-Head Video into Small Autoregressive Avatars",
+      "abstract": "Audio-driven video diffusion models such as InfiniteTalk produce convincing talking-head video, but they need several GPU-seconds for every second of output and cannot drive an interactive avatar. We present a recipe that distils a few hours of a teacher's renders of one character into a 6.6M-parameter autoregressive step model that generates the full 416x720 frame from speech alone, at about 13x real time on a single GPU and with dozens of concurrent real-time streams per GPU after TensorRT compilation. The recipe is identical for every character and needs no landmarks, no 3D model and no per-character tuning: an autoencoder at 5 latents per second whose encoder sees a five-frame window, head stabilisation, an L1 step model trained free-running, a mouth expert trained with lip-sync and perceptual losses that never re-enters the history, and a reference decoder trained adversarially against discriminators on frozen DINOv3 features. We evaluate on six characters (two studio presenters, two photorealistic synthetic people, a stylised CGI character and an anime character) and compare with open-source lip-sync and talking-head methods. On the four characters trained with the full recipe, lip-sync confidence exceeds the teacher's on every character, and the reference decoder raises facial detail from 0.60 to 0.87 of the teacher's while halving FID. The face-detector-based methods we compare with cannot process the anime character without manual help, whereas the recipe applies unchanged. We also trace uneven motion of the student to dropping teacher frames and encoding keyframes only, and show that a five-frame encoder window at the native 25 fps makes the mouth motion as even as the teacher's. Code and an end-to-end training pipeline accompany the paper.",
       "authors": [
-        "Menghao Yin",
-        "Jiaju Yin",
-        "Ke Zhang",
-        "Kangye Ji",
-        "Zhenhui Zhang",
-        "Taoguang Dai",
-        "Xiyue Dong",
-        "Renjing Xu"
+        "Andrija Petrović",
+        "Miloš Milićević",
+        "Emilija Stevanović",
+        "Vasilije Todorović",
+        "Andreja Andrejić"
       ],
-      "url": "http://arxiv.org/abs/2612.22331v1",
+      "url": "http://arxiv.org/abs/2612.18661v2",
       "categories": [
-        "cs.RO"
+        "cs.CV",
+        "cs.GR",
+        "cs.LG"
       ],
-      "comment": "Accepted by 2027 AAAI",
-      "score": 62,
+      "comment": "18 pages, 14 figures, 15 tables. Code and training pipeline: https://github.com/andrijaster/avatar-distill",
+      "score": 64,
       "priority": "skim",
-      "summary_cn": "Action-conditioned latent world models enable visual planning without pixel reconstruction, but their long-horizon predictions suffer from a mismatch between training and autoregressive inference.",
-      "contribution_cn": "To address this problem, we present Drift-JEPA, a drift-aware latent world model for robust long-horizon prediction.",
-      "relevance_cn": "匹配研究线：world model, streaming video；关键词：world model, action-conditioned, autoregressive",
+      "summary_cn": "Audio-driven video diffusion models such as InfiniteTalk produce convincing talking-head video, but they need several GPU-seconds for every second of output and cannot drive an interactive avatar.",
+      "contribution_cn": "We present a recipe that distils a few hours of a teacher's renders of one character into a 6.6M-parameter autoregressive step model that generates the full 416x720 frame from speech alone, at about 13x real time on a single GPU and with dozens of concurrent real-time streams per GPU after TensorRT compilation.",
+      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：interactive, autoregressive, real-time, video diffusion",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     },
@@ -302,40 +332,6 @@
       "summary_cn": "Building generalist robots requires learning from diverse world experience beyond robot demonstrations.",
       "contribution_cn": "We introduce HWM-0 (Horizon World Model), a unified world model that integrates embodied understanding, world prediction, and action prediction.",
       "relevance_cn": "匹配研究线：world model；关键词：world model, closed-loop, embodied",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2612.23913",
-      "date": "2026-12-15",
-      "topics": [
-        "World Models"
-      ],
-      "title": "Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space",
-      "abstract": "World-action models (WAMs) couple future forecasting with robotic control, but their reliance on large video generators makes training costly and slows inference with iterative future synthesis. Our key insight is that the latent states that condition the generator of a video world model carry the motion priors it needs from the prompt, so a policy can exploit these states without generating videos. We therefore present Cosmos-Latent-Policy, an efficient two-stage framework that trains a lightweight latent gateway through the generator of the world model and learns to act through it, saving training resources while remaining competitive with WAMs. First, learnable queries with only about 1M parameters form the sole conditioning interface between the frozen vision-language reasoner and video generator of Cosmos3-Nano. Trained with the generator's native denoising objective on curated web, egocentric, and robot videos, this gateway matches the original model in video quality and caption following. Second, a lightweight action expert reads task semantics from the query states and spatial details from the visual states without attending to the text, and is midtrained across embodiments with action supervision alone. As a result, Cosmos-Latent-Policy is the most robust to perturbed robot initial states on LIBERO-Plus (88.1%), surpasses all compared WAMs on SimplerEnv, and is on par with the best on LIBERO (99.1%) and RoboTwin 2.0 (90.8%). It also outperforms its 16B base WAM with 9B parameters, 2.7x/1.9x fewer post-training FLOPs/GPU-hours at matched SimplerEnv success, and up to 5x lower action-chunk latency. On five real-world tasks, it reaches 81.0% average success versus 54.5% for the best baseline.",
-      "authors": [
-        "Ziyu Shan",
-        "Xiao Ma",
-        "Gaoyuan Wu",
-        "Dikai Liu",
-        "Yatian Pang",
-        "Lu Shi",
-        "Daquan Zhou",
-        "Ruihua Zhang",
-        "Duomin Wang",
-        "Ming-Yu Liu",
-        "Ziwei Wang"
-      ],
-      "url": "http://arxiv.org/abs/2612.23913v1",
-      "categories": [
-        "cs.RO"
-      ],
-      "comment": "Project page: https://zyshan0929.github.io/Cosmos-Latent-Policy/",
-      "score": 55,
-      "priority": "skim",
-      "summary_cn": "World-action models (WAMs) couple future forecasting with robotic control, but their reliance on large video generators makes training costly and slows inference with iterative future synthesis.",
-      "contribution_cn": "请快速查看方法图和主要实验表确认具体贡献。",
-      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, video world model, efficient",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     }
