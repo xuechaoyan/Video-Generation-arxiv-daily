@@ -1,4 +1,4 @@
-## Updated on 2026.12.17
+## Updated on 2026.12.18
 > Welcome to Video Generation papers! 
 
 > [Read the ranked daily research digest](docs/digests/latest.md) and [must-read notes](docs/notes/index.md).
@@ -1770,12 +1770,17 @@
 |**2023-07-11**|**Physics-Driven Diffusion Models for Impact Sound Synthesis from Videos**|Kun Su et.al.|[2303.16897](http://arxiv.org/abs/2303.16897)|null|
 |**2022-10-06**|**Imagen Video: High Definition Video Generation with Diffusion Models**|Jonathan Ho et.al.|[2210.02303](http://arxiv.org/abs/2210.02303)|null|
 
-<p align=right>(<a href=#updated-on-20261217>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261218>back to top</a>)</p>
 
 ## World Models
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-16**|**Improving Generalist Policies via Contrastive Flow at Test-Time**|Dwip Dalal et.al.|[2612.27445](http://arxiv.org/abs/2612.27445)|null|
+|**2026-12-16**|**ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation**|Naman Shah et.al.|[2612.27334](http://arxiv.org/abs/2612.27334)|null|
+|**2026-12-16**|**Miro: Predicted Covariates as an Internal Reference for Forecast Revision in Time Series World Models**|Yangyou Liu et.al.|[2612.27313](http://arxiv.org/abs/2612.27313)|null|
+|**2026-12-16**|**LeShell: Planning on the Gaussian Shell of LeWorldModel**|Kai Lv et.al.|[2612.27309](http://arxiv.org/abs/2612.27309)|null|
+|**2026-12-16**|**MoWorld-1.5: A Reconstruction-Native World Model for Navigable 3D Worlds**|Qi Zhu et.al.|[2612.27264](http://arxiv.org/abs/2612.27264)|null|
 |**2026-12-16**|**Cardea: Learning How Much Robot Policies Should Rely on Imagination**|Xiuyu Yang et.al.|[2612.27229](http://arxiv.org/abs/2612.27229)|null|
 |**2026-12-16**|**MOSAIC: Benchmarking Late-Bound Robotic Manipulation**|Tingyi Yang et.al.|[2612.27226](http://arxiv.org/abs/2612.27226)|null|
 |**2026-12-16**|**You Only Denoise Once: $L_1$ Fine-Tuning for One-Step Action Prediction in World Action Models**|Haodong Li et.al.|[2612.27170](http://arxiv.org/abs/2612.27170)|null|
@@ -3541,7 +3546,7 @@
 |**2026-08-18**|**Electromagnetic World Model for 6G: A Unified Framework for Joint Environment Reconstruction and Channel Prediction**|Yizhu Zhao et.al.|[2608.17769](http://arxiv.org/abs/2608.17769)|null|
 |**2026-08-18**|**Offline Multi-Agent Reinforcement Learning with a Physics-Informed World Model for Cooperative Mixed Traffic Control**|Lu Liu et.al.|[2608.17739](http://arxiv.org/abs/2608.17739)|null|
 
-<p align=right>(<a href=#updated-on-20261217>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261218>back to top</a>)</p>
 
 ## Autoregressive and Streaming Video
 
@@ -3753,7 +3758,7 @@
 |**2026-07-22**|**Diffusion ReRoll: Revisable Denoising for Robotic Sequential Prediction**|Seonsoo Kim et.al.|[2607.19919](http://arxiv.org/abs/2607.19919)|null|
 |**2026-07-20**|**Surprise Forcing: What to Remember, When to Skip in Long Video Generation**|Shuwei Shi et.al.|[2607.18436](http://arxiv.org/abs/2607.18436)|null|
 
-<p align=right>(<a href=#updated-on-20261217>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261218>back to top</a>)</p>
 
 ## Efficient Video Diffusion
 
@@ -3802,5 +3807,5 @@
 |**2025-02-27**|**Real-Time Video Generation with Pyramid Attention Broadcast**|Xuanlei Zhao et.al.|[2408.12588](http://arxiv.org/abs/2408.12588)|null|
 |**2024-03-19**|**AnimateDiff-Lightning: Cross-Model Diffusion Distillation**|Shanchuan Lin et.al.|[2403.12706](http://arxiv.org/abs/2403.12706)|null|
 
-<p align=right>(<a href=#updated-on-20261217>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261218>back to top</a>)</p>
 

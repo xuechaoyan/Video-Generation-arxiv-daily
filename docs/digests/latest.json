@@ -1,7 +1,59 @@
 {
-  "generated_at": "2026-12-17T17:21:38+00:00",
+  "generated_at": "2026-12-18T02:50:08+00:00",
   "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
   "papers": [
+    {
+      "id": "2612.27264",
+      "date": "2026-12-16",
+      "topics": [
+        "World Models"
+      ],
+      "title": "MoWorld-1.5: A Reconstruction-Native World Model for Navigable 3D Worlds",
+      "abstract": "Building interactive and simulation-ready 3D worlds from limited observations is a central goal of world models. Prevailing video generation-centered methods constrain spatial consistency, geometric fidelity, and inference costs. In this work, we introduce a reconstruction-native world model, MoWorld-1.5, which unifies generative observation expansion and explicit 3D reconstruction, producing a persistent, navigable, and renderable spatial representation rather than transient video frames. Specifically, MoWorld-1.5 is realized through a multi-stage pipeline. First, we perform World Prior Initialization with MoPano-360 to enhance panorama fidelity and object richness, laying the foundation for the initial structure of the 3D scene. Next, MoLM carries out World Interpretation, grounding the world in semantic understanding and reasoning, upon which MoNav plans exploratory World Navigation. Then, in World Generation, we upgrade the geometric memory mechanism of MoWorld to explicitly enforce cross-view spatial consistency, expanding into unobserved regions. Finally, MoSpace performs World Reconstruction, lifting world observations into a 3D Gaussian Splatting representation with outlier correction, supporting real-time rendering. Extensive experiments across benchmarks show that MoWorld-1.5 delivers strong performance while achieving lower deployment costs than both open-source and commercial methods.",
+      "authors": [
+        "Qi Zhu",
+        "Deyi Ji",
+        "Hanjie Xu",
+        "Jun Liao",
+        "Lingyu Lu",
+        "Haowei Wang",
+        "Siqi Li",
+        "Pei Liu",
+        "Kaiwen Zheng",
+        "Shuo Wang",
+        "Chengji Qiu",
+        "Shanwen Tan",
+        "Qiqi Wang",
+        "Yuxiang Xu",
+        "Xin Zhang",
+        "Zihao Xie",
+        "Jiale Yang",
+        "Yixiang Zhou",
+        "Dayi Zhu",
+        "Yifan Ye",
+        "Cheng Chen",
+        "Jiayi Ji",
+        "Shaofeng Zhang",
+        "Zhihang Zhong",
+        "Xue Yang",
+        "Yan Wang",
+        "Tianrun Chen"
+      ],
+      "url": "http://arxiv.org/abs/2612.27264v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "",
+      "score": 77,
+      "priority": "must-read",
+      "summary_cn": "本文提出 MoWorld-1.5，将全景生成、场景理解、闭环导航、轨迹条件视频生成和三维高斯重建整合为一个面向重建的世界模型。系统先从单张图像生成全景并建立粗略三维先验，再利用几何视觉语言模型理解场景和目标，通过扩散策略在线规划带环境反馈的相机轨迹。随后，基于点云渲染结果和相机轨迹进行多帧视频补全，以生成具有跨视角一致性的世界观测。最后通过非刚性 ICP 对齐多帧点云，初始化并优化 3DGS，并使用因果蒸馏的高斯视图细化器改善远离训练视角的渲染质量。系统还结合 CFG 并行、上下文并行、特征缓存和相机引导稀疏注意力降低推理成本，并提供多阶段和单阶段前馈版本。实验显示其在全景生成、几何定位、视频补全、三维重建和新视角渲染方面具有较强表现。",
+      "contribution_cn": "1. 提出以显式三维重建为核心的 MoWorld-1.5，将生成式观测扩展与持久、可导航、可渲染的 3DGS 世界表示统一起来。2. 提出 MoPano-360，通过掩码等距柱状全景补全、滚动重生成和透视视图深度融合，从单张图像构建较一致的全景及三维点云先验。3. 提出 MoLM 和 MoNav，将几何视觉语言理解、文本目标定位、扩散策略和点云环境反馈结合，形成指令驱动的在线闭环相机导航，并通过局部球面旋转轨迹提升视角覆盖。4. 将 MoWorld 改造为轨迹对齐的多帧视频补全模型，利用点云渲染、有效性掩码和相机轨迹生成未观测区域，同时保持已观测几何证据。5. 提出基于非刚性 ICP 的多帧结构对齐和 Gaussian 重建流程，以缓解生成视频跨帧几何不一致导致的漂浮点、重影和表面膨胀。6. 提出扩散式 Gaussian Refiner，并将其蒸馏为因果自回归模型，用细化的新视角作为伪监督更新 3DGS。7. 结合 CFG 并行、Ulysses 式上下文并行、Cache-DiT 特征复用以及相机引导的稀疏注意力，以支持更低延迟和更高吞吐的部署；同时训练单阶段前馈模型以降低部署成本。",
+      "relevance_cn": "与研究重点高度相关。该工作直接研究视频生成世界模型，但将视频生成定位为面向三维重建的观测扩展机制，而不是最终输出。MoWorld 模块支持相机可控、历史感知的自回归长时域视频生成，并使用少步蒸馏提高交互效率；多帧条件编码和轨迹条件使生成结果服务于跨视角空间一致性。MoNav 构成动作条件、环境反馈驱动的闭环模拟流程：模型根据指令和当前渲染状态规划相机动作，再将动作投影到更新后的场景中获得下一步观测。系统还涉及实时生成、因果自回归生成、分布匹配蒸馏、扩散特征缓存、上下文并行和相机引导稀疏注意力，覆盖了实时推理、长视频生成和计算复用等方向。最终的 3DGS 表示支持自由视角导航和实时渲染，因此比仅输出短暂视频帧的模型更接近可交互、可仿真的空间世界模型。",
+      "limitations_cn": "论文明确指出，MoLM 的效果高度依赖目标点标注和空间几何标签的质量；目标被遮挡或标注位置存在偏置时，模型可能过拟合虚假的坐标分布。用于重建的生成多帧视频本身可能存在物体位置、尺度和形状变化，因此仍需非刚性 ICP 进行对齐；点云先验也可能稀疏，导致渲染观测存在未覆盖区域。MoPano-360 从单张图像生成未观测环境，未观测内容的几何和外观真实性仍受生成模型能力限制。高斯细化器主要通过伪监督更新 3DGS，远离训练视角的新视图仍是质量容易下降的场景。系统的特征缓存和稀疏注意力属于近似计算，可能引入误差，并依赖固定的缓存策略、注意力预算和轨迹条件。论文未明确说明在更大规模、动态场景或长期自由探索中的完整性能边界。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "利用有限观测构建可交互且适用于仿真的三维世界，是世界模型的核心目标之一。当前以视频生成为中心的方法在空间一致性、几何保真度和推理成本方面存在限制。本文提出一种以重建为原生目标的世界模型 MoWorld-1.5，将生成式观测扩展与显式三维重建相结合，生成持久、可导航且可渲染的空间表示，而非短暂的视频帧。具体而言，MoWorld-1.5通过多阶段流程实现。首先，利用 MoPano-360 进行世界先验初始化，提升全景图的保真度和物体丰富度，为三维场景的初始结构奠定基础。随后，MoLM 执行世界解释，将世界建立在语义理解和推理之上；在此基础上，MoNav 规划探索性的世界导航。接着，在世界生成阶段，本文升级 MoWorld 的几何记忆机制，显式强化跨视角空间一致性，并扩展到未观测区域。最后，MoSpace 执行世界重建，将世界观测提升为带有离群点校正的三维高斯泼溅表示，从而支持实时渲染。在多个基准上的大量实验表明，MoWorld-1.5取得了较强的性能，同时相比开源和商业方法实现了更低的部署成本。",
+      "note_path": "2026-12-18/2612.27264-moworld-1-5-a-reconstruction-native-world-model.md"
+    },
     {
       "id": "2612.27215",
       "date": "2026-12-16",
@@ -33,13 +85,13 @@
       "comment": "",
       "score": 75,
       "priority": "must-read",
-      "summary_cn": "本文针对自回归视频扩散模型在长视频生成中的误差累积、采样速度和长程一致性问题，提出Causal PDD。该方法在学生模型自身rollout的历史上进行单阶段蒸馏，同时用因果教师匹配每个视频块的去噪轨迹，用双向教师匹配多个连续视频块的联合分布，从而兼顾稳定性、质量和多样性。为降低随视频长度增长的KV缓存与注意力成本，作者设计了可学习的两级KV压缩和top-k历史块检索机制。实验表明，四步学生模型在文本到视频、相机控制图像到视频和深度控制视频到视频任务上取得较强的短视频质量、长视频一致性、视角回访能力和实时性能；带记忆模块的版本还能显著降低长视频推理的显存开销。",
-      "contribution_cn": "1. 提出Causal PDD单阶段蒸馏框架，在学生自身生成的历史上联合进行分块轨迹匹配和窗口级分布匹配，分别借助因果教师与双向教师监督。2. 将分布匹配作用于中间状态和块速度，与PDD轨迹损失共同优化，以缓解模式坍缩并保持生成多样性和跨块一致性。3. 提出可学习的KV压缩器与历史块选择器：保留注意力汇聚帧和近期帧，将较远历史压缩为细粒度KV与粗粒度摘要，并检索最相关的历史块，从而将历史注意力成本限制在近似固定范围。4. 通过流式训练、重叠窗口和自回归rollout扩展长时域蒸馏。5. 在T2V、相机控制I2V和深度条件V2V上验证了四步模型的实时生成、长程一致性、多样性和视角回访能力。",
-      "relevance_cn": "该工作与研究重点高度相关。它直接研究少步、自回归、因果和流式视频生成，并通过四步解码降低每个视频块的采样延迟。其学生模型在自身历史上训练，适合闭环rollout和交互式视觉世界模型；相机控制I2V、深度控制V2V以及视角回访实验进一步对应动作或条件驱动的世界建模和长时域模拟。可学习KV压缩、相关历史检索和固定规模的历史注意力与缓存复用、稀疏注意力及实时长视频生成密切相关。论文还报告了单张NVIDIA GB300 GPU上以16至18帧每秒生成60秒相机控制视频的结果。",
-      "limitations_cn": "论文明确指出：流式训练在更长时间范围上的扩展仍需更长训练视频或超出教师时间范围的外推，作者将其留作未来工作；压缩后的KV缓存虽然使每个视频块的计算量近似固定，但缓存本身仍会增长，未来可能需要进一步驱逐或压缩；当前方法仍依赖因果监督微调以及双向教师，只有在更强的预训练因果视频扩散模型出现后，才可能仅使用因果教师完成单阶段流程。实验主要基于特定的Wan2.1、MiniMax-H3和VACE模型及所选数据集、基准，论文未明确说明在更广泛架构、数据分布或真实交互环境中的泛化表现。",
+      "summary_cn": "论文提出 Causal PDD，将视频流式自回归生成蒸馏为每个视频块仅需四步的因果模型。方法在学生自身 rollout 的历史上，同时进行因果教师的块级去噪轨迹匹配和双向教师的窗口级分布匹配，以缓解曝光偏差、误差累积和模式坍缩。为降低长视频的 KV 缓存和注意力成本，论文进一步设计了分层 KV 压缩与 top-k 历史块检索机制。在文本到视频、相机控制图像到视频和深度条件视频到视频实验中，模型取得较高的视频质量、多样性、长程一致性和视角回访能力，并能在单个 GB300 GPU 上以 16 fps 实时生成 60 秒视频。",
+      "contribution_cn": "1. 提出 Causal PDD 单阶段自强制蒸馏方法，联合匹配因果教师的块级轨迹与双向教师的窗口级边际分布。2. 将 PDD 轨迹损失与中间状态上的变分分数蒸馏及对抗分布匹配结合，在减少模式坍缩的同时保持视频质量和多样性。3. 提出可学习的两级 KV 压缩和历史块选择机制：保留近期及关键帧的未压缩 KV，压缩更早历史，并检索与当前块相关的 top-k 历史块。4. 通过跨窗口流式训练、重叠窗口和自生成历史，使蒸馏能够扩展到长视频。5. 在 T2V、相机控制 I2V 和深度条件 V2V 上验证了四步学生模型的实时性能、长程一致性、视角回访能力和较高多样性。",
+      "relevance_cn": "论文与研究重点高度相关。它直接研究少步、自回归、因果和流式视频扩散生成，针对长视频生成中的视觉漂移、曝光偏差、采样延迟和上下文增长问题提出解决方案。块级并行解码将每个视频块的扩散采样压缩为四步，适合低延迟实时生成；学生在自身历史上训练，支持闭环式 rollout。相机控制 I2V 和视角回访实验体现了动作或相机条件下的视觉世界模型与长期记忆能力；KV 压缩、选择和检索则对应稀疏注意力、缓存复用与长上下文推理。论文报告了 60 秒视频在单个 GB300 GPU 上以 16 fps 实时生成，并在多个长视频、世界模型和回访基准上取得竞争力结果。",
+      "limitations_cn": "论文明确指出，压缩后的 KV 缓存虽然使每个视频块的计算量近似固定，但缓存仍会随视频长度增长，未来可能需要进一步驱逐或压缩；在更长时间范围上的性能和扩展性仍需研究。论文尚未解决超出教师模型时间范围的长期生成问题，仅将训练视频变长或超出教师范围的外推留作未来工作。方法当前仍需要因果监督微调来获得因果教师，并使用额外的 memory SFT 阶段训练 KV 压缩和检索模块；若未来出现强大的预训练因果视频扩散模型，才可能简化为仅依赖因果教师的单阶段方案。实验主要基于 Wan2.1、MiniMax-H3 和 Wan2.1-VACE 等特定模型及数据，跨架构和更广泛真实环境的泛化能力论文未充分说明。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "自回归的少步视频扩散模型通过逐块生成帧，并以先前帧的键值（KV）缓存为条件，实现了低延迟流式生成。然而，这种因果生成在较长时间范围内可能出现视觉漂移，并需要较大的上下文。现有方法通常通过在模型自身生成的 rollout 上匹配预训练教师模型的分布来缓解误差累积，但它们依赖额外的蒸馏阶段，并在样本多样性与质量之间进行权衡。为此，我们提出因果并行解码蒸馏（Causal Parallel Decoding Distillation，Causal PDD），一种单阶段蒸馏框架：通过匹配因果教师模型的分块轨迹以及双向教师模型的窗口分布，同时获得更高的质量与多样性。为了限制长时间范围内的注意力开销并保留远距离细节，我们引入可学习的KV压缩器和选择器，对较早帧进行压缩并检索相关历史信息。在文本到视频、带视角回访的相机控制图像到视频，以及深度条件视频到视频生成任务中，我们的方法均取得了当前最佳性能，并在实时生成中保持了长时间范围的一致性。",
-      "note_path": "2026-12-17/2612.27215-causal-parallel-decoding-distillation-for-few-st.md"
+      "abstract_cn": "自回归的少步视频扩散模型通过逐块生成帧，并以先前帧的键值（KV）缓存为条件，实现了低延迟流式生成。然而，这种因果生成在长时间范围内可能出现视觉漂移，并需要很大的上下文。现有方法通常通过在模型自身生成的 rollout 上匹配预训练教师模型的分布来缓解误差累积，但这些方法依赖额外的蒸馏阶段，并在样本多样性与质量之间进行权衡。为解决这些问题，我们提出因果并行解码蒸馏（Causal Parallel Decoding Distillation，Causal PDD），一种单阶段蒸馏框架：通过匹配因果教师模型的块级轨迹和双向教师模型的窗口级分布，同时获得更高的质量与多样性。为了限制长时间范围内的注意力开销并保留远距离细节，我们引入可学习的 KV 压缩器和选择器，对较早帧进行压缩并检索相关历史。在文本到视频、带视角回访的相机控制图像到视频，以及深度条件视频到视频生成任务中，我们的方法实现了实时的最先进性能和长时间范围一致性。",
+      "note_path": "2026-12-18/2612.27215-causal-parallel-decoding-distillation-for-few-st.md"
     },
     {
       "id": "2612.26579",
@@ -61,12 +113,12 @@
       "comment": "",
       "score": 70,
       "priority": "skim",
-      "summary_cn": "论文提出WM-MPPI框架，将离线学习的历史与动作条件化潜在世界模型和MPPI滚动时域控制结合起来。模型在潜在空间中以自回归方式预测机器人—环境交互，并通过解码器恢复底座、末端执行器和物体位姿，供部署时定义的任务成本使用。训练数据仅来自末端执行器到达目标且伴随偶然箱子接触的模拟轨迹，但同一世界模型可通过改变规划成本支持末端到达、保持底座与箱子间距以及推动箱子三种任务，无需重新训练动力学。实验显示，WM-MPPI在两个到达任务上取得最高观测成功率；在推动任务上成功率略低于IQL，但平均最终箱子目标距离几乎减半。论文同时指出，模型对数据覆盖不足、分布外状态与动作以及长时域预测误差较为敏感。",
-      "contribution_cn": "1. 提出一种离线训练、历史条件化的机器人—环境交互潜在世界模型，将多步潜在预测与任务相关物理状态的联合解码结合起来。2. 将该世界模型集成到MPPI中，在不解码并重新编码中间潜在预测、也不进行任务特定动力学再训练的情况下，通过部署时的物理任务成本复用模型。3. 建立包含末端到达、带底座—箱子间距约束的到达和箱子推动的三任务移动操作评测框架，并在相同观测历史和可比训练设置下与IQL、TD3+BC进行比较。4. 使用因果自注意力的潜在Transformer、滑动历史窗口和自回归多步训练，使世界模型能够根据未来动作生成短时交互预测，并在闭环滚动控制中执行。",
-      "relevance_cn": "论文与动作条件化视觉世界模型和闭环模拟高度相关：它学习动作驱动的机器人—环境动力学，并在每个控制周期预测候选动作序列、评估其结果、执行首个动作后重新规划，形成闭环仿真与控制。它还直接涉及自回归生成、因果注意力、历史条件化和潜在空间预测；不过输入是测量到的机器人配置与物体位姿，而不是视频或图像，因此不属于典型的视频生成模型。模型采用短时域潜在滚动预测（0.4秒）、共享历史编码、冻结部署模型和MPPI采样规划，与实时生成、规划中的采样复用及潜在预测相关，但论文没有重点研究蒸馏、稀疏注意力、缓存复用或长视频生成。",
-      "limitations_cn": "性能依赖交互数据对所需状态—动作组合的覆盖程度以及世界模型的滚动预测准确性。数据中的箱子运动主要是到达任务中的偶然接触，而非持续的目标导向推动，因此推动任务所需的接触序列覆盖不足。模型容易受到分布外状态和动作影响，错误可能在自回归滚动中累积；论文指出数据覆盖不足时，动作误差会使系统进入表示不足的状态并进一步偏离目标。论文尚未实现或评估分布外检测、不确定性感知规划、模型误差补偿和真实机器人实验，这些被列为未来工作。实验仅在模拟移动机械臂和单个箱子交互场景中进行，且预测时域较短；论文未明确说明更复杂场景、视觉输入或更长时域下的性能。",
+      "summary_cn": "论文提出WM-MPPI框架，将离线训练的、历史与动作条件化的潜在世界模型同MPPI滚动时域规划结合。模型使用因果Transformer在潜在空间中自回归预测机器人—环境交互，并通过物理状态解码器输出任务成本所需的位姿。部署时冻结世界模型，仅通过改变规划成本即可支持到达、保持底座与箱体间隙以及推箱等任务。模拟移动机械臂实验表明，该方法整体优于IQL和TD3+BC离线强化学习基线，但性能依赖训练数据覆盖范围和模型滚动预测准确性，且在分布外状态、动作及长期接触行为上容易产生误差。",
+      "contribution_cn": "1. 提出一种离线训练、历史条件化的机器人—环境交互世界模型，将多步潜在预测与任务相关物理状态的联合解码结合起来。2. 将该世界模型与MPPI集成，使同一动力学模型能够通过部署时指定不同物理任务成本来复用，无需针对任务重新训练动力学模型，也无需对中间潜在预测进行解码和重新编码。3. 构建包含到达、带箱体间隙约束的到达和推箱的三任务移动操作评测，并在相同观测历史和可比训练设置下与IQL、TD3+BC进行比较。4. 在模拟实验中展示了模型规划对部分未见任务目标的泛化能力。",
+      "relevance_cn": "论文与研究重点直接相关：它研究动作条件化的潜在世界模型和闭环交互式规划；因果Transformer使用历史和动作进行自回归潜在状态预测；MPPI在每个控制周期仅执行首个动作并基于新观测重新规划，形成闭环模型预测控制。方法还涉及潜在表示学习、滚动预测和规划时的模型复用，与视频生成中的世界模型、动作条件预测及长时序自回归建模具有方法上的联系。不过，论文使用的是测量的机器人配置和物体位姿，而不是视频或视觉帧，因此并非直接的视频生成方法；实验也未重点研究实时生成、蒸馏、稀疏注意力或缓存复用。",
+      "limitations_cn": "论文明确指出，性能依赖交互数据的覆盖范围和世界模型滚动预测的准确性。模型容易受到分布外状态和动作的影响；训练数据中的箱体运动主要是到达过程中的附带接触，而不是持续的目标导向推箱示范，因此推箱所需的接触序列可能覆盖不足、预测困难。错误动作可能使系统进入数据分布不足的状态，导致预测误差累积并使机器人偏离目标。论文尚未进行分布外检测、不确定性感知规划和模型误差处理，计划将其作为未来工作。实验仅在模拟移动机械臂上开展，尚未验证真实机器人。模型还需要人工设计任务成本，任务灵活性并未消除成本设计需求。论文未明确说明该方法的实际实时计算性能、与视频生成相关的生成质量，以及对蒸馏、稀疏注意力或缓存复用的支持。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "在交互环境中运行的机器人必须预判其动作如何影响自身状态及周围世界。我们提出一种运动规划框架，将离线训练的潜在世界模型与基于采样的模型预测控制（也称为模型预测路径积分控制，MPPI）相结合。该世界模型将交互动力学的学习与下游任务的指定解耦：一个由历史和动作条件化的预测器在潜在空间中生成自回归轨迹，同时联合训练的解码器恢复任务成本评估所需的物理状态变量。MPPI利用这些预测在滚动时域循环中优化动作，从而无需重新训练动力学模型即可改变任务目标。我们在一个与箱子交互的模拟移动机械臂上评估该方法。训练数据来自一名专家到达末端执行器目标位置时记录的交互过程，其中产生了偶然的箱子运动，而不是针对每个下游目标专门收集的示范。我们在到达任务、带底座与箱子间距约束的到达任务，以及箱子推动任务上评估该框架。与采用相同编码器架构和观测历史的IQL及TD3+BC离线强化学习基线相比，所提出的方法取得了更高的观测成功率，表明即使在与数据记录中专家任务不同的任务上，该方法也具有更高的有效性。"
+      "abstract_cn": "在交互环境中运行的机器人必须预判其动作如何影响自身状态和周围世界。我们提出一种运动规划框架，将离线训练的潜在世界模型与基于采样的模型预测控制相结合，后者也称为模型预测路径积分控制（MPPI）。该世界模型将交互动力学的学习与下游任务的指定相分离。一个由历史和动作条件化的预测器在潜在空间中生成自回归轨迹，同时，一个联合训练的解码器恢复任务成本评估所需的物理状态变量。MPPI利用这些预测结果在滚动时域循环中优化动作，从而无需重新训练动力学模型即可改变任务目标。我们在一个与箱子交互的模拟移动机械臂上评估该方法。训练数据来自一名专家到达目标位置时记录的交互过程，其中末端执行器使箱子产生了附带运动，而不是针对每个下游目标专门收集的示范。我们在到达、带移动底座和箱体间隙约束的到达，以及推箱任务上评估该框架。与采用相同编码器架构和观测历史的IQL及TD3+BC离线强化学习基线相比，所提出的方法取得了更高的观测成功率，表明即使面对不同于数据记录中专家任务的目标，它也具有更高的有效性。"
     },
     {
       "id": "2612.25882",
@@ -93,12 +145,11 @@
       "comment": "",
       "score": 69,
       "priority": "skim",
-      "summary_cn": "论文研究因果流式视频生成中的在线主体切换问题：用户在视频生成过程中提供新的参考图像，系统需要替换原主体，同时保持场景和运动连续。作者发现，缓存历史中只有与旧主体相关的词元会阻碍切换，背景和场景词元则有助于保持上下文。ReCast 冻结因果生成骨干，通过少步条件对齐和参考条件分布匹配蒸馏训练参考分支，并利用参考注意力学习角色记忆，随后通过记忆引导的历史路由屏蔽旧主体词元。实验显示，该方法在 1.3B 规模下具有较高主体保真度和显著更低延迟，在 SwitchBench 上同时实现了较好的主体替换、场景保持和时间连续性。",
-      "contribution_cn": "1. 提出一种面向因果流式生成器的轻量主体到视频方案，使用少步条件对齐和参考条件分布匹配蒸馏，仅训练参考分支，并保持因果骨干冻结。\\n2. 提出角色记忆，从生成器自身的参考注意力中预测缓存历史里各参考主体的位置。\\n3. 提出记忆引导的历史路由，在参考更新后仅屏蔽旧主体的历史词元，使新主体能够进入原场景，同时保留背景和时间上下文。\\n4. 提出 SwitchBench，共包含 162 个案例、5 类主体和 3 个切换位置，用于评估主体替换、场景保持和时间连续性。\\n5. 在两个因果骨干网络上取得 87.2% 和 83.4% 的切换成功率；在同规模模型中实现领先主体保真度，生成延迟超过降低 10 倍。",
-      "relevance_cn": "论文与研究重点高度相关。它直接面向视频扩散模型的因果、流式和长时生成，通过逐块生成与 KV 缓存实现在线视频延续；通过选择性历史访问解决生成过程中的动态参考更新，而不是重新生成整段视频。其角色记忆和历史路由属于缓存复用与稀疏历史注意力机制，可在保持场景和运动连续性的同时降低更新成本。FCA 与 DMD 面向少步采样和低延迟生成，两个 1.3B 变体达到每帧约 0.180–0.184 秒，并继承冻结骨干的长时生成能力。论文主要关注参考图像驱动的主体切换，而非动作条件世界模型或闭环交互模拟。",
-      "limitations_cn": "论文的评测主要覆盖两个具体骨干网络（LongLive 和 Causal Forcing）以及 1.3B 规模模型，能否推广到其他架构、规模和条件形式，论文未明确说明。SwitchBench 只有 162 个案例，包含 5 类主体和 3 个切换位置，其覆盖范围有限。角色记忆训练依赖 Grounding DINO 和 SAM2 生成分割标签，标签质量可能影响训练结果，论文未系统分析这一影响。方法依赖生成器参考注意力能够提供可靠的主体位置线索，对多主体重叠、遮挡、主体快速运动或参考主体难以定位的场景，论文未明确说明。历史路由使用主体阈值和一次膨胀操作，相关超参数会影响切换成功率与场景保持之间的权衡。论文主要报告短期切换后的三个视频块，长期多次切换、复杂交互和更长时间跨度下的稳定性，论文未明确说明。",
-      "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "参考引导的主体切换，是指在生成过程中收到新的参考图像时，替换因果流式视频中的主体。成功的切换必须同时替换主体、保留场景并延续视频。然而，改变主体会使缓存历史与新参考部分不兼容，而相同的历史对于场景和时间连续性仍然至关重要。因此，保留或重新缓存历史会保留先前主体，而丢弃历史又会丢失场景。我们发现，结果取决于移除的是历史中的哪一部分，而不是移除历史的多少；同时，生成器的参考注意力包含主体位置的线索。基于此，我们提出 ReCast：冻结因果骨干网络，仅训练轻量组件。少步条件对齐和参考条件分布匹配蒸馏，将预训练参考分支校准到少步骨干网络。角色记忆利用一个小型头部从注意力分数中读取每个主体的位置图；参考更新后，记忆引导的历史路由阻止先前主体的词元进入后续视频块。我们还提出了 SwitchBench 基准。在同规模的主体到视频模型中，ReCast 以低十倍以上的延迟取得领先的主体保真度。在 SwitchBench 上，它在两个骨干网络中分别有 87.2% 和 83.4% 的案例成功切换主体，而保留或重新缓存历史的成功率最高仅为 11.3%；其上下文失真低于清空历史所造成失真的五分之一。"
+      "summary_cn": "Reference-guided subject switching replaces the subject of a causal streaming video when a new reference image arrives during generation.",
+      "contribution_cn": "请快速查看方法图和主要实验表确认具体贡献。",
+      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：streaming, few-step, distillation, cache, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
     },
     {
       "id": "2612.24777",
@@ -283,59 +334,6 @@
       "summary_cn": "Visual fusion seeks to recover a coherent physical scene from complementary sensors for dependable open-world perception.",
       "contribution_cn": "From this perspective, we present OmniSpec-World, a visual fusion world model that reframes registered image and video fusion as persistent causal scene estimation.",
       "relevance_cn": "匹配研究线：world model, streaming video；关键词：world model, diffusion forcing",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2612.24933",
-      "date": "2026-12-15",
-      "topics": [
-        "World Models"
-      ],
-      "title": "HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling",
-      "abstract": "Building generalist robots requires learning from diverse world experience beyond robot demonstrations. We introduce HWM-0 (Horizon World Model), a unified world model that integrates embodied understanding, world prediction, and action prediction. By jointly modeling task semantics, visual dynamics, and shared task-space actions, HWM-0 learns from over 100,000 hours of human, robot, and simulated experience. A single checkpoint achieves competitive performance across five robot benchmarks without benchmark-specific post-training. Scaling egocentric experience improves action prediction and closed-loop robot execution. HWM-0 achieves leading performance across multiple robot benchmarks and demonstrates strong instruction following in understanding, prediction, and execution. Real-world experiments further demonstrate generalist manipulation, dexterous adaptation, and agent-guided execution. These results support unified world modeling as a scalable foundation for robot learning.",
-      "authors": [
-        "Xinjiang Wang",
-        "Xia Chen",
-        "Zhihao Sun",
-        "Taojun Ding",
-        "Wenhao Hu",
-        "Tingyang Xiao",
-        "Wei Feng",
-        "Yuhan Guo",
-        "Haoyi Jiang",
-        "Yu Zhong",
-        "Wenkang Hu",
-        "Jiawei Li",
-        "Yiwei Jin",
-        "Sicheng Yu",
-        "Mengao Zhao",
-        "Ziang Li",
-        "Chaodong Huang",
-        "Hongyu Xie",
-        "Xinjie Wang",
-        "Sen Wang",
-        "Mengchen Ma",
-        "Zihao Chen",
-        "Zhengmao Sun",
-        "Kun Wu",
-        "Haoran Wang",
-        "Jinchuan Zhang",
-        "Wei Xu",
-        "Ruigang Yang",
-        "Liu Liu",
-        "Zhizhong Su"
-      ],
-      "url": "http://arxiv.org/abs/2612.24933v1",
-      "categories": [
-        "cs.RO"
-      ],
-      "comment": "51 pages, 14 figures",
-      "score": 57,
-      "priority": "skim",
-      "summary_cn": "Building generalist robots requires learning from diverse world experience beyond robot demonstrations.",
-      "contribution_cn": "We introduce HWM-0 (Horizon World Model), a unified world model that integrates embodied understanding, world prediction, and action prediction.",
-      "relevance_cn": "匹配研究线：world model；关键词：world model, closed-loop, embodied",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     }

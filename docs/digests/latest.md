@@ -1,17 +1,25 @@
 # Generation Research Daily Digest
 
-> 生成时间：2026-12-17T17:21:38+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
+> 生成时间：2026-12-18T02:50:08+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
 > 精读只保留短目录；详细笔记按日期放在 [docs/notes](../notes/index.md)。
 
 ## 优先精读
 
-### 1. [Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation](http://arxiv.org/abs/2612.27215v1)
+### 1. [MoWorld-1.5: A Reconstruction-Native World Model for Navigable 3D Worlds](http://arxiv.org/abs/2612.27264v1)
+
+- **评分**：77/100
+- **作者**：Qi Zhu, Deyi Ji, Hanjie Xu et al.
+- **方向**：World Models
+- **一句话**：本文提出 MoWorld-1.5，将全景生成、场景理解、闭环导航、轨迹条件视频生成和三维高斯重建整合为一个面向重建的世界模型。系统先从单张图像生成全景并建立粗略三维先验，再利用几何视觉语言模型理解场景和目标，通过扩散策略在线规划带环境反馈的相机轨迹。随后，基于点云渲染结果和相机轨迹进行多帧视频补全，以生成具有跨视角一致性的世界观测。最后通过非刚性 ICP…
+- **精读笔记**：[打开笔记](../notes/2026-12-18/2612.27264-moworld-1-5-a-reconstruction-native-world-model.md)
+
+### 2. [Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation](http://arxiv.org/abs/2612.27215v1)
 
 - **评分**：75/100
 - **作者**：Chao Liu, Ying Shen, Shaowei Liu et al.
 - **方向**：Video Generation, Autoregressive and Streaming Video
-- **一句话**：本文针对自回归视频扩散模型在长视频生成中的误差累积、采样速度和长程一致性问题，提出Causal PDD。该方法在学生模型自身rollout的历史上进行单阶段蒸馏，同时用因果教师匹配每个视频块的去噪轨迹，用双向教师匹配多个连续视频块的联合分布，从而兼顾稳定性、质量和多样性。为降低随视频长度增长的KV缓存与注意力成本，作者设计了可学习的两级KV压缩和top-k…
-- **精读笔记**：[打开笔记](../notes/2026-12-17/2612.27215-causal-parallel-decoding-distillation-for-few-st.md)
+- **一句话**：论文提出 Causal PDD，将视频流式自回归生成蒸馏为每个视频块仅需四步的因果模型。方法在学生自身 rollout 的历史上，同时进行因果教师的块级去噪轨迹匹配和双向教师的窗口级分布匹配，以缓解曝光偏差、误差累积和模式坍缩。为降低长视频的 KV 缓存和注意力成本，论文进一步设计了分层 KV 压缩与 top-k 历史块检索机制。在文本到视频、相机控制图像…
+- **精读笔记**：[打开笔记](../notes/2026-12-18/2612.27215-causal-parallel-decoding-distillation-for-few-st.md)
 
 ## 快速浏览
 
@@ -20,14 +28,14 @@
 - **评分**：70/100
 - **作者**：Andrei-Carlo Papuc, Diego Martinez-Baselga, Javier Alonso-Mora
 - **方向**：World Models
-- **一句话**：论文提出WM-MPPI框架，将离线学习的历史与动作条件化潜在世界模型和MPPI滚动时域控制结合起来。模型在潜在空间中以自回归方式预测机器人—环境交互，并通过解码器恢复底座、末端执行器和物体位姿，供部署时定义的任务成本使用。训练数据仅来自末端执行器到达目标且伴随偶然箱子接触的模拟轨迹，但同一世界模型可通过改变规划成本支持末端到达、保持底座与箱子间距以及推动箱…
+- **一句话**：论文提出WM-MPPI框架，将离线训练的、历史与动作条件化的潜在世界模型同MPPI滚动时域规划结合。模型使用因果Transformer在潜在空间中自回归预测机器人—环境交互，并通过物理状态解码器输出任务成本所需的位姿。部署时冻结世界模型，仅通过改变规划成本即可支持到达、保持底座与箱体间隙以及推箱等任务。模拟移动机械臂实验表明，该方法整体优于IQL和TD3+…
 
 ### 2. [ReCast: Customizing and Recasting Subjects on the Fly in Streaming Video Generation](http://arxiv.org/abs/2612.25882v1)
 
 - **评分**：69/100
 - **作者**：Wenchuan Wang, Shaojin Wu, Mengqi Huang et al.
 - **方向**：Autoregressive and Streaming Video
-- **一句话**：论文研究因果流式视频生成中的在线主体切换问题：用户在视频生成过程中提供新的参考图像，系统需要替换原主体，同时保持场景和运动连续。作者发现，缓存历史中只有与旧主体相关的词元会阻碍切换，背景和场景词元则有助于保持上下文。ReCast 冻结因果生成骨干，通过少步条件对齐和参考条件分布匹配蒸馏训练参考分支，并利用参考注意力学习角色记忆，随后通过记忆引导的历史路由屏…
+- **一句话**：Reference-guided subject switching replaces the subject of a causal streaming video when a new reference image arrives during generation.
 
 ### 3. [Predicting Semantic Latents for Robust and Efficient World-Action Models](http://arxiv.org/abs/2612.24777v1)
 
@@ -70,10 +78,3 @@
 - **作者**：Xilai Li, Lei Zhu
 - **方向**：World Models, Autoregressive and Streaming Video
 - **一句话**：Visual fusion seeks to recover a coherent physical scene from complementary sensors for dependable open-world perception.
-
-### 9. [HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling](http://arxiv.org/abs/2612.24933v1)
-
-- **评分**：57/100
-- **作者**：Xinjiang Wang, Xia Chen, Zhihao Sun et al.
-- **方向**：World Models
-- **一句话**：Building generalist robots requires learning from diverse world experience beyond robot demonstrations.
