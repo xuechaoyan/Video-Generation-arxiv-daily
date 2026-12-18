@@ -17,6 +17,13 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-17**|**RankGPO: Efficient Reward Alignment for Video Flow Models via Listwise Ranking**|Connor Dunlop et.al.|[2612.29448](http://arxiv.org/abs/2612.29448)|null|
+|**2026-12-17**|**OctoPhys: Orthogonal Disentanglement of Concurrent Events for Physically Plausible Video Generation**|Tahira Kazimi et.al.|[2612.29445](http://arxiv.org/abs/2612.29445)|null|
+|**2026-12-17**|**WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence**|Juanxi Tian et.al.|[2612.29238](http://arxiv.org/abs/2612.29238)|null|
+|**2026-12-17**|**Seeing Around Occlusions: Steering Video Diffusion with Geometric Anchors for Training-Free Stereo Video Synthesis**|Yu Jiang et.al.|[2612.28176](http://arxiv.org/abs/2612.28176)|null|
+|**2026-12-17**|**GenLoop: Adaptive Looped Diffusion Transformer for Video Generation**|Shuyao Shang et.al.|[2612.28061](http://arxiv.org/abs/2612.28061)|null|
+|**2026-12-17**|**Beyond Motion Style Similarity: Camera Motion Plagiarism Detection and Localization in Generative Videos**|Chengguo Zhang et.al.|[2612.27918](http://arxiv.org/abs/2612.27918)|null|
+|**2026-12-17**|**Can Video Generators Simulate Strategic Behavior?**|Han Yi et.al.|[2612.27842](http://arxiv.org/abs/2612.27842)|null|
 |**2026-12-16**|**Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation**|Chao Liu et.al.|[2612.27215](http://arxiv.org/abs/2612.27215)|null|
 |**2026-12-16**|**AuraWorld: An Agent Harness for Self-Evolving Code to World**|Yaqi Zhao et.al.|[2612.26709](http://arxiv.org/abs/2612.26709)|null|
 |**2026-12-16**|**WorldMax: Agentic Long Video Generation from a Code World**|Renhua Ding et.al.|[2612.25832](http://arxiv.org/abs/2612.25832)|null|
@@ -1776,6 +1783,36 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-17**|**Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring**|Umair Nawaz et.al.|[2612.29444](http://arxiv.org/abs/2612.29444)|null|
+|**2026-12-17**|**MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning**|Yiwei Lyu et.al.|[2612.29441](http://arxiv.org/abs/2612.29441)|null|
+|**2026-12-17**|**WAMology: What Matters in World Action Modeling**|Elie Aljalbout et.al.|[2612.29375](http://arxiv.org/abs/2612.29375)|null|
+|**2026-12-17**|**DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies**|Shuhong Zheng et.al.|[2612.29367](http://arxiv.org/abs/2612.29367)|null|
+|**2026-12-17**|**SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation**|Hao Chen et.al.|[2612.29342](http://arxiv.org/abs/2612.29342)|null|
+|**2026-12-17**|**MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models**|Chuye Hong et.al.|[2612.29267](http://arxiv.org/abs/2612.29267)|null|
+|**2026-12-17**|**Imitative Autonomous Play for Robotic World Model Data Collection**|Albert J. Zhai et.al.|[2612.29261](http://arxiv.org/abs/2612.29261)|null|
+|**2026-12-17**|**WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence**|Juanxi Tian et.al.|[2612.29238](http://arxiv.org/abs/2612.29238)|null|
+|**2026-12-17**|**DualWM: Feature-Space Planning and Video Generation from a Single Diffusion Network**|Jai Bardhan et.al.|[2612.29191](http://arxiv.org/abs/2612.29191)|null|
+|**2026-12-17**|**Spec-WAM: Efficient World-Action Models with Feedback-Grounded Speculative Inference**|Siyuan Yang et.al.|[2612.29141](http://arxiv.org/abs/2612.29141)|null|
+|**2026-12-17**|**URA: Universal Real-World Adaptation for Humanoid Motion Tracking in Minutes**|Haozhe Jia et.al.|[2612.29055](http://arxiv.org/abs/2612.29055)|null|
+|**2026-12-17**|**Detecting microplate batch effects during closed-loop experiments in AI self-driving laboratories**|Maia S. Kapur et.al.|[2612.29045](http://arxiv.org/abs/2612.29045)|null|
+|**2026-12-17**|**DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising**|Yuanhao Guo et.al.|[2612.29037](http://arxiv.org/abs/2612.29037)|null|
+|**2026-12-17**|**Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction**|Shilong Zou et.al.|[2612.28983](http://arxiv.org/abs/2612.28983)|null|
+|**2026-12-17**|**LotusTea-Bench: Benchmarking Interaction-Induced State Memory in Video World Models**|Meihao Fan et.al.|[2612.28941](http://arxiv.org/abs/2612.28941)|null|
+|**2026-12-17**|**UX-JEPA: Dense Features and World Modeling for Variable-Rate User Web Sessions**|Nicholas Waltz et.al.|[2612.28897](http://arxiv.org/abs/2612.28897)|null|
+|**2026-12-17**|**Native-RUA: Learning to Use Robots Beyond Action Policies**|Zidong Wang et.al.|[2612.28879](http://arxiv.org/abs/2612.28879)|null|
+|**2026-12-17**|**PhyState: From RGB to Physics-Grounded 4D Latent World Models**|Yuqun Wu et.al.|[2612.28870](http://arxiv.org/abs/2612.28870)|null|
+|**2026-12-17**|**SpikeWAM: Spiking World-Action Model for Efficient Closed-Loop Planning**|Zinan Liu et.al.|[2612.28804](http://arxiv.org/abs/2612.28804)|null|
+|**2026-12-17**|**MosaicPFN: Behavioral Operator Tables for Agent World Modeling**|Hongjun Xu et.al.|[2612.28765](http://arxiv.org/abs/2612.28765)|null|
+|**2026-12-17**|**When Do Pathwise Policy Gradients Beat REINFORCE? Smoothing and Support in World Models and Simulators**|Jie Zhang et.al.|[2612.28750](http://arxiv.org/abs/2612.28750)|null|
+|**2026-12-17**|**RoboForcing: Streaming Action-Conditioned World Models across Embodiments**|Runjia Qian et.al.|[2612.28590](http://arxiv.org/abs/2612.28590)|null|
+|**2026-12-17**|**Decoupled Latent Dynamics for Reconstruction-Free World Models**|Jiahua Ma et.al.|[2612.28582](http://arxiv.org/abs/2612.28582)|null|
+|**2026-12-17**|**A $^2$ -JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models**|Jin Li et.al.|[2612.28528](http://arxiv.org/abs/2612.28528)|null|
+|**2026-12-17**|**CoWM: Budget-Adaptive Latent Planning with Action-Coherent World Model**|Xin Wen et.al.|[2612.28519](http://arxiv.org/abs/2612.28519)|null|
+|**2026-12-17**|**Active Endoscope Control for Bimanual Handover:Action Feasibility and Lower Bounds on Motion**|Yanchong Xue et.al.|[2612.28394](http://arxiv.org/abs/2612.28394)|null|
+|**2026-12-17**|**GAF-WAM: Geometry-Aligned Features for Direct Geometric Conditioning within the Action Expert in World Action Models**|Ying Chai et.al.|[2612.28387](http://arxiv.org/abs/2612.28387)|null|
+|**2026-12-17**|**GrimoDex: How Far Can Robot-Use Agents Reach in Cross-Embodiment Dexterous Manipulation?**|Wenhui Huang et.al.|[2612.28344](http://arxiv.org/abs/2612.28344)|null|
+|**2026-12-17**|**Control-Aware Tokenization for Video World Models of Physical Interaction**|Haotian Xue et.al.|[2612.28335](http://arxiv.org/abs/2612.28335)|null|
+|**2026-12-17**|**Nambu World Model with Volume Preservation**|Zhouyang Yu et.al.|[2612.28314](http://arxiv.org/abs/2612.28314)|null|
 |**2026-12-16**|**Improving Generalist Policies via Contrastive Flow at Test-Time**|Dwip Dalal et.al.|[2612.27445](http://arxiv.org/abs/2612.27445)|null|
 |**2026-12-16**|**ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation**|Naman Shah et.al.|[2612.27334](http://arxiv.org/abs/2612.27334)|null|
 |**2026-12-16**|**Miro: Predicted Covariates as an Internal Reference for Forecast Revision in Time Series World Models**|Yangyou Liu et.al.|[2612.27313](http://arxiv.org/abs/2612.27313)|null|
@@ -3552,6 +3589,7 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-17**|**SceneRoll: Stable Unbounded 3D Gaussian Scene Generation with Diffusion Forcing**|Leo Keber et.al.|[2612.29054](http://arxiv.org/abs/2612.29054)|null|
 |**2026-12-16**|**Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation**|Chao Liu et.al.|[2612.27215](http://arxiv.org/abs/2612.27215)|null|
 |**2026-12-16**|**ReCast: Customizing and Recasting Subjects on the Fly in Streaming Video Generation**|Wenchuan Wang et.al.|[2612.25882](http://arxiv.org/abs/2612.25882)|null|
 |**2026-12-16**|**WorldMax: Agentic Long Video Generation from a Code World**|Renhua Ding et.al.|[2612.25832](http://arxiv.org/abs/2612.25832)|null|
