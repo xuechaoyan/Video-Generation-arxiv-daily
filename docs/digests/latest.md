@@ -1,6 +1,6 @@
 # Generation Research Daily Digest
 
-> 生成时间：2026-12-18T16:58:05+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
+> 生成时间：2026-12-19T02:46:49+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
 > 精读只保留短目录；详细笔记按日期放在 [docs/notes](../notes/index.md)。
 
 ## 优先精读
@@ -10,24 +10,24 @@
 - **评分**：80/100
 - **作者**：Runjia Qian, Yunhan Zhou, Fan Wu et al.
 - **方向**：World Models
-- **一句话**：论文提出 RoboForcing，一个统一的人类—机器人动作条件视频世界模型。模型将手部和夹爪关键点投影为共享的二维轨迹，并结合相机几何，以解决不同具身形态和视角之间的动作表示差异。其核心是一个总参数 300 亿、每 token 激活参数 29 亿的 MoE 视频扩散 Transformer，在 7,227 小时交互视频上训练。训练流程先训练双向模型和块因…
-- **精读笔记**：[打开笔记](../notes/2026-12-18/2612.28590-roboforcing-streaming-action-conditioned-world-m.md)
+- **一句话**：论文提出 RoboForcing，用统一的二维手部/夹爪关键点轨迹和相机几何表示，联合建模人体与机器人交互视频。模型是一个总参数 30B、每个 token 激活 2.9B 参数的 MoE 视频扩散 Transformer，在 7,227 小时视频上训练。作者先训练双向模型和块因果教师，再通过一致性蒸馏与自滚动分布匹配得到 4 步因果生成器。该生成器可逐 l…
+- **精读笔记**：[打开笔记](../notes/2026-12-19/2612.28590-roboforcing-streaming-action-conditioned-world-m.md)
 
 ### 2. [MoWorld-1.5: A Reconstruction-Native World Model for Navigable 3D Worlds](http://arxiv.org/abs/2612.27264v1)
 
 - **评分**：77/100
 - **作者**：Qi Zhu, Deyi Ji, Hanjie Xu et al.
 - **方向**：World Models
-- **一句话**：论文提出 MoWorld-1.5，将全景生成、几何与语义理解、闭环相机导航、轨迹条件视频补全以及三维高斯重建整合为一个以重建为中心的世界模型。系统先从单张图像构建全景和粗略点云，再通过 MoLM 与 MoNav 规划场景感知的探索轨迹，利用几何锚定的视频生成补全未观测区域，最后通过非刚性 ICP 和 3DGS 重建持久的可导航世界，并使用扩散式高斯细化器提…
-- **精读笔记**：[打开笔记](../notes/2026-12-18/2612.27264-moworld-1-5-a-reconstruction-native-world-model.md)
+- **一句话**：本文提出 MoWorld-1.5，一种面向可导航三维世界重建的世界模型，将全景生成、几何与语义理解、闭环相机导航、轨迹条件视频补全以及三维高斯泼溅重建整合为统一流程。MoPano-360 从单张图像生成无缝 360° 全景并构建粗略点云先验；MoLM 进行几何感知和语言条件目标定位；MoNav 根据场景反馈在线规划覆盖充分且物理可行的相机轨迹；MoWorl…
+- **精读笔记**：[打开笔记](../notes/2026-12-19/2612.27264-moworld-1-5-a-reconstruction-native-world-model.md)
 
 ### 3. [Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation](http://arxiv.org/abs/2612.27215v1)
 
 - **评分**：75/100
 - **作者**：Chao Liu, Ying Shen, Shaowei Liu et al.
 - **方向**：Video Generation, Autoregressive and Streaming Video
-- **一句话**：论文提出 Causal PDD，将视频流式自回归生成蒸馏为每个视频块仅需四步的因果学生模型。该方法在学生自身历史上联合进行两类训练：用因果教师匹配块内去噪轨迹，用双向教师匹配连续窗口的联合分布，从而同时缓解曝光偏差、误差累积、质量下降和模式坍缩。为降低长视频 KV 缓存的内存与注意力成本，论文进一步设计了分层 KV 压缩和可学习的 top-k 历史块检索。…
-- **精读笔记**：[打开笔记](../notes/2026-12-18/2612.27215-causal-parallel-decoding-distillation-for-few-st.md)
+- **一句话**：本文针对自回归视频扩散模型在长视频生成中的误差累积、采样速度和上下文开销问题，提出Causal PDD。该方法在学生模型自身rollout上进行单阶段蒸馏，同时用因果教师匹配每个视频块的去噪轨迹，用双向教师匹配多个连续视频块的联合分布，从而兼顾质量、稳定性和多样性。为降低长历史KV缓存的存储与注意力成本，作者设计了可学习的分层KV压缩和Top-k历史块检索…
+- **精读笔记**：[打开笔记](../notes/2026-12-19/2612.27215-causal-parallel-decoding-distillation-for-few-st.md)
 
 ## 快速浏览
 
