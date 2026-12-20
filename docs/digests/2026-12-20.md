@@ -1,6 +1,6 @@
 # Generation Research Daily Digest
 
-> 生成时间：2026-12-20T02:28:57+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
+> 生成时间：2026-12-20T16:23:07+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
 > 精读只保留短目录；详细笔记按日期放在 [docs/notes](../notes/index.md)。
 
 ## 优先精读
@@ -10,7 +10,7 @@
 - **评分**：80/100
 - **作者**：Runjia Qian, Yunhan Zhou, Fan Wu et al.
 - **方向**：World Models
-- **一句话**：RoboForcing 是一个统一的人体—机器人动作条件视频世界模型，使用相机几何和手部/夹爪关键点构成的共享二维动作表示，解决不同具身形态和相机配置之间的动作对齐问题。模型采用 300 亿参数的 MoE 视频扩散 Transformer，在 7,227 小时视频上训练。通过块因果教师训练、一致性蒸馏和基于自身滚动生成的分布匹配蒸馏，模型能够以每个视频块…
+- **一句话**：RoboForcing 是一个统一的人体—机器人动作条件视频世界模型，将手部和夹爪关键点投影为共享的二维动作轨迹，并结合相机几何处理不同具身形态和视角。模型采用 300 亿参数的 MoE 视频扩散 Transformer，在 7,227 小时交互视频上训练。通过块因果教师训练、一致性蒸馏和基于自身滚动轨迹的分布匹配蒸馏，模型能够以每个视频块 4 次去噪前向…
 - **精读笔记**：[打开笔记](../notes/2026-12-20/2612.28590-roboforcing-streaming-action-conditioned-world-m.md)
 
 ### 2. [MoWorld-1.5: A Reconstruction-Native World Model for Navigable 3D Worlds](http://arxiv.org/abs/2612.27264v1)
@@ -18,7 +18,7 @@
 - **评分**：77/100
 - **作者**：Qi Zhu, Deyi Ji, Hanjie Xu et al.
 - **方向**：World Models
-- **一句话**：MoWorld-1.5 面向从单张图像、少量视角或部分全景图构建可持续导航的三维世界。它首先通过 MoPano-360 生成无缝 360° 全景并建立粗略点云先验；随后由具备几何和语义理解能力的 MoLM 定位文本指定目标，MoNav 在点云中采用闭环反馈规划相机轨迹；MoWorld 根据点云渲染结果、掩码、文本和轨迹生成跨帧一致的完整观测；最后，MoSp…
+- **一句话**：本文提出 MoWorld-1.5，一种面向持久、可导航三维世界重建的世界模型。系统从单张图像或有限观测出发，依次通过全景扩展与点云初始化、几何语义理解、闭环相机轨迹规划、带几何锚定的视频观测生成，以及非刚性点云对齐和三维高斯泼溅重建，构建可自由视点导航和实时渲染的三维表示。其视频生成模块将 MoWorld 用作轨迹对齐的多帧补全器，以点云渲染结果和有效性掩…
 - **精读笔记**：[打开笔记](../notes/2026-12-20/2612.27264-moworld-1-5-a-reconstruction-native-world-model.md)
 
 ### 3. [Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation](http://arxiv.org/abs/2612.27215v1)
@@ -26,7 +26,7 @@
 - **评分**：75/100
 - **作者**：Chao Liu, Ying Shen, Shaowei Liu et al.
 - **方向**：Video Generation, Autoregressive and Streaming Video
-- **一句话**：论文提出Causal PDD，用单阶段蒸馏将多步视频流模型转化为四步自回归因果视频生成器。模型在自身生成的历史上训练：利用因果教师进行逐块轨迹匹配，以减少曝光偏差和误差累积；利用双向教师进行窗口级分布匹配，以保持跨块质量、连贯性和多样性。针对长视频中KV缓存不断增长的问题，论文进一步提出可学习的KV压缩与Top-k历史块检索机制。实验覆盖文本到视频、相机控…
+- **一句话**：论文提出Causal PDD，用于将视频扩散教师模型蒸馏为四步、块因果、自回归的视频生成器。方法在学生自身滚动生成的历史上联合优化两类目标：利用因果教师进行块级去噪轨迹匹配，以减轻曝光偏差和误差累积；利用双向教师进行窗口级边际分布匹配，以保持跨块质量、连贯性和生成多样性。针对长视频中KV缓存和注意力开销随时间增长的问题，论文设计了两级可学习KV压缩与Top…
 - **精读笔记**：[打开笔记](../notes/2026-12-20/2612.27215-causal-parallel-decoding-distillation-for-few-st.md)
 
 ## 快速浏览
