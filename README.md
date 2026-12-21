@@ -1783,6 +1783,30 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-18**|**Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges**|Shengqiong Wu et.al.|[2612.31362](http://arxiv.org/abs/2612.31362)|null|
+|**2026-12-18**|**SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions**|Ethan Mendes et.al.|[2612.31328](http://arxiv.org/abs/2612.31328)|null|
+|**2026-12-18**|**Designing JEPAs for Control: Spectral Geometry and Controllable Affine Dynamics**|Avirup Das et.al.|[2612.31136](http://arxiv.org/abs/2612.31136)|null|
+|**2026-12-18**|**A scalable architecture for learning economic world models**|Arnau Quera-Bofarull et.al.|[2612.31123](http://arxiv.org/abs/2612.31123)|null|
+|**2026-12-18**|**Physiological world models need an explicit model of observation**|Nicholas Konz et.al.|[2612.31082](http://arxiv.org/abs/2612.31082)|null|
+|**2026-12-18**|**ExecWorld: Sim-Ready World Modeling from Embodied Videos via Task-Execution Feedback**|Zikai Wang et.al.|[2612.31059](http://arxiv.org/abs/2612.31059)|null|
+|**2026-12-18**|**Learning-Based Cost Functions for Improved Autonomous Navigation in Confined Terrains**|Anton Pollak et.al.|[2612.31010](http://arxiv.org/abs/2612.31010)|null|
+|**2026-12-18**|**Propagation-Aware Roll-in Training for Long-Horizon World Model Prediction**|Yunxuan Fang et.al.|[2612.30937](http://arxiv.org/abs/2612.30937)|null|
+|**2026-12-18**|**Res-JEPA: Residual Prediction for Latent World Modeling**|Dongao Cai et.al.|[2612.30832](http://arxiv.org/abs/2612.30832)|null|
+|**2026-12-18**|**Embodied Services: A Critical Review of Commitments, Computation, and Verification in Physical Space**|Hailiang Zhao et.al.|[2612.30828](http://arxiv.org/abs/2612.30828)|null|
+|**2026-12-18**|**Do World-Action Models Need Dense World Context? Progressive Sparse Forcing for Action DiTs**|Hua Hu et.al.|[2612.30683](http://arxiv.org/abs/2612.30683)|null|
+|**2026-12-18**|**Can Action-Free Vision Mislead World-Action Models?**|Zihang Lyu et.al.|[2612.30659](http://arxiv.org/abs/2612.30659)|null|
+|**2026-12-18**|**Solis: Streaming Unified World Models for Robotic Interaction**|Chenming Zhang et.al.|[2612.30630](http://arxiv.org/abs/2612.30630)|null|
+|**2026-12-18**|**PhyRes: Retargeting Humanoid Motion for the Controller, Not the Pose**|Keyu Ji et.al.|[2612.30626](http://arxiv.org/abs/2612.30626)|null|
+|**2026-12-18**|**TacMimic: Tactile-Aware World Model Is All You Need for Dexterous Hand-Object Tracking Control**|Zhaoyang Liu et.al.|[2612.30622](http://arxiv.org/abs/2612.30622)|null|
+|**2026-12-18**|**CueKernel: Ahead-of-Time Scheduling for Real-Time Action-Conditioned World Models**|Yangming Zhang et.al.|[2612.30404](http://arxiv.org/abs/2612.30404)|null|
+|**2026-12-18**|**Learning from Last-Mile Failures in Fine-Grained Robotic Manipulation**|Yanzhe Chen et.al.|[2612.30370](http://arxiv.org/abs/2612.30370)|null|
+|**2026-12-18**|**ForceWorld: A Force World Simulator with Visual and Force Feedback**|Yefei Chen et.al.|[2612.30334](http://arxiv.org/abs/2612.30334)|null|
+|**2026-12-18**|**CHARM: Benchmarking Capability-to-Harm Generalization in Generalist Robot Policies**|Zhengxian Huang et.al.|[2612.30271](http://arxiv.org/abs/2612.30271)|null|
+|**2026-12-18**|**STANCE: Contact-Routed World Models for Differentiable Humanoid Control**|Xiaolei Chu et.al.|[2612.30257](http://arxiv.org/abs/2612.30257)|null|
+|**2026-12-18**|**LSM-VLM: Combining Long- and Short-Term Memory with a World Model for 3D Spatial Reasoning**|Jiageng Liu et.al.|[2612.30223](http://arxiv.org/abs/2612.30223)|null|
+|**2026-12-18**|**Dexterous In-Hand Reorientation via Proprioceptive World Action Model**|Zitong Feng et.al.|[2612.30207](http://arxiv.org/abs/2612.30207)|null|
+|**2026-12-18**|**CyberStudio: From GPU to PPU -- A Software and Infrastructure Architecture for Physical Intelligence**|Peng Yin et.al.|[2612.30179](http://arxiv.org/abs/2612.30179)|null|
+|**2026-12-18**|**Harnessing Frontier Models for Closed-Loop Driving**|Rodrigue de Schaetzen et.al.|[2612.30158](http://arxiv.org/abs/2612.30158)|null|
 |**2026-12-18**|**Learning World Dynamics from Deblurring Discrepancy for Hand Trajectory Prediction**|Junyi Ma et.al.|[2612.30000](http://arxiv.org/abs/2612.30000)|null|
 |**2026-12-18**|**Masked Video-Action Prediction**|Zihan Jin et.al.|[2612.29977](http://arxiv.org/abs/2612.29977)|null|
 |**2026-12-18**|**CoWM-Forecast: A Collaborative Occupancy World Model for Dynamic 4D Scene Forecasting**|Jingliang He et.al.|[2612.29959](http://arxiv.org/abs/2612.29959)|null|
@@ -3833,7 +3857,7 @@
 |**2026-10-07**|**MORCA: Offline-to-Online Reinforcement Learning for Adaptive Cache Reuse in Video Diffusion Acceleration**|Yuxiang Xiong et.al.|[2610.10457](http://arxiv.org/abs/2610.10457)|null|
 |**2026-10-02**|**DuoMatching: Joint-Marginal Distribution Matching for Few-Step Video Generation**|Jiahao Zhan et.al.|[2610.03543](http://arxiv.org/abs/2610.03543)|null|
 |**2026-10-10**|**VDOT++: Unified Few-Step Video Generation via Unbalanced Optimal Transport Distillation**|Yutong Wang et.al.|[2610.03221](http://arxiv.org/abs/2610.03221)|null|
-|**2026-09-30**|**Uncertainty-Aware Consistency Distillation for Few-Step Video Generation**|Lingyu Liu et.al.|[2609.39132](http://arxiv.org/abs/2609.39132)|null|
+|**2026-12-18**|**Uncertainty-Aware Consistency Distillation for Few-Step Video Generation**|Lingyu Liu et.al.|[2609.39132](http://arxiv.org/abs/2609.39132)|null|
 |**2026-09-25**|**DyMD: Preserving Interaction Dynamics through Distribution Matching Distillation in Few-Step Video World Models**|Haojun Xu et.al.|[2609.31349](http://arxiv.org/abs/2609.31349)|null|
 |**2026-09-08**|**Mask Forcing: Improving Autoregressive Video Diffusion Distillation via Dual-Noise Masking Rollout**|Zhuoran Zhao et.al.|[2609.09123](http://arxiv.org/abs/2609.09123)|null|
 |**2026-08-14**|**ForgeWM: Progressive Causal Training for Few-Step Action-Conditioned Video World Models**|Xinye Li et.al.|[2608.14022](http://arxiv.org/abs/2608.14022)|null|

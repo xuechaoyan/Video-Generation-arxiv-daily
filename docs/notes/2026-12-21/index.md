@@ -2,6 +2,6 @@
 
 > 共 3 篇。返回 [全部日期](../index.md)。
 
-- [RoboForcing: Streaming Action-Conditioned World Models across Embodiments](2612.28590-roboforcing-streaming-action-conditioned-world-m.md) · 80/100
-- [MoWorld-1.5: A Reconstruction-Native World Model for Navigable 3D Worlds](2612.27264-moworld-1-5-a-reconstruction-native-world-model.md) · 77/100
-- [WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence](2612.29238-worldatlas-a-unified-large-scale-benchmark-for-w.md) · 72/100
+- [Solis: Streaming Unified World Models for Robotic Interaction](2612.30630-solis-streaming-unified-world-models-for-robotic.md) · 78/100
+- [ForceWorld: A Force World Simulator with Visual and Force Feedback](2612.30334-forceworld-a-force-world-simulator-with-visual-a.md) · 73/100
+- [CueKernel: Ahead-of-Time Scheduling for Real-Time Action-Conditioned World Models](2612.30404-cuekernel-ahead-of-time-scheduling-for-real-time.md) · 72/100
