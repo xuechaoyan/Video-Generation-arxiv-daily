@@ -17,6 +17,14 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-21**|**TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models**|Yufeng Yuan et.al.|[2612.35525](http://arxiv.org/abs/2612.35525)|null|
+|**2026-12-21**|**GenDynA: Generating 4D Surface Dynamics for Static Avatars from Video Diffusion Priors**|Heming Zhu et.al.|[2612.35497](http://arxiv.org/abs/2612.35497)|null|
+|**2026-12-21**|**CPAR: Current-Anchored Future Prediction with Progressive Action Refinement for World Action Models**|Qipeng Liu et.al.|[2612.35237](http://arxiv.org/abs/2612.35237)|null|
+|**2026-12-21**|**View4D: Synchronized Multi-View Video Generation in the Open World**|Yunzhi Yan et.al.|[2612.35197](http://arxiv.org/abs/2612.35197)|null|
+|**2026-12-21**|**Motion Planning Before Pixel Synthesis in Image-to-Video Generation**|Qingran Cai et.al.|[2612.34189](http://arxiv.org/abs/2612.34189)|null|
+|**2026-12-21**|**Distilling World Understanding from Video Generators for Robot Control**|Zhijing Cheng et.al.|[2612.34092](http://arxiv.org/abs/2612.34092)|null|
+|**2026-12-21**|**Experience Prompting: In-context Adaptation to Object Physics in Video Models**|Zitian Tang et.al.|[2612.34022](http://arxiv.org/abs/2612.34022)|null|
+|**2026-12-20**|**Generative Co-Evolution: Rethinking Weakly-Supervised Video Highlight Detection in the MLLM Era**|Shichao Li et.al.|[2612.33287](http://arxiv.org/abs/2612.33287)|null|
 |**2026-12-20**|**Pixel Perceiver: Turning Latent Video Diffusion Transformers into Pixel-Space Generators**|Quan Dao et.al.|[2612.32684](http://arxiv.org/abs/2612.32684)|null|
 |**2026-12-18**|**Orlando: One Video Generator for Sign Language Production and Understanding**|Alexandru Buburuzan et.al.|[2612.31740](http://arxiv.org/abs/2612.31740)|null|
 |**2026-12-18**|**NeuRender: Photorealistic Generative Rendering from Engine Signals**|Mahesh Reddy et.al.|[2612.31579](http://arxiv.org/abs/2612.31579)|null|
@@ -1786,6 +1794,36 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-21**|**Atlas: Persistent Spatial Memory for Map-Grounded World Generation**|Alexander Pondaven et.al.|[2612.35528](http://arxiv.org/abs/2612.35528)|null|
+|**2026-12-21**|**TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models**|Yufeng Yuan et.al.|[2612.35525](http://arxiv.org/abs/2612.35525)|null|
+|**2026-12-21**|**DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation**| Sharpa et.al.|[2612.35449](http://arxiv.org/abs/2612.35449)|null|
+|**2026-12-21**|**You Only Dream Once: Checking Where Imagination Errors Differ in World-Model Planning**|Bo Yan et.al.|[2612.35444](http://arxiv.org/abs/2612.35444)|null|
+|**2026-12-21**|**Language-Reasoning JEPA: A Latent World Model for Planning over Language**|Filipe Laitenberger et.al.|[2612.35332](http://arxiv.org/abs/2612.35332)|null|
+|**2026-12-21**|**Do World Models Simulate Time Internally?**|Mark Obozov et.al.|[2612.35304](http://arxiv.org/abs/2612.35304)|null|
+|**2026-12-21**|**LoopSync: Kinematics-Aligned Retrieval and Zero-Leakage KV Attention for Persistent Video World Models**|Shengxi Zhang et.al.|[2612.35269](http://arxiv.org/abs/2612.35269)|null|
+|**2026-12-21**|**Evaluating Direct and Latent Fallback Predictors in Budget-Constrained, Anticipatory Tool-Based Simulation Question Answering**|Yuxin Zi et.al.|[2612.35256](http://arxiv.org/abs/2612.35256)|null|
+|**2026-12-21**|**From Imagining Questions to Imagining Tools: Building Executable World Models for Simulation Question Answering**|Ashraf Abdul-Muumin et.al.|[2612.35255](http://arxiv.org/abs/2612.35255)|null|
+|**2026-12-21**|**From Dive to Rise: Motion-Driven Humanoid Goalkeeping with Diving Saves and Whole-Body Recovery**|Shihe Zhou et.al.|[2612.35238](http://arxiv.org/abs/2612.35238)|null|
+|**2026-12-21**|**CPAR: Current-Anchored Future Prediction with Progressive Action Refinement for World Action Models**|Qipeng Liu et.al.|[2612.35237](http://arxiv.org/abs/2612.35237)|null|
+|**2026-12-21**|**View4D: Synchronized Multi-View Video Generation in the Open World**|Yunzhi Yan et.al.|[2612.35197](http://arxiv.org/abs/2612.35197)|null|
+|**2026-12-21**|**DR-JEPA: Dead Reckoning with JEPA World Models for Long-Horizon Manipulation under Unreliable Vision**|Yonghao Wang et.al.|[2612.35193](http://arxiv.org/abs/2612.35193)|null|
+|**2026-12-21**|**REARVIEW: A Memory-Augmented World-Action Model with Key-Moment Lookahead for Humanoid Whole-Body Manipulation**|Xinyuan Lv et.al.|[2612.35153](http://arxiv.org/abs/2612.35153)|null|
+|**2026-12-21**|**Closer is not always better: evaluating latent predictions for video world models**|Alessandro Rozza et.al.|[2612.35131](http://arxiv.org/abs/2612.35131)|null|
+|**2026-12-21**|**FoCo-WAM: Force-Enhanced Counterfactual World Action Models for LLM-Based Robot Agents**|Jiachen Zhang et.al.|[2612.34891](http://arxiv.org/abs/2612.34891)|null|
+|**2026-12-21**|**Formal Theorem Proving with Lean World Models**|Lazar Milikic et.al.|[2612.34760](http://arxiv.org/abs/2612.34760)|null|
+|**2026-12-21**|**Third-Person Imitation without Paired Data via Grounded Subtasks and a Stage-Level World Model**|Zihao Wang et.al.|[2612.34746](http://arxiv.org/abs/2612.34746)|null|
+|**2026-12-21**|**Do World Models Help Vision Language Models Anticipate Driving Risks**|Han Qi et.al.|[2612.34715](http://arxiv.org/abs/2612.34715)|null|
+|**2026-12-21**|**Angular Low-Frequency Modeling and Action Refinement for General Vision-and-Language Navigation**|Xiangzhu Kong et.al.|[2612.34667](http://arxiv.org/abs/2612.34667)|null|
+|**2026-12-21**|**Hy World 3: Towards High-Resolution, Large-Scale, and Editable 3D Worlds Generation**| HyWorld Team et.al.|[2612.34622](http://arxiv.org/abs/2612.34622)|null|
+|**2026-12-21**|**MirrorMan: Closing the Loop from Monocular Video to Real-Time Humanoid Imitation**|Yi Lu et.al.|[2612.34555](http://arxiv.org/abs/2612.34555)|null|
+|**2026-12-21**|**MedRoAM: Improving Rollout Robustness and Intervention Sensitivity in Medical Language World Models**|Qihuang Zhong et.al.|[2612.34548](http://arxiv.org/abs/2612.34548)|null|
+|**2026-12-21**|**TreeHarness: Verified Task-Decomposed Search Trees for Experience Retrieval and a Causal Data Engine toward Recursive Self-Improvement**|Jinfan Liu et.al.|[2612.34417](http://arxiv.org/abs/2612.34417)|null|
+|**2026-12-21**|**Bidirectional Latent World Models**|Filipe Laitenberger et.al.|[2612.34388](http://arxiv.org/abs/2612.34388)|null|
+|**2026-12-21**|**Moonwalk: Recursive Backward Suffix Grafting in a Frozen Visual World Model**|Zeev Hananis et.al.|[2612.34362](http://arxiv.org/abs/2612.34362)|null|
+|**2026-12-21**|**Rehearsal: Scalable World Model-Based Reinforcement Learning for Embodied Intelligence**|Haoxiang Ren et.al.|[2612.34257](http://arxiv.org/abs/2612.34257)|null|
+|**2026-12-21**|**KinePart: Self-Discovered Kinematic Part States for 4D Controllable Video World Models**|Quanhui Tang et.al.|[2612.34143](http://arxiv.org/abs/2612.34143)|null|
+|**2026-12-21**|**WorldState: Scalable Implicit Memory for Interactive Video World Models**|Wenbo Nie et.al.|[2612.34122](http://arxiv.org/abs/2612.34122)|null|
+|**2026-12-21**|**Experience Prompting: In-context Adaptation to Object Physics in Video Models**|Zitian Tang et.al.|[2612.34022](http://arxiv.org/abs/2612.34022)|null|
 |**2026-12-20**|**CLEAR: Combining Scene Changes and Action Trajectories for Robot Control**|Jingxin Wang et.al.|[2612.33052](http://arxiv.org/abs/2612.33052)|null|
 |**2026-12-20**|**ALWM: Accessible Latent World Modeling for Video Event Prediction**|Daiqing Wu et.al.|[2612.32982](http://arxiv.org/abs/2612.32982)|null|
 |**2026-12-20**|**Mind the Space: Benchmarking Spatial State Evolution in Video World Models**|Xinyun Liu et.al.|[2612.32905](http://arxiv.org/abs/2612.32905)|null|
@@ -3655,6 +3693,8 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-21**|**Fewer Tokens, Fewer Layers: Efficient Vision Token Pruning and On-Policy Distillation to Accelerate VLMs**|Shuai Wang et.al.|[2612.34850](http://arxiv.org/abs/2612.34850)|null|
+|**2026-12-21**|**CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation**|Yongwei Chen et.al.|[2612.34071](http://arxiv.org/abs/2612.34071)|null|
 |**2026-12-19**|**CadenceKV: Efficient Long-Horizon Robotic World Modeling via Predictive KV Cache Offloading**|Yangming Zhang et.al.|[2612.31771](http://arxiv.org/abs/2612.31771)|null|
 |**2026-12-18**|**Learning Action-Conditioned World Model through Point Trajectory Forecasting**|Yuanbin Man et.al.|[2612.31674](http://arxiv.org/abs/2612.31674)|null|
 |**2026-12-18**|**WorldZero: Mastering Camera Control from Its Own Dreams**|Pinze Ren et.al.|[2612.31390](http://arxiv.org/abs/2612.31390)|null|
