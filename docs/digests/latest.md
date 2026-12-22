@@ -1,63 +1,63 @@
 # Generation Research Daily Digest
 
-> 生成时间：2026-12-21T20:28:48+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
+> 生成时间：2026-12-22T04:27:36+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
 > 精读只保留短目录；详细笔记按日期放在 [docs/notes](../notes/index.md)。
 
 ## 优先精读
 
-### 1. [Solis: Streaming Unified World Models for Robotic Interaction](http://arxiv.org/abs/2612.30630v1)
+### 1. [Learning Action-Conditioned World Model through Point Trajectory Forecasting](http://arxiv.org/abs/2612.31674v1)
+
+- **评分**：81/100
+- **作者**：Yuanbin Man, Miao Yin
+- **方向**：World Models, Autoregressive and Streaming Video
+- **一句话**：论文提出一种面向机器人操作的动作条件多视角视频世界模型，针对外部摄像机与腕部摄像机在连续视角变化下容易产生的跨视角不一致、几何漂移和模糊问题，引入三维点轨迹作为显式几何约束。模型以视频扩散Transformer为骨干，通过MoT轨迹流与视频流双向交互，结合机器人动作、共享机器人坐标系中的逐像素相机射线以及持久多视角参考帧进行预测。为降低多视角时空注意力成本…
+- **精读笔记**：[打开笔记](../notes/2026-12-22/2612.31674-learning-action-conditioned-world-model-through.md)
+
+### 2. [Solis: Streaming Unified World Models for Robotic Interaction](http://arxiv.org/abs/2612.30630v1)
 
 - **评分**：78/100
 - **作者**：Chenming Zhang, Wenzhao Zheng, Ruiqi Song et al.
 - **方向**：World Models
-- **一句话**：论文提出 Solis，一个基于单一视频扩散 Transformer 的流式统一世界模型，将未来观测、机器人动作和任务进展价值表示为同一条多模态轨迹。通过条件掩码，模型可执行动作条件的世界建模、价值条件的策略生成以及固定视觉—动作轨迹的进度评估。时间块因果注意力保证未来分块按时间因果依赖，分块独立噪声训练和滚动扩散则允许保留部分去噪的未来轨迹，并在每次新观测…
-- **精读笔记**：[打开笔记](../notes/2026-12-21/2612.30630-solis-streaming-unified-world-models-for-robotic.md)
+- **一句话**：Solis 是一个将未来观测、机器人动作和任务进展价值统一建模的流式视频扩散世界模型。模型把每个未来时间分块表示为视频、动作和值槽，并通过时间块因果注意力实现跨模态联合预测和因果时序建模。训练时对不同分块独立施加噪声，推理时采用滚动扩散：前导分块完成去噪并输出动作，后续分块保留其潜变量和噪声进度，在新观测到来后继续 refinement，同时在末端加入纯噪…
+- **精读笔记**：[打开笔记](../notes/2026-12-22/2612.30630-solis-streaming-unified-world-models-for-robotic.md)
 
-### 2. [ForceWorld: A Force World Simulator with Visual and Force Feedback](http://arxiv.org/abs/2612.30334v1)
+### 3. [SlotWorld: A Fast Object-Centric World Model for Robot Learning](http://arxiv.org/abs/2612.32619v1)
+
+- **评分**：76/100
+- **作者**：Liangguang Zhou, Charles Cheng Ji, Tianxing Zhou et al.
+- **方向**：World Models
+- **一句话**：论文提出 SlotWorld，一种面向机器人学习的快速物体中心世界模型。它通过 Slot Attention 将每帧编码为少量具有稳定槽顺序的物体槽，并在单位超球面上使用带槽特定 FiLM 动作调制的残差 Transformer 动力学进行预测；编码器、解码器和动力学模型从头联合训练，结合重建损失、潜变量一致性损失及噪声历史训练以提升长时域稳定性。由于状态…
+- **精读笔记**：[打开笔记](../notes/2026-12-22/2612.32619-slotworld-a-fast-object-centric-world-model-for.md)
+
+## 快速浏览
+
+### 1. [Mind the Space: Benchmarking Spatial State Evolution in Video World Models](http://arxiv.org/abs/2612.32905v1)
+
+- **评分**：74/100
+- **作者**：Xinyun Liu, Mingyang Wu, Yi Nian et al.
+- **方向**：World Models
+- **一句话**：A generated video can depict the requested action while failing to realize its spatial consequences.
+
+### 2. [CadenceKV: Efficient Long-Horizon Robotic World Modeling via Predictive KV Cache Offloading](http://arxiv.org/abs/2612.31771v1)
+
+- **评分**：73/100
+- **作者**：Yangming Zhang, Siyi Wu, Yuanbin Man et al.
+- **方向**：World Models, Autoregressive and Streaming Video
+- **一句话**：Robotic world models support planning by predicting how a scene will change as a robot acts.
+
+### 3. [ForceWorld: A Force World Simulator with Visual and Force Feedback](http://arxiv.org/abs/2612.30334v1)
 
 - **评分**：73/100
 - **作者**：Yefei Chen, Yaxuan Li, Zhongyi Zhou et al.
 - **方向**：World Models
-- **一句话**：ForceWorld 面向接触丰富的双臂机器人操作，利用预训练 Wan 视频扩散 Transformer，联合预测多视角 RGB 视频和由电机电流估计得到的双臂外部关节力矩。模型通过共享视频—力 token 注意力、时间附加残差嵌入 TARE、动作调制路径 AMP，以及强调高负载阶段的 PACE 损失，增强了对接触动态和动作依赖的建模。在四项任务上，模型改…
-- **精读笔记**：[打开笔记](../notes/2026-12-21/2612.30334-forceworld-a-force-world-simulator-with-visual-a.md)
+- **一句话**：Many existing world models focus on predicting future visual observations conditioned on robot actions.
 
-### 3. [CueKernel: Ahead-of-Time Scheduling for Real-Time Action-Conditioned World Models](http://arxiv.org/abs/2612.30404v1)
+### 4. [CueKernel: Ahead-of-Time Scheduling for Real-Time Action-Conditioned World Models](http://arxiv.org/abs/2612.30404v1)
 
 - **评分**：72/100
 - **作者**：Yangming Zhang, Jian Xu, Miao Yin
 - **方向**：World Models
-- **一句话**：论文研究因果动作条件视频世界模型的实时推理问题。由于每次去噪只生成少量新帧，算子并行度低且边界等待严重；同时，滚动过程中的张量形状和依赖关系通常可以提前确定并重复使用。CueKernel 通过持久化 GPU 超级内核，在算子级别重写任务图，将归一化和帧条件计算融合或延后，并针对不同 SM 配额静态划分注意力、构建完整前向过程的工作队列。系统通过队列重放预测…
-- **精读笔记**：[打开笔记](../notes/2026-12-21/2612.30404-cuekernel-ahead-of-time-scheduling-for-real-time.md)
-
-## 快速浏览
-
-### 1. [WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence](http://arxiv.org/abs/2612.29238v1)
-
-- **评分**：72/100
-- **作者**：Juanxi Tian, Jiadong Hou, Xin Lin et al.
-- **方向**：Video Generation, World Models
-- **一句话**：World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera…
-
-### 2. [SkipDreaming: Renderless Closed-Loop Training for End-to-End Driving](http://arxiv.org/abs/2612.29704v1)
-
-- **评分**：70/100
-- **作者**：Edoardo Palladin, Parker Ewen, Dmitriy Rivkin et al.
-- **方向**：World Models
-- **一句话**：End-to-end (E2E) autonomous driving models map raw sensor observations directly to actions, reducing reliance on hand-designed interfaces between perception, prediction, and plann…
-
-### 3. [LotusTea-Bench: Benchmarking Interaction-Induced State Memory in Video World Models](http://arxiv.org/abs/2612.28941v1)
-
-- **评分**：67/100
-- **作者**：Meihao Fan, Yuanlong Larry Di, Hongyang Cheng et al.
-- **方向**：World Models
-- **一句话**：Video world models (VWMs) must remember how past interactions changed the world to simulate its subsequent evolution.
-
-### 4. [DualWM: Feature-Space Planning and Video Generation from a Single Diffusion Network](http://arxiv.org/abs/2612.29191v1)
-
-- **评分**：65/100
-- **作者**：Jai Bardhan, Elizaveta Isianova, Josef Sivic et al.
-- **方向**：World Models
-- **一句话**：Feature-space world models predict image features that a planner can compare with a goal image, but they do not generate video.
+- **一句话**：World models predict how an environment evolves under different actions, enabling planning, policy learning, and evaluation in simulation.
 
 ### 5. [PhyRes: Retargeting Humanoid Motion for the Controller, Not the Pose](http://arxiv.org/abs/2612.30626v1)
 
@@ -66,16 +66,16 @@
 - **方向**：World Models
 - **一句话**：A humanoid commanded into a perfectly balanced single-leg pose can still fall: the compliant whole-body controller that tracks the command never reaches it, but sags under gravity…
 
-### 6. [DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies](http://arxiv.org/abs/2612.29367v1)
+### 6. [WorldZero: Mastering Camera Control from Its Own Dreams](http://arxiv.org/abs/2612.31390v1)
 
-- **评分**：65/100
-- **作者**：Shuhong Zheng, Sushant Veer, Thomas Tian et al.
+- **评分**：58/100
+- **作者**：Pinze Ren, Linghao Meng, Junyuan Mao et al.
+- **方向**：Autoregressive and Streaming Video
+- **一句话**：Accurate camera control is difficult in autoregressive video world models because small motion errors can accumulate across generated blocks.
+
+### 7. [ExecWorld: Sim-Ready World Modeling from Embodied Videos via Task-Execution Feedback](http://arxiv.org/abs/2612.31059v1)
+
+- **评分**：58/100
+- **作者**：Zikai Wang, Zhilu Zhang, Zhixiong Ma et al.
 - **方向**：World Models
-- **一句话**：World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation.
-
-### 7. [Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring](http://arxiv.org/abs/2612.29444v1)
-
-- **评分**：61/100
-- **作者**：Umair Nawaz, Ufaq Khan, Abdelrahman M. Shaker et al.
-- **方向**：World Models
-- **一句话**：Video world models require many expensive neural evaluations along their sampling trajectories.
+- **一句话**：Multimodal LLM agents offer a promising paradigm for building simulation-ready worlds from embodied manipulation videos via code synthesis.

@@ -1,7 +1,35 @@
 {
-  "generated_at": "2026-12-21T20:28:48+00:00",
+  "generated_at": "2026-12-22T04:27:36+00:00",
   "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
   "papers": [
+    {
+      "id": "2612.31674",
+      "date": "2026-12-18",
+      "topics": [
+        "World Models",
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "Learning Action-Conditioned World Model through Point Trajectory Forecasting",
+      "abstract": "Predicting how the dynamic world evolves in response to robotic actions is fundamental to policy learning and evaluation. In particular, accurate wrist-view prediction is essential for fine-gained manipulation. While recent video world models have explored joint prediction of external and wrist views, maintaining their geometric and temporal consistency remains challenging, as wrist-mounted cameras undergo continuous viewpoint changes during robotic manipulation, unlike fixed external cameras. Consequently, existing approaches often suffer from cross-view inconsistency, geometric drift, and blurry wrist-view predictions. To address these challenges, we propose an action-conditioned multi-view world model that jointly predicts future visual observations and 3D trajectories, explicitly modeling persistent 3D structure to enable geometrically and temporally consistent future state prediction. Specifically, we introduce a Mixture-of-Transformers (MoT) architecture that facilitates feature sharing and mutual information exchange between visual latent and 3D trajectory prediction. Furthermore, we integrate in-flight inference with diffusion forcing to enable efficient long-horizon autoregressive generation. Extensive experiments on the DROID dataset and our in-lab-collected dual-arm robotic manipulation dataset demonstrate that the proposed framework outperforms state-of-the-art world models by approximately 2.2 dB in PSNR and reduces 3D error by 38.9\\%, highlighting its effectiveness in generating high-fidelity and geometrically consistent future observations.",
+      "authors": [
+        "Yuanbin Man",
+        "Miao Yin"
+      ],
+      "url": "http://arxiv.org/abs/2612.31674v1",
+      "categories": [
+        "cs.AI"
+      ],
+      "comment": "",
+      "score": 81,
+      "priority": "must-read",
+      "summary_cn": "论文提出一种面向机器人操作的动作条件多视角视频世界模型，针对外部摄像机与腕部摄像机在连续视角变化下容易产生的跨视角不一致、几何漂移和模糊问题，引入三维点轨迹作为显式几何约束。模型以视频扩散Transformer为骨干，通过MoT轨迹流与视频流双向交互，结合机器人动作、共享机器人坐标系中的逐像素相机射线以及持久多视角参考帧进行预测。为降低多视角时空注意力成本，模型采用交替的时间注意力与空间注意力；为支持长时域生成，采用扩散强制、飞行中去噪、持久记忆和固定大小FIFO缓存进行流式自回归推理。DROID实验显示模型在10秒预测中取得24.94 dB PSNR、0.845 SSIM和0.66 cm三维误差，并通过世界模型生成的合成轨迹将四类真实抓取任务的平均成功率从25.5%提高到60.4%。",
+      "contribution_cn": "1. 提出联合视频与三维轨迹的动作条件多视角世界模型，通过MoT架构实现视频token与轨迹token的双向信息交互，并利用轨迹监督增强几何一致性。2. 提出几何感知的条件机制，将机器人动作、共享机器人基坐标系中的逐像素Plücker相机射线和持久多视角参考帧结合起来，以建模腕部摄像机运动和跨视角几何关系。3. 提出交替时间/空间注意力，将注意力复杂度从全局多视角时空注意力的平方级形式降为按视角和时间分解的形式，从而降低计算成本。4. 将扩散强制与飞行中去噪、多时间尺度记忆和固定窗口缓存结合，实现具有有界内存和近似恒定每块成本的长时域自回归生成。5. 在DROID上的实验表明，相比Ctrl-World，PSNR提高约2.2 dB，三维误差降低38.9%；进一步展示了世界模型合成数据对VLA策略后训练的潜在价值。",
+      "relevance_cn": "与研究重点高度相关。该工作直接研究动作条件视频世界模型和闭环机器人模拟：模型根据历史多视角观测、机器人动作和相机几何预测未来观测，并用于策略与世界模型反复交互的闭环合成轨迹生成。它采用自回归、因果的流式长视频生成机制，使用扩散强制、飞行中推理、滑动FIFO缓存和持久参考帧来控制长时域推理的内存与计算。其因子化时空注意力降低了多视角视频扩散的计算量；缓存键值和多时间尺度记忆则属于上下文缓存复用。论文还评估了10.4秒滚动预测，但未达到实时生成：单张H100生成157帧约需75秒。",
+      "limitations_cn": "论文明确展示了快速腕部摄像机运动、且目标区域在初始视野中不可见时的失败案例，此时模型可能生成近乎无纹理的图像。相机射线条件依赖可靠的每回合相机标定，而DROID中并非始终具备这一条件。腕部视角的LPIPS在模型中并非最优，且长期预测中腕部视角的几何指标仍可能劣于部分基线。实验主要基于DROID及有限的实验室双臂数据；世界模型辅助策略的真实机器人结果属于初步验证，合成轨迹还经过运动学筛选和人工视觉评估。推理速度约为单张H100上75秒生成10.4秒视频，因此论文未证明其实时生成能力。论文未明确说明模型在更长时域、更广泛机器人平台或显著分布外场景中的泛化能力。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "预测动态世界如何响应机器人动作而演化，是策略学习与评估的基础。尤其是，准确的腕部视角预测对于精细操作至关重要。近期视频世界模型开始探索外部视角与腕部视角的联合预测，但保持二者的几何一致性和时间一致性仍然具有挑战性，因为与固定的外部摄像机不同，安装在腕部的摄像机在机器人操作过程中会持续改变视角。因此，现有方法通常会出现跨视角不一致、几何漂移以及腕部视角预测模糊等问题。为应对这些挑战，我们提出一种动作条件的多视角世界模型，联合预测未来视觉观测和三维轨迹，并显式建模持久的三维结构，以实现几何与时间一致的未来状态预测。具体而言，我们引入混合专家式Transformer（Mixture-of-Transformers，MoT）架构，促进视觉潜变量预测与三维轨迹预测之间的特征共享和互信息交换。此外，我们将飞行中推理与扩散强制相结合，以实现高效的长时域自回归生成。在DROID数据集和我们在实验室采集的双臂机器人操作数据集上的大量实验表明，该框架的性能优于现有先进世界模型，PSNR提高约2.2 dB，三维误差降低38.9%，证明了其生成高保真且几何一致的未来观测的有效性。",
+      "note_path": "2026-12-22/2612.31674-learning-action-conditioned-world-model-through.md"
+    },
     {
       "id": "2612.30630",
       "date": "2026-12-18",
@@ -25,13 +53,104 @@
       "comment": "19 pages, 9 figures. Project page at https://solis-robotics.github.io/",
       "score": 78,
       "priority": "must-read",
-      "summary_cn": "论文提出 Solis，一个基于单一视频扩散 Transformer 的流式统一世界模型，将未来观测、机器人动作和任务进展价值表示为同一条多模态轨迹。通过条件掩码，模型可执行动作条件的世界建模、价值条件的策略生成以及固定视觉—动作轨迹的进度评估。时间块因果注意力保证未来分块按时间因果依赖，分块独立噪声训练和滚动扩散则允许保留部分去噪的未来轨迹，并在每次新观测到来时继续 refinement，而无需从纯噪声重新采样。Solis 在 LIBERO、RoboTwin 2.0 和真实机器人实验中取得较高成功率，滚动采样在相同反馈和计算预算下优于非滚动采样；同时，模型能够预测动作后果并估计任务进展。论文还指出价值标签、长时域预测、分布偏移和采样速度等局限。",
-      "contribution_cn": "1. 提出 Solis 统一世界模型，在一个视频扩散 Transformer 中联合建模观测、动作和任务进展价值，并通过不同条件模式统一支持仿真、策略生成和评估。2. 设计多模态轨迹表示，将视频、动作和值组织为对齐的分块槽位，并采用时间块因果注意力实现跨模态耦合和流式因果生成。3. 将 diffusion forcing 的分块独立噪声训练与滚动扩散推理结合，使部分去噪的未来轨迹能够跨控制周期复用，并在新观测下持续更新。4. 通过跨 embodiment 预训练和基准后训练，在 LIBERO、RoboTwin 2.0 及真实双臂机器人任务上验证闭环控制、未来帧预测、价值估计和价值引导动作选择能力。",
-      "relevance_cn": "论文与研究重点高度相关。它直接研究动作条件视觉世界模型和闭环仿真：给定动作时预测未来视频及任务价值，可用于预执行评估；不给定动作时联合生成动作、视频和值，可用于策略规划；给定视觉—动作轨迹时预测价值，可用于评估。其核心技术面向流式、因果和长视频生成，包括时间块因果注意力、分块噪声调度、滚动扩散、部分去噪轨迹缓存和跨反馈周期的 latent 复用。滚动机制将每次控制更新所需的网络评估从完整重采样的 K 次降至 K/H 次，并在实验中实现 9.1 Hz 的反馈以及在相同预算下优于非滚动采样的闭环性能。论文还明确讨论了少步采样和蒸馏作为进一步提升实时生成速度的方向。",
-      "limitations_cn": "论文明确指出：价值标签是根据示范轨迹长度构造的代理信号，而不是学习得到的回报；评估器模式尚未在测试时用于候选轨迹选择；尚未测试对未见指令的泛化；采样仍是顺序过程，5B 模型在真实机器人上每次策略更新约需 0.25 秒；未来帧预测会随预测时域增长以及分布偏移而退化；滚动预测的收益主要集中在长时域任务；真实机器人数据规模、失败感知训练和测试时规划仍需加强。论文未明确说明更广泛真实环境中的长期稳定性、对新 embodiment 的泛化范围以及完整模型权重和代码的实际可用性。",
+      "summary_cn": "Solis 是一个将未来观测、机器人动作和任务进展价值统一建模的流式视频扩散世界模型。模型把每个未来时间分块表示为视频、动作和值槽，并通过时间块因果注意力实现跨模态联合预测和因果时序建模。训练时对不同分块独立施加噪声，推理时采用滚动扩散：前导分块完成去噪并输出动作，后续分块保留其潜变量和噪声进度，在新观测到来后继续 refinement，同时在末端加入纯噪声分块。通过条件掩码，同一模型支持动作条件的世界模型、价值条件的策略生成以及观测动作条件的评估器模式。模型在 LIBERO、RoboTwin 2.0 和真实机器人任务上取得较高成功率；消融实验表明，未来帧预测、价值预测和轨迹复用均有助于闭环控制，滚动采样尤其改善长时域任务。模型还能进行动作条件未来帧预测、价值估计和价值引导的动作选择。",
+      "contribution_cn": "1. 提出 Solis 统一世界模型，在单个视频扩散 Transformer 中联合建模观测、动作和任务进展价值，并通过不同条件模式统一支持仿真、策略生成和轨迹评估。 2. 设计时间块因果多模态表示与注意力机制，使同一未来分块内的视频、动作和值相互交互，同时保持跨分块的因果依赖。 3. 将 diffusion forcing 训练与滚动扩散推理结合，跨控制周期保留部分去噪的未来轨迹，在新观测下持续更新，从而提高闭环反馈频率并复用计算。 4. 通过跨 embodiment 预训练和基准后训练，在 LIBERO、RoboTwin 2.0 以及真实双臂机器人任务上验证了闭环控制、未来预测和值估计能力。 5. 通过消融和对比实验分析滚动轨迹复用、反馈频率、预测目标及条件模式的作用，并展示价值引导动作选择的效果。",
+      "relevance_cn": "论文与研究重点高度相关。它直接提出了一个用于机器人交互的动作条件视频世界模型，联合生成未来视频、动作和值，并可在动作给定时预测环境后果。其时间块因果注意力、分块独立噪声、滚动扩散和部分去噪轨迹缓存，针对流式、因果、长时域和闭环生成问题，能够在每次反馈后继续 refinement，而无需从纯噪声重新生成完整未来。该方法还面向实时控制：稳定运行时每次策略更新仅需一次网络评估，在 RoboTwin 2.0 上报告 9.1 Hz 反馈频率；论文进一步讨论少步采样和蒸馏可提升控制速率。因此，它同时覆盖动作条件视觉世界模型、闭环模拟、流式视频扩散、长视频预测、缓存复用和实时生成。",
+      "limitations_cn": "论文明确指出：价值标签是由示范轨迹长度推导出的代理信号，而不是学习得到的回报；评估器模式尚未在测试时用于候选轨迹选择；尚未测试对未见指令的泛化；采样仍是顺序过程，5B 主干在真实机器人上每次策略更新约需 0.25 秒；尽管滚动采样使用一次或十次网络评估在 LIBERO 上性能相近，当前模型仍未采用少步或蒸馏采样；帧预测误差会随预测时域增长，并且在分布偏移下退化；滚动预测的收益主要集中在长时域任务。论文还指出真实机器人数据规模、失败感知训练以及测试时利用世界模型和评估器进行规划仍需进一步研究。未明确说明不同硬件和部署环境下的系统性延迟、能耗与内存开销，以及对更大规模未见场景的泛化能力。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "机器人交互将动作、环境变化以及任务进展联系在一起。对这些模态进行联合建模，为生成指向期望结果的动作以及预测动作后果提供了基础。我们提出 Solis，一种流式统一世界模型，利用单个视频扩散 Transformer 学习观测、动作和由任务进展导出的价值之间的联合分布。通过使用不同输入作为条件，同一模型可用于仿真、规划或评估。在实际部署中，闭环反馈对于适应环境变化十分重要；然而，每次获得新观测后都重新启动扩散采样，会使高频反馈代价高昂。为此，我们采用时间块因果注意力，并使用独立采样的分块噪声水平对模型进行原生预训练。在推理时，我们采用滚动扩散调度，使未来的视频、动作和值分块保持在逐步升高的噪声水平：最前面的分块变得可执行，而后续分块保持部分去噪状态。动作执行后，预测范围随新观测向前移动，并在末端加入一个新的噪声分块。这种设计无需增加计算成本即可提高反馈频率。通过跨 embodiment 预训练以及针对各基准的后训练，Solis 在四个 LIBERO 套件上取得了平均 98.4% 的闭环成功率。在 RoboTwin 2.0 的全部 50 项任务上，其在干净场景和随机化场景中的平均成功率分别为 88.94% 和 87.60%。此外，Solis 展现出较强的未来预测能力，并能准确估计用于任务评估的价值。",
-      "note_path": "2026-12-21/2612.30630-solis-streaming-unified-world-models-for-robotic.md"
+      "abstract_cn": "机器人交互将动作、环境变化以及任务进展联系在一起。对这些模态进行联合建模，为生成指向期望结果的动作以及预测动作后果提供了基础。我们提出 Solis，一种流式统一世界模型，利用单个视频扩散 Transformer 学习观测、动作和由任务进展导出的价值之间的联合分布。通过使用不同输入作为条件，同一模型可用于仿真、规划或评估。在实际部署中，闭环反馈对于适应环境变化十分重要；然而，每次获得新观测后都重新启动扩散采样，会使高频反馈代价高昂。为此，我们采用时间块因果注意力，并使用独立采样的分块噪声水平对模型进行原生预训练。在推理时，我们采用滚动扩散调度，使未来视频、动作和值分块保持在逐步增大的噪声水平上：前导分块变为可执行状态，而后续分块保持部分去噪。动作执行后，预测范围向前移动，并加入一个新的噪声分块。这种设计无需额外计算成本即可提高反馈频率。通过跨 embodiment 预训练和针对各基准的后训练，Solis 在四个 LIBERO 套件上取得了平均 98.4% 的闭环成功率。在 RoboTwin 2.0 的全部 50 项任务上，它在干净场景和随机化场景中的平均成功率分别为 88.94% 和 87.60%。此外，Solis 展现出较强的未来预测能力，并能准确估计用于任务评估的价值。",
+      "note_path": "2026-12-22/2612.30630-solis-streaming-unified-world-models-for-robotic.md"
+    },
+    {
+      "id": "2612.32619",
+      "date": "2026-12-19",
+      "topics": [
+        "World Models"
+      ],
+      "title": "SlotWorld: A Fast Object-Centric World Model for Robot Learning",
+      "abstract": "World models let robots plan and learn policies without costly trials on real hardware. Existing world models typically learn dynamics on top of a frozen visual representation that was never trained to be predictable, and are either too slow for policy learning or inaccurate over long horizons. We present SlotWorld, a world model that represents every frame with a few object slots and learns them jointly with their action-conditioned dynamics, predicting hundreds of steps from a single frame. This small object-centric state makes its rollouts up to two orders of magnitude faster than prior world models, fast enough to run as a real-time interactive simulator on a consumer GPU. SlotWorld predicts long rollouts of real bimanual manipulation and dynamics more accurately than prior world models, and makes reinforcement learning in imagination practical. An air-hockey policy trained inside SlotWorld in 29s beats one trained for over 15 hours inside a state-of-the-art video world model. SlotWorld also supports planning and behavior cloning, and renders 3-D scenes better than a recent 3-D world model.",
+      "authors": [
+        "Liangguang Zhou",
+        "Charles Cheng Ji",
+        "Tianxing Zhou",
+        "Lerrel Pinto",
+        "Nicklas Hansen",
+        "Irmak Guzey"
+      ],
+      "url": "http://arxiv.org/abs/2612.32619v1",
+      "categories": [
+        "cs.LG",
+        "cs.CV",
+        "cs.RO"
+      ],
+      "comment": "Project page, code, and videos: https://slotworld.github.io/",
+      "score": 76,
+      "priority": "must-read",
+      "summary_cn": "论文提出 SlotWorld，一种面向机器人学习的快速物体中心世界模型。它通过 Slot Attention 将每帧编码为少量具有稳定槽顺序的物体槽，并在单位超球面上使用带槽特定 FiLM 动作调制的残差 Transformer 动力学进行预测；编码器、解码器和动力学模型从头联合训练，结合重建损失、潜变量一致性损失及噪声历史训练以提升长时域稳定性。由于状态紧凑、rollout 始终在槽空间中进行，并采用固定形状和 CUDA 图优化，模型在真实机器人和模拟任务上实现了更准确的长时域预测与显著更高的吞吐量。实验覆盖 11 个环境和 17 个任务，表明其支持想象中的强化学习、实时规划、目标条件规划、行为克隆以及三维场景建模；空气曲棍球策略可在数十秒内训练，并能迁移到真实机器人。",
+      "contribution_cn": "1. 提出 SlotWorld，将物体槽表示与单位超球面上的残差动作条件动力学联合学习，并通过槽特定 FiLM 表示动作对不同实体的差异化影响。 2. 在真实机器人长时域视频预测中，相比既有视觉世界模型获得更高的预测质量，并实现最高 315 倍的动力学吞吐量提升。 3. 证明 SlotWorld 可用于想象中的强化学习、实时规划、目标条件规划和行为克隆；在空气曲棍球任务中，策略训练时间从数小时降至秒级，并在真实硬件上取得更好表现。 4. 将方法扩展到 RGB-D 三维场景，在使用约小 1000 倍潜变量的情况下，获得具有竞争力的渲染质量和更快的动力学推理。",
+      "relevance_cn": "论文与研究重点高度相关。它是一个面向动作条件视觉世界建模和闭环机器人模拟的模型：根据历史视觉状态和机器人动作预测未来，并将预测槽反馈给动力学模型进行自回归长时域 rollout。其紧凑的物体中心状态、残差动力学、动作路由、长时域稳定性训练和槽空间规划直接涉及高效长视频预测、闭环仿真、实时生成与状态缓存式复用。模型不属于视频扩散或生成式扩散范式，而是确定性的潜空间自回归动力学模型；其主要效率来源是稀疏的槽级注意力、避免逐步解码图像以及 CUDA 图和批量并行，而非扩散蒸馏。论文还展示了消费级 GPU 上的实时交互模拟、数千并行环境 rollout 和三维场景扩展。",
+      "limitations_cn": "论文主要采用开环评估长时域预测，真实世界中的闭环误差累积和分布外动作泛化仍有限。方法依赖操作场景可由少量实体有效表示，槽的语义绑定并不由显式物体标签保证；消融实验显示某些设计被移除后，物体交互和接触建模会变差。实验集中于机器人操作、空气曲棍球及若干三维任务，不能据此证明对更复杂场景、更多实体或通用视频生成的适用性。三维实验中，SlotWorld 的深度和 Chamfer 距离在部分或全部任务上不如稠密三维世界模型。论文的三维评测协议被指出并未完全明确，且部分基线使用了可能包含评估片段的数据或不同训练设置。论文未明确说明在大规模自然视频、超长视频生成、随机多模态未来以及扩散模型比较方面的性能。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "世界模型使机器人能够在无需昂贵真实硬件试验的情况下进行规划和学习策略。现有世界模型通常在从未针对可预测性进行训练的冻结视觉表示之上学习动力学，因此要么策略学习速度过慢，要么在长时域上不够准确。我们提出 SlotWorld，这是一种用少量物体槽表示每一帧，并将这些表示与动作条件动力学联合学习的世界模型；它能够从单帧预测数百步。紧凑的物体中心状态使其 rollout 速度比以往世界模型最高快两个数量级，足以在消费级 GPU 上作为实时交互式模拟器运行。与以往世界模型相比，SlotWorld 能够更准确地预测真实双臂操作和动力学的长时域 rollout，并使想象中的强化学习变得实用。在 SlotWorld 中训练 29 秒的空气曲棍球策略，击败了在最先进视频世界模型中训练超过 15 小时的策略。SlotWorld 还支持规划和行为克隆，并且比近期的三维世界模型渲染出更好的三维场景。",
+      "note_path": "2026-12-22/2612.32619-slotworld-a-fast-object-centric-world-model-for.md"
+    },
+    {
+      "id": "2612.32905",
+      "date": "2026-12-20",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Mind the Space: Benchmarking Spatial State Evolution in Video World Models",
+      "abstract": "A generated video can depict the requested action while failing to realize its spatial consequences. We introduce MTS-Bench (Mind the Space Benchmark), which evaluates this distinction through interventions whose task-supported spatial consequences are not fully narrated in the prompt. Its 337 curated cases pair image-to-video (I2V) and text-to-video (T2V) formulations across scene, view, and coupled motion. Case-specific rubrics assess initial-state fidelity, instruction execution, consequence prediction, temporal consistency, and endpoint completion. We evaluate nine I2V and eight T2V generators on a fixed 150-case subset, using a VLM scorer audited against blinded human ratings and selectively calibrated by dimension. The highest-scoring generator obtains 80.2 on instruction following and 56.2 on consequence prediction in I2V; the corresponding T2V scores are 77.2 and 62.4 (out of 100). Matched qualitative examples expose action without the required spatial change, while dimension profiles distinguish generators with similar aggregate scores. Evaluator analysis further shows that strong agreement with aggregate rankings can coexist with weak discrimination between videos. MTS-Bench makes intervention-induced spatial evolution an explicit, diagnosable evaluation target for video world models. We release all the code and results at https://mts-bench.github.io/.",
+      "authors": [
+        "Xinyun Liu",
+        "Mingyang Wu",
+        "Yi Nian",
+        "Siyuan Yang",
+        "Fangzhou Lin",
+        "Zhengzhong Tu"
+      ],
+      "url": "http://arxiv.org/abs/2612.32905v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "comment": "Accepted at ICLR 2027. Project page: https://mts-bench.github.io/",
+      "score": 74,
+      "priority": "skim",
+      "summary_cn": "A generated video can depict the requested action while failing to realize its spatial consequences.",
+      "contribution_cn": "We introduce MTS-Bench (Mind the Space Benchmark), which evaluates this distinction through interventions whose task-supported spatial consequences are not fully narrated in the prompt.",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video world model, temporal consistency, text-to-video, image-to-video",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.31771",
+      "date": "2026-12-19",
+      "topics": [
+        "World Models",
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "CadenceKV: Efficient Long-Horizon Robotic World Modeling via Predictive KV Cache Offloading",
+      "abstract": "Robotic world models support planning by predicting how a scene will change as a robot acts. A longer attention window lets the model use earlier observations to keep its predictions consistent over time. It also requires a larger key-value (KV) cache. Offloading older KV states to host memory saves GPU memory, but fetching them only after each layer computes its attention query can stall generation. We introduce CadenceKV, a training-free framework for predictive KV offloading in autoregressive video diffusion. Its multi-timescale predictor uses attention scores from the preceding chunk to prefetch relevant history. Within the current chunk, it predicts each layer's query from an earlier activation and the target layer's own conditioning. Existing query-aware selectors can thus identify changes in demand before the target query is available. The model reuses the refined selection across denoising steps, giving a deadline-aware scheduler multiple opportunities to incorporate newly retrieved KV states without blocking generation. On 34 s MiniWorld rollouts from held-out DROID episodes, CadenceKV achieves a 1.90x speedup over long-window inference. In the final 17 s, it improves three-view PSNR against recorded observations by 0.28 dB over the short window. On RoboTwin 2.0, CadenceKV reduces LingBot-VA's peak GPU history KV memory by 64% with similar task success.",
+      "authors": [
+        "Yangming Zhang",
+        "Siyi Wu",
+        "Yuanbin Man",
+        "Miao Yin"
+      ],
+      "url": "http://arxiv.org/abs/2612.31771v1",
+      "categories": [
+        "cs.RO"
+      ],
+      "comment": "",
+      "score": 73,
+      "priority": "skim",
+      "summary_cn": "Robotic world models support planning by predicting how a scene will change as a robot acts.",
+      "contribution_cn": "We introduce CadenceKV, a training-free framework for predictive KV offloading in autoregressive video diffusion.",
+      "relevance_cn": "匹配研究线：efficient generation, world model；关键词：world model, autoregressive, cache, kv cache, efficient, video diffusion",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
     },
     {
       "id": "2612.30334",
@@ -58,14 +177,12 @@
       ],
       "comment": "Accepted by ICLR 2027",
       "score": 73,
-      "priority": "must-read",
-      "summary_cn": "ForceWorld 面向接触丰富的双臂机器人操作，利用预训练 Wan 视频扩散 Transformer，联合预测多视角 RGB 视频和由电机电流估计得到的双臂外部关节力矩。模型通过共享视频—力 token 注意力、时间附加残差嵌入 TARE、动作调制路径 AMP，以及强调高负载阶段的 PACE 损失，增强了对接触动态和动作依赖的建模。在四项任务上，模型改善了视频质量和力矩预测，并显著减少了预测中的视觉穿透现象。将预测的视觉与力反馈返回给策略后，ForceWorld 能够进行分钟级闭环想象 rollout；在三类策略和四项任务上，想象成功率与真实成功率的 Pearson 相关系数达到 0.956。",
-      "contribution_cn": "1. 提出 ForceWorld，一种联合去噪多视角视频与双臂外部关节力矩的动作条件世界模拟器，为力感知策略提供闭环视觉和力反馈。2. 提出力矩专用建模与训练机制：TARE 为逐帧力嵌入加入时间上下文，AMP 将动作直接调制力 token，PACE 提高接触和高负载阶段在力矩损失中的权重。3. 在无专用力传感器的情况下，使用基于电机电流和无接触运动估计的外部力矩代理作为监督信号。4. 展示 ForceWorld 作为力感知策略闭环评估环境的用途；在三类策略、四项任务和 12 个策略—任务组合上，想象成功率与真实成功率的 Pearson 相关系数为 0.956，任务平均 MMRV 为 0.0125。",
-      "relevance_cn": "论文与动作条件视觉世界模型和闭环仿真直接相关：模型以当前观测和未来动作块为条件，自回归生成后续多视角视频与力反馈，并将生成反馈输入策略以持续产生下一段动作。它基于视频扩散 Transformer，属于视频扩散驱动的世界模型；通过视频与力表示的联合去噪，扩展了仅预测视觉结果的模型。力矩反馈帮助区分视觉上相似但接触状态不同的结果，并改善接触约束、动作可控性和策略评估可靠性。论文还展示了分钟级闭环 rollout，但未涉及实时生成、蒸馏、稀疏注意力、缓存复用或专门的流式生成机制。",
-      "limitations_cn": "实验主要覆盖四个真实世界的双臂接触丰富操作任务，结论在更广泛任务、机器人平台和环境中的泛化能力尚未得到验证。力反馈并非由专用力传感器直接测量，而是根据电机电流和无接触运动模型估计的外部关节力矩代理，代理信号可能带来估计误差。策略评估中的成功率由人工标注，且实验规模为每个策略—任务组合 20 次真实 rollout 和 20 次想象 rollout。模型以 4.8 秒预测块为基础进行更长 rollout，论文虽报告了分钟级任务时域，但未明确说明更长时间范围内的稳定性、误差累积和实时推理性能。论文未明确说明在不同传感器噪声、未见接触类型或更复杂多物体场景下的表现。",
-      "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "许多现有世界模型侧重于根据机器人动作预测未来视觉观测。然而，在接触丰富的操作任务中，不同的物理结果在视觉上可能十分相似。在这种情况下，力信号能够提供机器人与环境交互方式的关键信息。因此，我们提出 ForceWorld，这是一种动作条件世界模拟器，可提供视觉和力反馈，以支持闭环 rollout 以及力感知策略的评估。ForceWorld 构建于预训练的视频扩散 Transformer 之上，通过联合去噪视频和力表示，生成多视角 RGB 观测与外部关节力矩。为了捕捉不断变化的接触状态及其对机器人动作的依赖，我们在逐帧力矩嵌入的基础上加入时间编码器，并直接使用动作输入调制力矩去噪过程。在四个真实世界的接触丰富操作任务中，与 TACO 相比，ForceWorld 将高负载力矩预测的 RMSE 降低了 26.6%，同时优于所评估的两个视频预测基线。预测得到的反馈支持在分钟级任务时域内进行闭环策略 rollout。该能力支持下游策略评估，并且评估成功率与真实世界执行结果高度相关（Pearson r = 0.956）。",
-      "note_path": "2026-12-21/2612.30334-forceworld-a-force-world-simulator-with-visual-a.md"
+      "priority": "skim",
+      "summary_cn": "Many existing world models focus on predicting future visual observations conditioned on robot actions.",
+      "contribution_cn": "Therefore, we present ForceWorld, an action-conditioned world simulator that provides visual and force feedback to support closed-loop rollouts and evaluation of force-aware policies.",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, action-conditioned, closed-loop, video diffusion",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
     },
     {
       "id": "2612.30404",
@@ -86,154 +203,10 @@
       ],
       "comment": "",
       "score": 72,
-      "priority": "must-read",
-      "summary_cn": "论文研究因果动作条件视频世界模型的实时推理问题。由于每次去噪只生成少量新帧，算子并行度低且边界等待严重；同时，滚动过程中的张量形状和依赖关系通常可以提前确定并重复使用。CueKernel 通过持久化 GPU 超级内核，在算子级别重写任务图，将归一化和帧条件计算融合或延后，并针对不同 SM 配额静态划分注意力、构建完整前向过程的工作队列。系统通过队列重放预测不同资源配置下的执行时间，从而选择满足目标帧率的最小 SM 配额。H100 实验覆盖 MiniWorld、Uranus 和 DreamDojo，结果显示其相较 torch.compile 将去噪与缓存更新加速 1.30—1.37 倍；在三摄像头 MiniWorld 上以 56 个 SM 维持 15 FPS，比 torch.compile 少 42% 的 SM。闭环机器人实验中，Uranus 配合 π0.5 策略实现了高于实时的模拟速度，并达到每 GPU 小时 256 次 rollout。系统还支持在固定种子下逐帧、逐动作复现。",
-      "contribution_cn": "1. 提出代数图重写方法，将 RMS 归一化缩放推迟到消费它的投影中，并把帧调制融合进矩阵乘法，减少独立归一化任务和依赖等待。2. 提出面向完整前向过程的静态调度方法，针对每个 SM 配额重新划分注意力范围，并为任务分配固定的工作队列，同时处理任务依赖和注意力合并开销。3. 提出基于调度重放的执行时间预测与资源选择方法，结合实测任务开销和硬件校准，预测不同 SM 数量下的去噪时间并选择满足目标帧率的配置。4. 在三类动作条件世界模型上验证了推理加速、实时帧交付、闭环机器人策略吞吐量、资源节省和确定性复现效果。",
-      "relevance_cn": "与研究重点高度相关。它直接面向动作条件视觉世界模型和闭环仿真，将因果视频扩散模型用于机器人策略的交互式 rollout。其核心目标是实时生成和低延迟观测交付，涉及流式、分块式因果视频生成。方法通过持久化 megakernel、稀疏的任务级并行调度、注意力划分、算子融合以及缓存更新优化来降低去噪和 KV 缓存开销；通过提前构建并重放调度队列选择资源配置，适用于具有固定形状和重复依赖的长时交互过程。论文还报告了 15 FPS 实时运行、减少 SM 占用以及闭环 rollout 吞吐量提升等结果，但重点是推理执行系统优化，而非新的扩散模型架构、蒸馏算法或生成质量建模。",
-      "limitations_cn": "论文明确指出 CueKernel 一次只服务一个请求；不同的模型块结构需要编写定制任务。解码和主机端处理也会影响交付期限，因此候选 SM 配额仍需在完整流水线上验证。实验主要在 H100 上进行，论文对其他 GPU 的迁移能力仅作有限评估。方法依赖于 rollout 开始前已知且在块之间重复的张量形状、依赖关系和配置，对动态变化的工作负载或多请求共享场景的适用性未充分说明。论文未明确说明在更大规模模型、更多摄像头、不同动作条件分布或生成质量指标上的普适性。",
-      "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "世界模型预测环境在不同动作下如何演化，从而支持规划、策略学习和仿真评估。交互式应用要求世界模型在动作到达时以低延迟生成新的观测。因果视频世界模型在每次去噪过程中只处理少量新的潜在标记，因此单个算子暴露出的并行性很少，算子边界处的等待会变得显著。每次处理的张量形状和依赖关系在 rollout 开始前已知，并且会在不同块之间重复。我们提出 CueKernel，一种持久化 GPU 超级内核，能够提前规划整个去噪过程。CueKernel 将归一化缩放推迟到消费归一化结果的投影中，并将帧条件计算与独立任务并行调度。对于每一个候选流式多处理器（SM）数量，它划分注意力计算，并为完整前向过程构建工作队列。我们重放这些队列来预测去噪时间，并为目标帧率确定候选 SM 配额。在 H100 上，相比 torch.compile，CueKernel 在三类世界模型中将去噪和缓存更新速度提升了 1.30—1.37 倍。在使用三摄像头 MiniWorld 进行的十分钟测试中，CueKernel 以比 torch.compile 少 42% 的 SM 数量（56 个而非 96 个）维持了 15 FPS。在七种 H100 工作负载上，与使用相同硬件校准的基于阶段的波模型相比，队列重放将去噪时间预测中的最坏情况误差降低了 45.9%。在使用 π0.5 机器人策略和 Uranus 的闭环测试中，CueKernel 在 14.08 秒内模拟了 15.2 秒的交互，并将吞吐量从每 GPU 小时 198 次 rollout 提升至 256 次，相比之下 torch.compile 为每 GPU 小时 198 次。",
-      "note_path": "2026-12-21/2612.30404-cuekernel-ahead-of-time-scheduling-for-real-time.md"
-    },
-    {
-      "id": "2612.29238",
-      "date": "2026-12-17",
-      "topics": [
-        "Video Generation",
-        "World Models"
-      ],
-      "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
-      "abstract": "World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control. Yet video synthesis, camera-conditioned video generation, explicit 3D and 4D generation, and interactive world models are evaluated with different tasks, interfaces, and metrics, obscuring whether visual quality reflects a consistent world. We present WorldAtlas, a unified benchmark with 5,000 core image-conditioned world specifications, 960 duration-specific memory inputs, and 4,961 evaluator-side reference videos. A shared next-state protocol maps each specification to a model's native interface, records unsupported controls, and evaluates all outputs as videos, enabling capability-level comparison across paradigms. WorldAtlas measures generative quality, spatiotemporal consistency, physical plausibility, and controllability, with additional long-horizon revisitation tests for memory. We audit metrics for discriminative power, robustness, redundancy, and agreement with human judgments, and introduce complementary measures where existing metrics leave gaps. Across 44 models/variants and 113 leaderboard runs, we find a recurring tension between perceptual fidelity and world consistency: strong visual quality often accompanies weak camera control or implausible dynamics. Interactive rollouts can remain locally smooth while losing action fidelity and scene recoverability. Among 19 models evaluated at both 30 and 60 seconds, strict action accuracy decreases for 18 and rendering recovery for 17. WorldAtlas reframes progress toward world intelligence as reconciling open-ended generation with the physical and causal constraints of a persistent world.",
-      "authors": [
-        "Juanxi Tian",
-        "Jiadong Hou",
-        "Xin Lin",
-        "Baiang Li",
-        "Boxue Yang",
-        "Hanqing Wang",
-        "Zhenhao Zhang",
-        "Haitian Zheng",
-        "Zhifei Zhang",
-        "Truong Nguyen",
-        "Jianfei Yang",
-        "Yeying Jin",
-        "Ming-Hsuan Yang",
-        "Felix Heide",
-        "Wei Xiong",
-        "Enze Xie",
-        "Wanhua Li"
-      ],
-      "url": "http://arxiv.org/abs/2612.29238v1",
-      "categories": [
-        "cs.CV"
-      ],
-      "comment": "74 pages, 14 figures, 19 tables. Project page: https://openenvision.org/WorldAtlas ; Code: https://github.com/OpenEnvision/WorldAtlas",
-      "score": 72,
       "priority": "skim",
-      "summary_cn": "World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control.",
-      "contribution_cn": "We present WorldAtlas, a unified benchmark with 5,000 core image-conditioned world specifications, 960 duration-specific memory inputs, and 4,961 evaluator-side reference videos.",
-      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, interactive, temporal consistency, video generation, video synthesis",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2612.29704",
-      "date": "2026-12-17",
-      "topics": [
-        "World Models"
-      ],
-      "title": "SkipDreaming: Renderless Closed-Loop Training for End-to-End Driving",
-      "abstract": "End-to-end (E2E) autonomous driving models map raw sensor observations directly to actions, reducing reliance on hand-designed interfaces between perception, prediction, and planning. Scaling their training in closed-loop (CL) simulation requires synthesizing these observations through video world models or neural rendering and re-encoding sensor information at every step, incurring in substantial computational costs, limiting training scale. We introduce SkipDreaming, a renderless CL simulation approach that skips pixel-level rendering with direct synthesis of the driving model's perceptual latents. We first train a perceptual encoder on open-loop data, then learn a state-conditioned feature model that predicts its latent representations from simulator states $s$. In a high-throughput vectorized physics simulator, we train a privileged state-based teacher policy $π_{\\mathrm{exp}}$ with reinforcement learning (RL) for over 15 billion agent steps. We then distill this teacher into the E2E model's trajectory head $f_T$ with closed-loop DAgger: the student drives in the simulator, the feature model supplies its perceptual features $φ'$, and the teacher provides target trajectories at the states the student visits. No image is rendered or encoded during training. On the NAVSIM v2 benchmark, SkipDreaming improves EPDMS from 48.3 to 52.3 for DrivoR and from 47.4 to 50.8 for DrivoR-BEV. On HUGSIM, it achieves a planned HD-Score of 0.395 and the highest realized HD-Score (0.426).",
-      "authors": [
-        "Edoardo Palladin",
-        "Parker Ewen",
-        "Dmitriy Rivkin",
-        "Behdad Chalaki",
-        "Mario Bijelic",
-        "Felix Heide"
-      ],
-      "url": "http://arxiv.org/abs/2612.29704v1",
-      "categories": [
-        "cs.CV",
-        "cs.RO"
-      ],
-      "comment": "",
-      "score": 70,
-      "priority": "skim",
-      "summary_cn": "End-to-end (E2E) autonomous driving models map raw sensor observations directly to actions, reducing reliance on hand-designed interfaces between perception, prediction, and planning.",
-      "contribution_cn": "We introduce SkipDreaming, a renderless CL simulation approach that skips pixel-level rendering with direct synthesis of the driving model's perceptual latents.",
-      "relevance_cn": "匹配研究线：world model；关键词：world model, video world model, closed-loop, driving, simulation",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2612.28941",
-      "date": "2026-12-17",
-      "topics": [
-        "World Models"
-      ],
-      "title": "LotusTea-Bench: Benchmarking Interaction-Induced State Memory in Video World Models",
-      "abstract": "Video world models (VWMs) must remember how past interactions changed the world to simulate its subsequent evolution. We study interaction-induced state memory: retaining the latest valid object states and recovering them upon subsequent revelation. Extended histories, multiple memory targets, distracting events, similar objects, and repeated state updates challenge this capability. Existing benchmarks primarily assess scene consistency or state evolution, leaving interaction-induced state recovery under these conditions underexplored. We introduce LotusTea-Bench, a benchmark for this capability in action-conditioned VWMs across action interfaces and embodiments. We construct controlled tests along memory duration and four interference factors to characterize how state recovery varies with memory demands. A two-stage evaluation framework checks target observability and interaction physics, then assesses the inventory, appearance, and spatial relations of revealed objects. This separates target-revelation failures from historical state-recovery errors. We collect real-world human interactions and reconstruct them in simulation, yielding 1,947 evaluation instances across 53 task categories supporting Text Control, Direct Action, and Visual Signals. Evaluation across 15 VWM settings reveals failures in both interaction execution and state recovery, with the highest Memory Score below 55 points.",
-      "authors": [
-        "Meihao Fan",
-        "Yuanlong Larry Di",
-        "Hongyang Cheng",
-        "Sicheng Hu",
-        "Weimin Ouyang",
-        "YuTong Chen",
-        "Hao Jiang",
-        "Gyeryung Oh",
-        "Yijie Xu",
-        "Peterson Co",
-        "Shaolei Zhang",
-        "Yuan Zhang",
-        "Shiji Zhou",
-        "Fangyuan Zhao",
-        "Rui Ma",
-        "Ju Fan",
-        "Zhongxia Zhao",
-        "Huajie Tan",
-        "Shanghang Zhang"
-      ],
-      "url": "http://arxiv.org/abs/2612.28941v1",
-      "categories": [
-        "cs.CV"
-      ],
-      "comment": "",
-      "score": 67,
-      "priority": "skim",
-      "summary_cn": "Video world models (VWMs) must remember how past interactions changed the world to simulate its subsequent evolution.",
-      "contribution_cn": "We introduce LotusTea-Bench, a benchmark for this capability in action-conditioned VWMs across action interfaces and embodiments.",
-      "relevance_cn": "匹配研究线：world model；关键词：world model, video world model, action-conditioned, simulation",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2612.29191",
-      "date": "2026-12-17",
-      "topics": [
-        "World Models"
-      ],
-      "title": "DualWM: Feature-Space Planning and Video Generation from a Single Diffusion Network",
-      "abstract": "Feature-space world models predict image features that a planner can compare with a goal image, but they do not generate video. Video diffusion world models generate video, but need tens of denoising steps per prediction, too many for a planner that compares thousands of candidates. We show that one network can be both a feature-space world model, for planning, and a video world model, for generation. First, we introduce DualWM, a video diffusion world model that also predicts the features of a vision foundation model (DINOv2) in its first denoising step, from the past frames and the candidate actions alone. These features capture the content and layout of the scene rather than its exact appearance, so a planner can compare the prediction directly with the goal image after a single denoising step, without generating the video. Second, we show that DualWM plans more accurately than three feature-space world models. On held-out DROID episodes, it reduces the error of the planned motion from 4.3 cm for the best of them to 2.6 cm, and it reaches the goal more often in closed loop, both in simulation and on a real robot. Third, we show that the network also generates better video than the same model trained for video alone, most clearly on the wrist camera, by feeding the predicted features back during generation.",
-      "authors": [
-        "Jai Bardhan",
-        "Elizaveta Isianova",
-        "Josef Sivic",
-        "Vladimir Petrik"
-      ],
-      "url": "http://arxiv.org/abs/2612.29191v1",
-      "categories": [
-        "cs.RO",
-        "cs.CV",
-        "cs.LG"
-      ],
-      "comment": "42 pages (11 main + 31 supplementary), 13 figures, 44 tables. Project page: https://jaibardhan.com/dualwm/",
-      "score": 65,
-      "priority": "skim",
-      "summary_cn": "Feature-space world models predict image features that a planner can compare with a goal image, but they do not generate video.",
-      "contribution_cn": "First, we introduce DualWM, a video diffusion world model that also predicts the features of a vision foundation model (DINOv2) in its first denoising step, from the past frames and the candidate actions alone.",
-      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video world model, simulation, video generation, video diffusion",
+      "summary_cn": "World models predict how an environment evolves under different actions, enabling planning, policy learning, and evaluation in simulation.",
+      "contribution_cn": "We present CueKernel, a persistent GPU megakernel that plans the whole denoising pass ahead of time.",
+      "relevance_cn": "匹配研究线：world model, streaming video；关键词：world model, video world model, action-conditioned, interactive, closed-loop, simulation",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     },
@@ -262,69 +235,61 @@
       "assessment_source": "heuristic"
     },
     {
-      "id": "2612.29367",
-      "date": "2026-12-17",
+      "id": "2612.31390",
+      "date": "2026-12-18",
       "topics": [
-        "World Models"
+        "Autoregressive and Streaming Video"
       ],
-      "title": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies",
-      "abstract": "World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation. However, current world models are predominantly trained on safe driving clips and are therefore biased towards generating nominally safe future rollouts, even when the observed driving history indicates unsafe behavior in safety-critical scenarios. To address this, we present DangerWorld, a controllable safety-critical world model that can generate safe and unsafe driving futures conditioned on visual history, ego meta-action, and a desired safety label. Specifically, we first adapt a pretrained world model to a limited collection of real unsafe videos and use it to generate hazardous continuations from nominal driving histories, expanding the available safety-critical training data. We then combine the simulated unsafe videos with real safe videos to train the final model for controllable generation of safe and unsafe futures. Beyond simulating hazardous scenarios, DangerWorld provides a framework for evaluating and improving the safety of driving policies. Using our generated safety-critical driving videos, we curate an open-loop safety benchmark for evaluating the safety of driving policies, and derive a safety-critical training set with ego vehicle's recovery trajectories for policy fine-tuning. Comprehensive experiments demonstrate that fine-tuning on our curated safety-critical data substantially improves the safety of existing driving policies across both open-loop and closed-loop evaluation benchmarks, including a nearly 80% reduction in unsafe driving behaviors. Our project website is available at https://zsh2000.github.io/dangerworld/.",
+      "title": "WorldZero: Mastering Camera Control from Its Own Dreams",
+      "abstract": "Accurate camera control is difficult in autoregressive video world models because small motion errors can accumulate across generated blocks. Supervised correction requires videos paired with reliable camera poses. We present WorldZero, which constructs supervision for post-training from the model's own rollouts. In each round, we estimate camera motion and depth, then reproject generated frames to target poses and supervise the regions supported by the warp. Our curriculum with two stages first uses corrected histories and absolute pose targets to reduce the initial rotation deficit. When an update fails to improve camera control, the next stage learns from recorded rollout histories and defines targets relative to the poses already reached. Color matching and a frequency-based detail constraint support visual quality during training. Across 60 held-out prompts, mean rotation error on the 44 prompts with rotation falls from $11.99^\\circ$ to $4.13^\\circ$, and return orientation error on the 52 prompts with a return leg falls from $12.73^\\circ$ to $4.78^\\circ$. WorldZero significantly outperforms the six evaluated baselines using the same backbone and records the lowest mean rotation and return orientation errors among evaluated models without 3D reconstruction at inference. It preserves imaging quality and keeps the base model's inference and runtime.",
       "authors": [
-        "Shuhong Zheng",
-        "Sushant Veer",
-        "Thomas Tian",
-        "Han Qi",
-        "Yulong Cao",
-        "Chaowei Xiao",
-        "Yan Wang",
-        "Igor Gilitschenski",
-        "Boris Ivanovic",
-        "Marco Pavone",
-        "Xinshuo Weng"
+        "Pinze Ren",
+        "Linghao Meng",
+        "Junyuan Mao",
+        "Moayad Aloqaily",
+        "Feng He",
+        "Qiankun Li"
       ],
-      "url": "http://arxiv.org/abs/2612.29367v1",
+      "url": "http://arxiv.org/abs/2612.31390v1",
       "categories": [
-        "cs.RO",
-        "cs.AI",
-        "cs.CV",
-        "cs.LG"
+        "cs.CV"
       ],
-      "comment": "32 pages, 17 figures, Project Page: https://zsh2000.github.io/dangerworld/",
-      "score": 65,
+      "comment": "14 pages, 10 figures, 4 tables",
+      "score": 58,
       "priority": "skim",
-      "summary_cn": "World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation.",
-      "contribution_cn": "To address this, we present DangerWorld, a controllable safety-critical world model that can generate safe and unsafe driving futures conditioned on visual history, ego meta-action, and a desired safety label.",
-      "relevance_cn": "匹配研究线：world model；关键词：world model, closed-loop, driving",
+      "summary_cn": "Accurate camera control is difficult in autoregressive video world models because small motion errors can accumulate across generated blocks.",
+      "contribution_cn": "We present WorldZero, which constructs supervision for post-training from the model's own rollouts.",
+      "relevance_cn": "匹配研究线：world model, streaming video；关键词：world model, video world model, autoregressive",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     },
     {
-      "id": "2612.29444",
-      "date": "2026-12-17",
+      "id": "2612.31059",
+      "date": "2026-12-18",
       "topics": [
         "World Models"
       ],
-      "title": "Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring",
-      "abstract": "Video world models require many expensive neural evaluations along their sampling trajectories. Caching skips some of them, but each approximate output alters the subsequent trajectory, and its error is unobservable precisely when the evaluation is skipped. We introduce the Defect-Adaptive Reanchoring Controller (DARC), a training-free method that uses every fresh evaluation twice: as an anchor for predicting complete model outputs, and as feedback on the forecast it replaces. DARC predicts outputs from recent anchors using latent-state and timestep geometry, calibrates this predictor from pre-call forecast errors, and reanchors once accumulated exposure indicates that further prediction is unreliable. It adds no neural evaluation on skipped steps and leaves the native schedule and solver unchanged. Its routing signal tracks the reuse error more closely than those of prior caches (Spearman $ρ{=}0.95$ against each method's own error, versus at most $0.50$, and $0.61$ against a common error, versus at most $0.36$). Across four world-model families and seven benchmarks, DARC is faster and more energy-efficient than prior caches on every family, reaching 2.4-3.0$\\times$ end-to-end speedup with 59-70\\% lower energy on the edge-class Jetson AGX Thor and up to 3.8$\\times$ across five GPU platforms, with near-reference quality. When all caches are tuned to the same speed, DARC stays closest to the unaccelerated model on all seven benchmarks.",
+      "title": "ExecWorld: Sim-Ready World Modeling from Embodied Videos via Task-Execution Feedback",
+      "abstract": "Multimodal LLM agents offer a promising paradigm for building simulation-ready worlds from embodied manipulation videos via code synthesis. However, existing agents rely primarily on visual checks, ungrounded self-assessments, or coarse execution signals, making it difficult to validate coupled modeling assumptions and pinpoint error sources. We present ExecWorld, an agentic framework that closes the refinement loop through an iterative execute-feedback-refine cycle. By running both demonstrated and probing manipulation tasks in simulation, ExecWorld extracts structured and quantified feedback across visual consistency, physical validity, and task constraints. This multi-level evidence identifies failure causes and guides targeted revisions to both the world representation and its associated policies. Extensive experiments on the Video2World benchmark demonstrate that ExecWorld achieves a state-of-the-art V2WScore of 68.14 and outperforms existing automated agentic baselines, with substantial gains in physical validity and complex manipulation success.",
       "authors": [
-        "Umair Nawaz",
-        "Ufaq Khan",
-        "Abdelrahman M. Shaker",
-        "Muhammad Haris Khan",
-        "Salman Khan",
-        "Fahad Shahbaz Khan"
+        "Zikai Wang",
+        "Zhilu Zhang",
+        "Zhixiong Ma",
+        "Hongzhi Zhang",
+        "Hui Li",
+        "Wangmeng Zuo"
       ],
-      "url": "http://arxiv.org/abs/2612.29444v1",
+      "url": "http://arxiv.org/abs/2612.31059v1",
       "categories": [
-        "cs.CV",
+        "cs.RO",
         "cs.AI"
       ],
-      "comment": "Accepted at ICLR 2027",
-      "score": 61,
+      "comment": "18 pages, 9 figures. Project: https://execworld.github.io/",
+      "score": 58,
       "priority": "skim",
-      "summary_cn": "Video world models require many expensive neural evaluations along their sampling trajectories.",
-      "contribution_cn": "We introduce the Defect-Adaptive Reanchoring Controller (DARC), a training-free method that uses every fresh evaluation twice: as an anchor for predicting complete model outputs, and as feedback on the forecast it replaces.",
-      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, video world model, cache, efficient",
+      "summary_cn": "Multimodal LLM agents offer a promising paradigm for building simulation-ready worlds from embodied manipulation videos via code synthesis.",
+      "contribution_cn": "We present ExecWorld, an agentic framework that closes the refinement loop through an iterative execute-feedback-refine cycle.",
+      "relevance_cn": "匹配研究线：world model；关键词：world model, simulation, embodied",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     }
