@@ -17,6 +17,11 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-22**|**Camsistency: Consistent Multi-Trajectory Video Re-Rendering via Training-Free Attention Routing**|Gal Fiebelman et.al.|[2612.37715](http://arxiv.org/abs/2612.37715)|null|
+|**2026-12-22**|**Ego4Wrist: What the Wrist Sees from Egocentric Videos**|Tomoya Kaichi et.al.|[2612.37306](http://arxiv.org/abs/2612.37306)|null|
+|**2026-12-22**|**World Before Pixels: Agentic Physical Simulation for Text-to-Video Synthesis**|Ziyi Liu et.al.|[2612.37228](http://arxiv.org/abs/2612.37228)|null|
+|**2026-12-22**|**Mira-Action: Canonical Visual Action Maps for Robotic World Models**|Zeyuan He et.al.|[2612.36781](http://arxiv.org/abs/2612.36781)|null|
+|**2026-12-22**|**VicoBenchmark: a routing benchmark for commercial video generation, built on large-scale real production tasks**|Deng Weijian et.al.|[2612.36772](http://arxiv.org/abs/2612.36772)|null|
 |**2026-12-22**|**SAX: Advancing Video Diffusion Models for Sequential Action Execution**|Haoyu Wang et.al.|[2612.36432](http://arxiv.org/abs/2612.36432)|null|
 |**2026-12-22**|**Does One Prompt Represent a Physical Scenario? Physics Evaluation through Prompt Sets**|Jun Dai et.al.|[2612.36424](http://arxiv.org/abs/2612.36424)|null|
 |**2026-12-22**|**Swivel: Learning Rotation-Aware Video Motion Control from Real-World Videos**|Ziyu Chen et.al.|[2612.36404](http://arxiv.org/abs/2612.36404)|null|
@@ -1800,6 +1805,25 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-22**|**EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied Representations**|Kyungwon Cho et.al.|[2612.37754](http://arxiv.org/abs/2612.37754)|null|
+|**2026-12-22**|**Ordered Action Transport for Generative Robot Policies**|Guanting Ye et.al.|[2612.37738](http://arxiv.org/abs/2612.37738)|null|
+|**2026-12-22**|**Out of View, Still in Motion: Dynamic Entity Re-entry in Video World Models**|Yansong Zhu et.al.|[2612.37707](http://arxiv.org/abs/2612.37707)|null|
+|**2026-12-22**|**VoxWM: A Self-Evolving Voxel World Model**|Xingjian Tian et.al.|[2612.37697](http://arxiv.org/abs/2612.37697)|null|
+|**2026-12-22**|**Keep-In-Touch (KIT): Preserving Task-Critical Contact in Humanoid Loco-Manipulation Using Generated Human Video**|Hojune Kim et.al.|[2612.37691](http://arxiv.org/abs/2612.37691)|null|
+|**2026-12-22**|**PipeKV: Low-Latency Inference for Flow-Matching Robot Policies via Progressive KV Refresh**|Di Wu et.al.|[2612.37657](http://arxiv.org/abs/2612.37657)|null|
+|**2026-12-22**|**RAP: Resolution-Aware World-Model Planning via Error-Guided Early Stopping**|Bo Yan et.al.|[2612.37619](http://arxiv.org/abs/2612.37619)|null|
+|**2026-12-22**|**Decouple to Plan, Recouple to Control: Long Horizon Goal Reaching using a World Model**|Ciem Cornelissen et.al.|[2612.37544](http://arxiv.org/abs/2612.37544)|null|
+|**2026-12-22**|**When World Models Stall: Execution-Conditioned Planning in Latent Space**|Chen Lin et.al.|[2612.37206](http://arxiv.org/abs/2612.37206)|null|
+|**2026-12-22**|**RGBMimic: Direct Humanoid Control from Monocular RGB Video**|Zejian Kang et.al.|[2612.37182](http://arxiv.org/abs/2612.37182)|null|
+|**2026-12-22**|**Parallelizing Flows for One-Pass Action Generation**|Kangye Ji et.al.|[2612.37079](http://arxiv.org/abs/2612.37079)|null|
+|**2026-12-22**|**JEPA Dots 2: Toward General Physical Intelligence**|Xianhao Pan et.al.|[2612.36972](http://arxiv.org/abs/2612.36972)|null|
+|**2026-12-22**|**CoRe-WAM: Condition-Aligned Distillation and Recurrent Action Refinement for Efficient World-Action Models**|Feiyang Fu et.al.|[2612.36925](http://arxiv.org/abs/2612.36925)|null|
+|**2026-12-22**|**WhereMoves: Informative and Efficient Point Trajectory WAMs by Anticipating Where Motion Will Occur**|Om Khangaonkar et.al.|[2612.36837](http://arxiv.org/abs/2612.36837)|null|
+|**2026-12-22**|**World Representation Policy: Predictive World Modeling for Scalable Robot Learning Beyond Visual Reconstruction**|Nan Sun et.al.|[2612.36783](http://arxiv.org/abs/2612.36783)|null|
+|**2026-12-22**|**Mira-Action: Canonical Visual Action Maps for Robotic World Models**|Zeyuan He et.al.|[2612.36781](http://arxiv.org/abs/2612.36781)|null|
+|**2026-12-22**|**Certified Directional Re-Screening for Real-Time Planning With Learned World Models**|Gen Zhang et.al.|[2612.36767](http://arxiv.org/abs/2612.36767)|null|
+|**2026-12-22**|**Learning a Spatial Memory Codec for Video World Models**|Maksym Aslianskyi et.al.|[2612.36761](http://arxiv.org/abs/2612.36761)|null|
+|**2026-12-22**|**HA-WAM: Hierarchical and Asymmetric Representation Supervision for V-JEPA World-Action Models**|Xian Wu et.al.|[2612.36753](http://arxiv.org/abs/2612.36753)|null|
 |**2026-12-22**|**Not All Rollouts Teach: Contrast and Consensus in Online RL for Video World Models**|Ziyi Zhou et.al.|[2612.36557](http://arxiv.org/abs/2612.36557)|null|
 |**2026-12-22**|**State-Readout Decoupling for Latent World Models**|Xianxin Lai et.al.|[2612.36436](http://arxiv.org/abs/2612.36436)|null|
 |**2026-12-22**|**Does One Prompt Represent a Physical Scenario? Physics Evaluation through Prompt Sets**|Jun Dai et.al.|[2612.36424](http://arxiv.org/abs/2612.36424)|null|
@@ -3713,6 +3737,7 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-22**|**POT-RAG: Patch-Level Optimal Transport for Retrieval-Augmented Long Video Generation**|Zhizun Zeng et.al.|[2612.37429](http://arxiv.org/abs/2612.37429)|null|
 |**2026-12-22**|**VoxelMem: video generation with 4D voxel control and memory**|Zhiyuan Zhang et.al.|[2612.36479](http://arxiv.org/abs/2612.36479)|null|
 |**2026-12-21**|**Fewer Tokens, Fewer Layers: Efficient Vision Token Pruning and On-Policy Distillation to Accelerate VLMs**|Shuai Wang et.al.|[2612.34850](http://arxiv.org/abs/2612.34850)|null|
 |**2026-12-21**|**CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation**|Yongwei Chen et.al.|[2612.34071](http://arxiv.org/abs/2612.34071)|null|
