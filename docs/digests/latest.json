@@ -1,35 +1,7 @@
 {
-  "generated_at": "2026-12-22T18:22:33+00:00",
+  "generated_at": "2026-12-23T03:43:38+00:00",
   "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
   "papers": [
-    {
-      "id": "2612.31674",
-      "date": "2026-12-18",
-      "topics": [
-        "World Models",
-        "Autoregressive and Streaming Video"
-      ],
-      "title": "Learning Action-Conditioned World Model through Point Trajectory Forecasting",
-      "abstract": "Predicting how the dynamic world evolves in response to robotic actions is fundamental to policy learning and evaluation. In particular, accurate wrist-view prediction is essential for fine-gained manipulation. While recent video world models have explored joint prediction of external and wrist views, maintaining their geometric and temporal consistency remains challenging, as wrist-mounted cameras undergo continuous viewpoint changes during robotic manipulation, unlike fixed external cameras. Consequently, existing approaches often suffer from cross-view inconsistency, geometric drift, and blurry wrist-view predictions. To address these challenges, we propose an action-conditioned multi-view world model that jointly predicts future visual observations and 3D trajectories, explicitly modeling persistent 3D structure to enable geometrically and temporally consistent future state prediction. Specifically, we introduce a Mixture-of-Transformers (MoT) architecture that facilitates feature sharing and mutual information exchange between visual latent and 3D trajectory prediction. Furthermore, we integrate in-flight inference with diffusion forcing to enable efficient long-horizon autoregressive generation. Extensive experiments on the DROID dataset and our in-lab-collected dual-arm robotic manipulation dataset demonstrate that the proposed framework outperforms state-of-the-art world models by approximately 2.2 dB in PSNR and reduces 3D error by 38.9\\%, highlighting its effectiveness in generating high-fidelity and geometrically consistent future observations.",
-      "authors": [
-        "Yuanbin Man",
-        "Miao Yin"
-      ],
-      "url": "http://arxiv.org/abs/2612.31674v1",
-      "categories": [
-        "cs.AI"
-      ],
-      "comment": "",
-      "score": 81,
-      "priority": "must-read",
-      "summary_cn": "论文提出一种面向机器人操作的动作条件多视角世界模型，重点解决固定外部相机与持续运动的腕部相机之间的跨视角几何和时间不一致问题。模型以预训练视频扩散Transformer为骨干，采用交替的视角内时间注意力和同帧跨视角空间注意力，并通过机器人动作、共享机器人坐标系中的逐像素相机射线以及持久参考帧进行条件控制。其核心是MoT结构：独立的三维点轨迹流与视频流双向交互，并利用由二维跟踪和立体深度构建的三维轨迹进行训练监督。推理时，模型使用持久记忆、FIFO短期缓存和飞行中去噪，以固定内存成本进行长时域自回归生成。在DROID测试中，模型取得24.94 dB PSNR、0.845 SSIM和0.66 cm三维误差，整体优于Ctrl-World和Uranus；消融实验显示轨迹流改善动态腕部视角下的物体定位。论文还将模型用于闭环生成合成轨迹，辅助VLA策略训练，使四项真实抓取任务的平均成功率从25.5%提高到60.4%。",
-      "contribution_cn": "1. 提出联合视频与三维点轨迹预测的动作条件多视角世界模型，通过MoT架构实现视频流和轨迹流的双向信息交互，为视频生成提供显式几何约束。2. 提出几何感知的多条件建模方式，将机器人动作、共享机器人基坐标系中的逐像素Plücker相机射线以及多视角持久参考帧结合起来，以处理腕部相机运动和跨视角一致性。3. 提出因式分解的视角—时间注意力，将全局注意力复杂度从O((VTL)^2)降低为O(V(TL)^2+T(VL)^2)。4. 将扩散强制与飞行中去噪、多时间尺度记忆和固定大小缓存结合，实现具有有界内存和恒定每块成本的长时域自回归生成。5. 在DROID及实验室双臂数据上验证方法有效性，并展示其可通过合成轨迹改进真实机器人操作策略。",
-      "relevance_cn": "论文与研究重点高度相关。它是一个动作条件视频世界模型，联合预测机器人动作后的多视角视觉状态和三维运动，直接面向机器人策略学习、评估及闭环模拟。其显式三维点轨迹建模适合描述动态场景结构和跨视角几何关系；相机射线条件使模型能够处理腕部相机随末端执行器变化的视角；飞行中推理、扩散强制、滑动缓存和持久参考帧则对应因果、自回归、流式及长视频生成，并通过缓存复用降低长时域滚动成本。论文还在世界模型内部根据策略动作生成观测并迭代策略，实现了闭环合成数据生成。",
-      "limitations_cn": "论文明确显示，在腕部相机快速移动到初始视野不可见的区域时，模型可能生成近乎无纹理的图像，说明对大幅视角变化和新区域内容的预测仍不可靠。DROID数据中的可靠逐像素相机标定并不始终可用，而相机射线条件依赖每个回合的标定信息。三维轨迹监督依赖离线二维点跟踪、立体深度和立体相机记录，因此相关标注和硬件条件可能限制适用范围。模型在腕部视角上的LPIPS和长时域几何指标并非始终优于基线，且增加去噪步数存在感知质量与PSNR之间的权衡。实验中的10.4秒生成在单张H100 GPU上约需75秒，尚未达到实时生成。策略改进实验规模较小，合成轨迹经过筛选并使用人工辅助评估，作者也将其描述为初步结果。论文未明确说明更长时间跨度、不同机器人平台或更复杂任务上的泛化能力。",
-      "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "预测动态世界如何响应机器人动作是策略学习与评估的基础。特别是，准确预测腕部视角对于精细操作至关重要。近期视频世界模型已经探索联合预测外部视角和腕部视角，但由于腕部相机在机器人操作过程中会持续改变视角，而外部相机通常是固定的，因此维持两者之间的几何一致性和时间一致性仍然具有挑战性。 consequently，现有方法常出现跨视角不一致、几何漂移以及腕部视角预测模糊等问题。为应对这些挑战，我们提出一种动作条件多视角世界模型，联合预测未来视觉观测和三维轨迹，并显式建模持久的三维结构，以实现几何一致且时间一致的未来状态预测。具体而言，我们引入混合Transformer（Mixture-of-Transformers，MoT）架构，促进视觉潜变量预测与三维轨迹预测之间的特征共享和互信息交换。此外，我们将飞行中推理与扩散强制相结合，以实现高效的长时域自回归生成。在DROID数据集和我们在实验室采集的双臂机器人操作数据集上的大量实验表明，该框架相比最先进的世界模型在PSNR上提升约2.2 dB，并将三维误差降低38.9%，证明了其生成高保真且几何一致的未来观测的有效性。",
-      "note_path": "2026-12-22/2612.31674-learning-action-conditioned-world-model-through.md"
-    },
     {
       "id": "2612.35525",
       "date": "2026-12-21",
@@ -57,13 +29,13 @@
       "comment": "Project page at https://felixyuan-yf.github.io/TRACER/ | GitHub code at https://github.com/FelixYuan-YF/TRACER | Hugging Face checkpoints at https://huggingface.co/FelixYuan-YF/TRACER",
       "score": 79,
       "priority": "must-read",
-      "summary_cn": "论文研究量化因果视频世界模型在长时域生成中的误差累积问题。作者发现，K/V 投影在构建 KV 缓存和当前视频块去噪两个阶段都会影响后续生成；量化误差会被历史缓存反复读取，并随连续 rollout 逐步放大。TRACER 通过解析未来因果注意力输出对各个缓存通道的敏感度，识别对下游生成最重要的误差方向，再结合输入统计量进行加权低秩校正。校准过程在量化模型自身生成的轨迹上迭代进行，以适应校正后历史上下文分布的变化；推理时只增加静态低秩分支，不改变基础量化器或缓存精度。实验覆盖 HY-World 1.5、LingBot-World 2.0、Matrix-Game 2.0 等模型，以及 GPTQ、TurboBoA、SVDQuant 和 DVD-Quant 等量化方法。结果显示，TRACER 尤其能改善长视频末段的图像质量、主体一致性和背景一致性，同时保持较低的额外开销；在 W4A8 下，相比 BF16，端到端延迟最高降低 30.68%，峰值内存最高降低 58.98%。",
-      "contribution_cn": "1. 定位量化因果世界模型中 K/V 投影在 KV 缓存构建和视频块去噪阶段造成的长时域质量退化，并提出因果注意力敏感度来衡量不同缓存通道对未来生成的影响。\n2. 提出 TRACER 后量化 K/V 校准框架：在量化模型自身生成的 rollout 上拟合全精度投影残差，利用正则化的通道敏感度和输入统计量，通过闭式加权低秩 SVD 压缩误差校正。\n3. 采用多轮轨迹重新采集，使校准适应校正后历史上下文的分布变化；该方法无需梯度反传，不改变基础量化器和 KV 缓存存储精度。\n4. 在四个因果世界模型和四种量化器上验证了方法的有效性。W3A8 下平均提升图像质量 2.43 分，最高提升 5.39 分；W4A8 下在保持不超过 2.95% 延迟和 0.05 GiB 额外内存开销的同时，显著降低相对 BF16 的推理成本。",
-      "relevance_cn": "论文与研究重点高度相关。它直接面向动作和相机控制下的因果视频世界模型，解决自回归、流式、长视频生成中 KV 缓存历史上下文导致的误差传播和质量漂移问题。其核心方法利用因果注意力敏感度分配有限的低秩补偿容量，属于面向实时生成的量化误差校正、缓存复用优化和稀疏化误差分配。TRACER 保持因果推理结构和全历史 KV 缓存，在低比特 W4A8/W3A8 部署中降低内存与延迟，因此对交互式闭环仿真、实时世界模型和长时域视频生成具有直接应用价值。论文还报告了导航和视觉合理性指标，说明 K/V 表征修复不仅改善图像质量，也有助于保持动作控制和世界建模能力。",
-      "limitations_cn": "论文明确的局限性较少。校准需要离线收集量化模型自身生成的轨迹，并使用 16 条校准轨迹、额外的多轮回忆和低秩参数，因此会带来校准计算成本；方法还依赖预设的敏感度混合系数、裁剪策略、低秩秩数和校准轨迹覆盖度。论文的敏感度分析基于固定查询的一阶局部近似，未证明其能够充分刻画所有非线性、跨步误差传播。实验主要覆盖四个因果世界模型和四种量化器，视频时长、分辨率、硬件和运行时配置也有限，能否推广到更长时域、更高分辨率或其他架构尚未充分验证。论文未明确说明在极端动作分布、未覆盖的环境或更低比特量化下的稳定性，也未明确说明校准成本与模型规模之间的扩展规律。",
+      "summary_cn": "论文研究低比特量化导致的因果世界模型长时段视频生成退化问题。作者发现，误差的关键来源不是仅发生在当前块的投影，而是量化后的 K/V 在写入 KV 缓存后被未来块反复读取，并在连续 rollout 中累积放大。TRACER 通过解析因果注意力输出对缓存通道的敏感度，识别对未来生成最重要的 K/V 误差方向，再结合量化轨迹上的全精度目标、输入统计量和闭式加权低秩分解，学习轻量的 K/V 校正分支。校正不改变基础量化器、缓存存储精度或在线因果推理流程。实验覆盖 HY-World 1.5、LingBot-World 2.0、Matrix-Game 2.0 等模型及 GPTQ、TurboBoA、SVDQuant、DVD-Quant 等量化方法，在 W3A8 和 W4A8 下普遍改善整体及视频末段画质、主体和背景一致性，并在几乎不增加推理开销的情况下保留量化带来的内存和速度优势。",
+      "contribution_cn": "1. 定位了量化因果世界模型中 K/V 投影在 KV 缓存构建和当前视频块去噪两个阶段造成的跨块误差传播问题。2. 提出因果注意力敏感度指标，通过分析未来注意力输出对历史 K/V 通道扰动的响应，为误差补偿分配优先级。3. 提出 TRACER 后量化校准框架：在自行生成的量化 rollout 上拟合全精度 K/V 目标，并使用正则化敏感度加权和输入统计量，将稠密残差以闭式方法压缩为低秩校正。4. 通过多模型、多量化器实验验证了方法的泛化性；在 W3A8 下平均提升成像质量 2.43 分，最高提升 5.39 分，并显著改善长视频末段质量。5. 在保持基础量化器和缓存精度不变的情况下，实现较低的额外开销；W4A8 相比 BF16 的峰值内存最多降低 58.98%，端到端延迟最多降低 30.68%。",
+      "relevance_cn": "与研究重点高度相关。论文直接面向动作和相机控制的因果视频世界模型，解决连续、长视频生成中的历史上下文误差累积和闭环 rollout 稳定性问题。其核心对象是自回归/因果生成中的 KV cache，涉及跨视频块的流式历史复用；其方法通过缓存通道敏感度和低秩补偿提升长时段视觉一致性与视觉合理性。论文还直接关注实时生成和部署效率，利用 W3A8/W4A8 量化降低 DiT 的内存与延迟，并保持在线推理严格因果、无需全精度模型。它不主要提出新的生成架构或蒸馏方法，而是为量化后的动作条件世界模型提供误差校准和缓存复用优化。",
+      "limitations_cn": "论文的评估主要覆盖四个因果世界模型、四种量化器以及有限的视频时长和分辨率，实验范围不能代表所有视频生成架构或更长时间尺度的 rollout。校准依赖离线采集的自生成量化轨迹，实验默认使用 16 条校准轨迹、固定低秩容量和若干超参数，校准成本及其对数据分布变化的敏感性仍需进一步研究。因果注意力敏感度基于固定查询下的一阶局部影响进行近似，未必能完整描述长时间、多步误差的非线性传播。方法主要校准 K/V 投影，注意力和 VAE 等未量化组件会稀释整体端到端加速收益。论文还指出导航和视觉合理性并非校准的显式优化目标，因此这些行为指标的提升并不稳定；对于论文未涉及的其他限制，论文未明确说明。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "因果世界模型支持在相机和动作控制下进行交互式视频生成，但其扩散Transformer（DiT）骨干网络带来了高昂的内存占用和严格的延迟瓶颈。尽管权重-激活量化能够有效降低双向视频扩散模型的这两项成本，但将其直接应用于因果世界模型会导致长时域 rollout 中严重的视觉质量下降。我们将这种时间漂移追溯到因果上下文传播：键/值（K/V）投影将每个视频块写入 KV 缓存一次，随后续视频块在多次去噪步骤中反复查询这些缓存；与此同时，连续的潜变量 rollout 会使误差逐步向前累积。标准量化器和统一的低秩补偿依赖局部的、与视频块无关的重建目标，忽视了这种跨块传播结构，对所有通道进行同等重建。为此，我们提出 TRACER（Temporal Response-Aware Calibration for Error Reduction，面向误差降低的时间响应感知校准），一种由因果注意力敏感度引导的后量化 K/V 校准方法。具体而言，TRACER 量化未来视频块的注意力输出对缓存中各通道扰动的响应强度，并利用该敏感度将有限的低秩预算分配给影响最大的误差方向。在因果注意力敏感度的引导下，低秩校正分支通过双遍回忆机制，在模型自身生成的量化轨迹上，以全精度目标为参照进行闭式校准。在四个世界模型和四种量化器上的实验表明，TRACER 能够持续提升视觉质量和视觉合理性。在 W4A8 设置下，相比 BF16，TRACER 可将端到端延迟最多降低 30.7%，将峰值内存最多降低 59.0%。",
-      "note_path": "2026-12-22/2612.35525-tracer-temporal-response-aware-calibration-for-e.md"
+      "abstract_cn": "因果世界模型支持在相机和动作控制下进行交互式视频生成，但其扩散Transformer（DiT）骨干网络带来了高昂的内存占用和严格的延迟瓶颈。尽管权重-激活量化能够有效降低双向视频扩散模型的这两项成本，但直接将其应用于因果世界模型会导致长时间跨度 rollout 中严重的视觉退化。我们将这种时间漂移追溯到因果上下文传播：键/值（K/V）投影将每个视频块写入 KV 缓存一次，随后续视频块在多个去噪步骤中反复查询这些缓存；与此同时，连续的潜变量 rollout 会使误差逐步向前累积。标准量化器和均匀低秩补偿依赖局部、与视频块独立的重建目标，忽视了这种跨块传播结构，对所有通道进行同等重建。为此，我们提出 TRACER（Temporal Response-Aware Calibration for Error Reduction，面向误差削减的时间响应感知校准），一种由因果注意力敏感度引导的后量化 K/V 校准方法。具体而言，TRACER 量化未来视频块的注意力输出对缓存中各通道扰动的响应强度，并利用该敏感度将有限的低秩预算分配给影响最大的误差方向。在因果注意力敏感度的指导下，低秩校正分支通过双遍回溯，在模型自行生成的量化轨迹上针对全精度目标进行闭式校准。在四个世界模型和四种量化器上的实验表明，TRACER 能够持续提升视觉质量和视觉合理性。在 W4A8 设置下，相比 BF16，TRACER 将端到端延迟最多降低 30.7%，并将峰值内存降低 59.0%。",
+      "note_path": "2026-12-23/2612.35525-tracer-temporal-response-aware-calibration-for-e.md"
     },
     {
       "id": "2612.35449",
@@ -120,37 +92,6 @@
       "assessment_source": "heuristic"
     },
     {
-      "id": "2612.32619",
-      "date": "2026-12-19",
-      "topics": [
-        "World Models"
-      ],
-      "title": "SlotWorld: A Fast Object-Centric World Model for Robot Learning",
-      "abstract": "World models let robots plan and learn policies without costly trials on real hardware. Existing world models typically learn dynamics on top of a frozen visual representation that was never trained to be predictable, and are either too slow for policy learning or inaccurate over long horizons. We present SlotWorld, a world model that represents every frame with a few object slots and learns them jointly with their action-conditioned dynamics, predicting hundreds of steps from a single frame. This small object-centric state makes its rollouts up to two orders of magnitude faster than prior world models, fast enough to run as a real-time interactive simulator on a consumer GPU. SlotWorld predicts long rollouts of real bimanual manipulation and dynamics more accurately than prior world models, and makes reinforcement learning in imagination practical. An air-hockey policy trained inside SlotWorld in 29s beats one trained for over 15 hours inside a state-of-the-art video world model. SlotWorld also supports planning and behavior cloning, and renders 3-D scenes better than a recent 3-D world model.",
-      "authors": [
-        "Liangguang Zhou",
-        "Charles Cheng Ji",
-        "Tianxing Zhou",
-        "Lerrel Pinto",
-        "Nicklas Hansen",
-        "Irmak Guzey"
-      ],
-      "url": "http://arxiv.org/abs/2612.32619v1",
-      "categories": [
-        "cs.LG",
-        "cs.CV",
-        "cs.RO"
-      ],
-      "comment": "Project page, code, and videos: https://slotworld.github.io/",
-      "score": 76,
-      "priority": "skim",
-      "summary_cn": "World models let robots plan and learn policies without costly trials on real hardware.",
-      "contribution_cn": "We present SlotWorld, a world model that represents every frame with a few object slots and learns them jointly with their action-conditioned dynamics, predicting hundreds of steps from a single frame.",
-      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, video world model, action-conditioned, interactive, real-time",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
       "id": "2612.32905",
       "date": "2026-12-20",
       "topics": [
@@ -173,12 +114,14 @@
       ],
       "comment": "Accepted at ICLR 2027. Project page: https://mts-bench.github.io/",
       "score": 74,
-      "priority": "skim",
-      "summary_cn": "A generated video can depict the requested action while failing to realize its spatial consequences.",
-      "contribution_cn": "We introduce MTS-Bench (Mind the Space Benchmark), which evaluates this distinction through interventions whose task-supported spatial consequences are not fully narrated in the prompt.",
-      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video world model, temporal consistency, text-to-video, image-to-video",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
+      "priority": "must-read",
+      "summary_cn": "论文提出 MTS-Bench，用于评估视频世界模型在执行动作后是否能产生由初始场景和干预所支持、但未在提示中完整说明的空间变化。基准包含 337 个 I2V/T2V 案例，覆盖场景运动、视角运动和耦合运动，以及不同空间关系、遮挡、轨迹、拓扑和相对运动。作者从初始状态、指令执行、空间后果预测、动态一致性和终点完成度五个维度进行评分，并在 150 个案例上比较了 9 个 I2V 和 8 个 T2V 生成器。结果显示，模型通常更容易呈现可识别的动作，却难以可靠地实现相应空间后果；例如，指令执行得分明显高于后果预测得分。不同模型可能具有相近的总体分数但表现出不同的失败模式。论文还研究了 VLM 评分器与人工判断的一致性，发现校准能够降低误差，但高层次排名一致并不意味着能够有效区分单个视频。",
+      "contribution_cn": "1. 提出一种评估干预诱导空间变化的方法，将提示中明确要求的动作执行与由上下文支持的隐含空间后果分开评估，并分别衡量后果预测、动态一致性和终点完成度。\n2. 构建包含 337 个 I2V/T2V 配对任务的 MTS-Bench，覆盖场景运动、视角运动和耦合运动、两种观察视角、九类场景及六类空间能力，并为每个案例制定具体评分标准。\n3. 在 150 个案例上系统比较视频生成器，揭示动作执行与空间后果实现之间的得分差距，以及总体得分相近模型背后的不同失败模式。\n4. 建立并审查基于 VLM 的评分流程，通过人工评分、维度级选择性校准、未见案例和未见生成器测试，分析自动评估的可靠性与局限。",
+      "relevance_cn": "论文与视频生成和视频世界模型评估高度相关，直接检验生成模型能否根据动作干预更新场景的空间状态，而不仅是生成外观逼真的动作。其 I2V/T2V 设置适用于动作条件生成和闭环模拟中的状态转移评估；场景运动、视角运动和耦合运动覆盖了相对位置、深度、遮挡、轨迹、相机—物体几何关系及拓扑变化等关键能力。基准可用于诊断模型是否真正预测了动作后果、是否保持时间上的身份与几何一致性，以及是否在生成时限内到达目标终态。论文主要关注评测而非提出新的生成架构，因此对自回归、因果、流式生成、实时生成、蒸馏、稀疏注意力或缓存复用的直接技术贡献有限，但其空间后果和动态一致性指标可用于比较这些技术在长时或闭环视频生成中的有效性。",
+      "limitations_cn": "论文明确指出，评估仅使用 337 个案例中的固定 150 个案例进行主要模型比较，另有 187 个案例未纳入主比较。案例来自既有数据集和基准，尽管覆盖多种场景、视角和运动类型，仍不能代表所有现实世界空间演化情形。不同模型使用各自最接近目标时长的原生生成设置，模型间的输出配置并非完全统一。各维度适用案例、评分支持集和校准映射不同，因此维度间分数差异，尤其是 IF 与 SCP 的差异，不应直接解释为逐视频的因果失败比例。VLM 评分器仍存在残余误差，其与人工评分的一致性和视频区分能力有限；校准可以改善数值误差，但无法纠正错误的样本排序。人工最终评分的一致性也并非完美。不同模态的输入表示、有效支持集和校准方式不同，因此不能据此孤立地推断文本条件相对于视觉条件的因果优势。总体分数是五个维度的等权汇总，可能掩盖具体失败模式；模型排名中的小差异也不一定具有统计上的确定性。论文未报告针对自回归、流式、实时生成、蒸馏、稀疏注意力或缓存复用方法的专门实验。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "生成的视频可能呈现了所要求的动作，却未能实现其空间后果。我们提出 MTS-Bench（Mind the Space Benchmark），通过干预进行评估：这些干预所支持的空间后果并未在提示词中被完整描述。该基准包含 337 个精心筛选的案例，分别配有图像到视频（I2V）和文本到视频（T2V）两种形式，覆盖场景运动、视角运动和耦合运动。针对每个案例的评分标准评估初始状态保真度、指令执行、后果预测、时间一致性和终点完成度。我们在固定的 150 个案例子集上评估了 9 个 I2V 生成器和 8 个 T2V 生成器，并使用经过盲法人工评分审查、且按维度进行选择性校准的视觉语言模型（VLM）评分器。得分最高的生成器在 I2V 中的指令遵循得分为 80.2，而空间后果预测得分为 56.2；在 T2V 中，相应得分为 77.2 和 62.4（满分均为 100）。配对的定性示例揭示了只执行动作却未产生必要空间变化的情况，而各维度的表现分布能够区分总体得分相近的生成器。评估器分析还表明，与总体排名高度一致可能同时伴随着较弱的视频区分能力。MTS-Bench 将干预诱导的空间演化确立为视频世界模型中一个明确且可诊断的评估目标。我们在 https://mts-bench.github.io/ 发布了全部代码和结果。",
+      "note_path": "2026-12-23/2612.32905-mind-the-space-benchmarking-spatial-state-evolut.md"
     },
     {
       "id": "2612.34555",
@@ -208,30 +151,30 @@
       "assessment_source": "heuristic"
     },
     {
-      "id": "2612.31771",
-      "date": "2026-12-19",
+      "id": "2611.39940",
+      "date": "2026-12-22",
       "topics": [
-        "World Models",
-        "Autoregressive and Streaming Video"
+        "Efficient Video Diffusion"
       ],
-      "title": "CadenceKV: Efficient Long-Horizon Robotic World Modeling via Predictive KV Cache Offloading",
-      "abstract": "Robotic world models support planning by predicting how a scene will change as a robot acts. A longer attention window lets the model use earlier observations to keep its predictions consistent over time. It also requires a larger key-value (KV) cache. Offloading older KV states to host memory saves GPU memory, but fetching them only after each layer computes its attention query can stall generation. We introduce CadenceKV, a training-free framework for predictive KV offloading in autoregressive video diffusion. Its multi-timescale predictor uses attention scores from the preceding chunk to prefetch relevant history. Within the current chunk, it predicts each layer's query from an earlier activation and the target layer's own conditioning. Existing query-aware selectors can thus identify changes in demand before the target query is available. The model reuses the refined selection across denoising steps, giving a deadline-aware scheduler multiple opportunities to incorporate newly retrieved KV states without blocking generation. On 34 s MiniWorld rollouts from held-out DROID episodes, CadenceKV achieves a 1.90x speedup over long-window inference. In the final 17 s, it improves three-view PSNR against recorded observations by 0.28 dB over the short window. On RoboTwin 2.0, CadenceKV reduces LingBot-VA's peak GPU history KV memory by 64% with similar task success.",
+      "title": "TSD: Few-Step Video Diffusion with Temporal Subspace Distillation",
+      "abstract": "Reliable video generation is central to interactive applications and digital content creation. Although distribution matching distillation (DMD) enables few-step video generation, balancing visual fidelity with coherent motion remains challenging during prolonged training, and temporal variation may even collapse. We present Temporal Subspace Distillation (TSD), a general supervision framework designed to make better use of teacher knowledge during continued training. Our key idea is to decompose video latents into a temporal mean replicated across frames and zero-mean deviations. These components lie in orthogonal subspaces, enabling separate supervision of persistent visual content and temporal variation. Building on this decomposition, we introduce an identity anchor to transfer time-constant content from the teacher and one-sided deviation floors to penalize insufficient temporal variation in the student. We further extract motion saliency from the same teacher predictions to guide where variation is protected without prescribing a specific motion trajectory. Experiments show that TSD improves video quality over baseline methods, producing videos with high visual fidelity and coherent, plausible motion. TSD retains the student architecture and inference procedure and adds no inference cost. Project page: https://ingra14m.github.io/TSD-website/.",
       "authors": [
-        "Yangming Zhang",
-        "Siyi Wu",
-        "Yuanbin Man",
-        "Miao Yin"
+        "Ziyi Yang",
+        "Yi-Hua Huang",
+        "Chirui Chang",
+        "Xiaojuan Qi",
+        "Guandao Yang"
       ],
-      "url": "http://arxiv.org/abs/2612.31771v1",
+      "url": "http://arxiv.org/abs/2611.39940v2",
       "categories": [
-        "cs.RO"
+        "cs.CV"
       ],
-      "comment": "",
-      "score": 73,
+      "comment": "Project Page: https://ingra14m.github.io/TSD-website/",
+      "score": 68,
       "priority": "skim",
-      "summary_cn": "Robotic world models support planning by predicting how a scene will change as a robot acts.",
-      "contribution_cn": "We introduce CadenceKV, a training-free framework for predictive KV offloading in autoregressive video diffusion.",
-      "relevance_cn": "匹配研究线：efficient generation, world model；关键词：world model, autoregressive, cache, kv cache, efficient, video diffusion",
+      "summary_cn": "Reliable video generation is central to interactive applications and digital content creation.",
+      "contribution_cn": "We present Temporal Subspace Distillation (TSD), a general supervision framework designed to make better use of teacher knowledge during continued training.",
+      "relevance_cn": "匹配研究线：efficient generation, video generation；关键词：interactive, few-step, distillation, video generation, video diffusion",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     },
@@ -305,6 +248,35 @@
       "assessment_source": "heuristic"
     },
     {
+      "id": "2612.35621",
+      "date": "2026-12-21",
+      "topics": [
+        "World Models"
+      ],
+      "title": "W$^4$Mem: Relevance, Reliability, and Timing for Long-Horizon Video World Memory",
+      "abstract": "Video world models can generate realistic short sequences. However, they often lose scene identity as observations leave the local context and generation errors accumulate. We argue that effective long-horizon memory is not only a storage problem, since its utility depends on which observations are retrieved, how reliable the memory is, and when it is read during denoising. We introduce W$^4$Mem, a memory framework that collectively addresses these three factors through Role-factorized Retrieval, Diffused Memory Conditioning, and Denoising-Stage Routing. W$^4$Mem retrieves stable anchors, target-view revisits, and complementary views, and combines them with role and target-relative geometry. During training, our Diffused Memory Conditioning trains the model to use memories with query-dependent fidelity without expensive autoregressive rollouts. Denoising-Stage Routing allocates memory roles across denoising stages, reducing unnecessary computation. With the same backbone and memory budget as the baseline, our W$^4$Mem reduces MSE by 36.1%, LPIPS by 35.6%, and FID by 82.0%, while improving PSNR by 3.68 dB over Minecraft 500-frame rollouts. It also reduces inference time by 23.5% and peak memory of the GPU by 36.9%. On 300-frame forward-and-return RealEstate10K trajectories, W$^4$Mem also improves long-horizon scene consistency. Our results show that long-horizon world modeling benefits from jointly controlling memory relevance, reliability, and timing.",
+      "authors": [
+        "Bonan Ding",
+        "Abdelrahman M. Shaker",
+        "Mubarak Shah",
+        "Salman Khan",
+        "Fahad Shahbaz Khan"
+      ],
+      "url": "http://arxiv.org/abs/2612.35621v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "comment": "Accepted at ICLR 2027. 30 pages, 14 figures, and 22 tables. Project page: https://tldbn.github.io/W4Mem-page/ Code: https://github.com/TLDBN/W4Mem",
+      "score": 60,
+      "priority": "skim",
+      "summary_cn": "Video world models can generate realistic short sequences.",
+      "contribution_cn": "We introduce W$^4$Mem, a memory framework that collectively addresses these three factors through Role-factorized Retrieval, Diffused Memory Conditioning, and Denoising-Stage Routing.",
+      "relevance_cn": "匹配研究线：world model, streaming video；关键词：world model, video world model, autoregressive",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
       "id": "2612.35197",
       "date": "2026-12-21",
       "topics": [
@@ -332,6 +304,36 @@
       "summary_cn": "We present View4D, a generative method that synthesizes synchronized multi-view videos with moving cameras from a single input video.",
       "contribution_cn": "We present View4D, a generative method that synthesizes synchronized multi-view videos with moving cameras from a single input video.",
       "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.35704",
+      "date": "2026-12-21",
+      "topics": [
+        "Video Generation",
+        "World Models"
+      ],
+      "title": "The Pygmalion Problem in Video Generation Models",
+      "abstract": "Video generation models used as world models for driving and robotics must determine which visible entities can move. They exhibit the Pygmalion problem, confusing a symbol with its referent. In our study, we find video generators animate depictions of people and animals, such as photo posters, paintings and statues, about as often as their real counterparts: in Cosmos, photo posters move in 59% of rollouts and the real ones in 57%. We study this with DualRep-Bench, a benchmark of minimal pairs that differ only in whether a subject is real or depicted, and calibrated motion detectors. Although Wan2.2's features separate the two almost perfectly, whether a depiction moves is settled in the first, noisiest part of denoising in Wan2.2 and Cosmos. Dual-Representation Anchoring (DRA) is a training-free sampler that carries the depicted content through this window instead of letting the model imagine it. It reduces rollouts in which a depiction comes to life from 52% to 7.8% in Cosmos, from 65% to 0.6% in Wan2.2 and from 25% to 1.6% in LTX-Video, and also works on photographs with automatic masks. Asked to show a robot arm picking up an object that exists only on a poster, Cosmos conjures a graspable copy in 38% of rollouts, against 15% with DRA.",
+      "authors": [
+        "Xujun Che",
+        "Ritabrata Chakraborty",
+        "Rajatsubhra Chakraborty",
+        "Shuhan Yuan",
+        "Chenglong Fu",
+        "Depeng Xu"
+      ],
+      "url": "http://arxiv.org/abs/2612.35704v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "26 pages, 18 figures, 23 tables; includes supplementary material",
+      "score": 57,
+      "priority": "skim",
+      "summary_cn": "Video generation models used as world models for driving and robotics must determine which visible entities can move.",
+      "contribution_cn": "请快速查看方法图和主要实验表确认具体贡献。",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, driving, video generation",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     }

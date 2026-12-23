@@ -1,4 +1,4 @@
-## Updated on 2026.12.22
+## Updated on 2026.12.23
 > Welcome to Video Generation papers! 
 
 > [Read the ranked daily research digest](docs/digests/latest.md) and [must-read notes](docs/notes/index.md).
@@ -17,6 +17,12 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-22**|**SAX: Advancing Video Diffusion Models for Sequential Action Execution**|Haoyu Wang et.al.|[2612.36432](http://arxiv.org/abs/2612.36432)|null|
+|**2026-12-22**|**Does One Prompt Represent a Physical Scenario? Physics Evaluation through Prompt Sets**|Jun Dai et.al.|[2612.36424](http://arxiv.org/abs/2612.36424)|null|
+|**2026-12-22**|**Swivel: Learning Rotation-Aware Video Motion Control from Real-World Videos**|Ziyu Chen et.al.|[2612.36404](http://arxiv.org/abs/2612.36404)|null|
+|**2026-12-22**|**Code as Memory: Succinct World Modeling for Long-Horizon Video Generation**|Xinyi Chen et.al.|[2612.36366](http://arxiv.org/abs/2612.36366)|null|
+|**2026-12-22**|**VE-Coder: Harnessing Coding Agents for Video Editing**|Zhaoxi Zhang et.al.|[2612.36125](http://arxiv.org/abs/2612.36125)|null|
+|**2026-12-21**|**The Pygmalion Problem in Video Generation Models**|Xujun Che et.al.|[2612.35704](http://arxiv.org/abs/2612.35704)|null|
 |**2026-12-21**|**TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models**|Yufeng Yuan et.al.|[2612.35525](http://arxiv.org/abs/2612.35525)|null|
 |**2026-12-21**|**GenDynA: Generating 4D Surface Dynamics for Static Avatars from Video Diffusion Priors**|Heming Zhu et.al.|[2612.35497](http://arxiv.org/abs/2612.35497)|null|
 |**2026-12-21**|**CPAR: Current-Anchored Future Prediction with Progressive Action Refinement for World Action Models**|Qipeng Liu et.al.|[2612.35237](http://arxiv.org/abs/2612.35237)|null|
@@ -38,7 +44,7 @@
 |**2026-12-16**|**Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation**|Chao Liu et.al.|[2612.27215](http://arxiv.org/abs/2612.27215)|null|
 |**2026-12-16**|**AuraWorld: An Agent Harness for Self-Evolving Code to World**|Yaqi Zhao et.al.|[2612.26709](http://arxiv.org/abs/2612.26709)|null|
 |**2026-12-16**|**WorldMax: Agentic Long Video Generation from a Code World**|Renhua Ding et.al.|[2612.25832](http://arxiv.org/abs/2612.25832)|null|
-|**2026-12-15**|**Agentic Programming of Articulated Motion for Video Authoring and Editing**|Maxwell Jones et.al.|[2612.25288](http://arxiv.org/abs/2612.25288)|null|
+|**2026-12-22**|**Agentic Programming of Articulated Motion for Video Authoring and Editing**|Maxwell Jones et.al.|[2612.25288](http://arxiv.org/abs/2612.25288)|null|
 |**2026-12-15**|**Predicting Semantic Latents for Robust and Efficient World-Action Models**|Yiming Gong et.al.|[2612.24777](http://arxiv.org/abs/2612.24777)|null|
 |**2026-12-15**|**Let It Beat with EchoCVDiff: Cross-View Generation of Full-Cycle Echocardiographic Videos from an Arbitrary Frame**|Ruoyu Wang et.al.|[2612.24597](http://arxiv.org/abs/2612.24597)|null|
 |**2026-12-15**|**Design2Real: Programmable Indoor Walkthrough Video Generation from Floor Plans**|Chenxi Song et.al.|[2612.24569](http://arxiv.org/abs/2612.24569)|null|
@@ -1788,12 +1794,26 @@
 |**2023-07-11**|**Physics-Driven Diffusion Models for Impact Sound Synthesis from Videos**|Kun Su et.al.|[2303.16897](http://arxiv.org/abs/2303.16897)|null|
 |**2022-10-06**|**Imagen Video: High Definition Video Generation with Diffusion Models**|Jonathan Ho et.al.|[2210.02303](http://arxiv.org/abs/2210.02303)|null|
 
-<p align=right>(<a href=#updated-on-20261222>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261223>back to top</a>)</p>
 
 ## World Models
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-22**|**Not All Rollouts Teach: Contrast and Consensus in Online RL for Video World Models**|Ziyi Zhou et.al.|[2612.36557](http://arxiv.org/abs/2612.36557)|null|
+|**2026-12-22**|**State-Readout Decoupling for Latent World Models**|Xianxin Lai et.al.|[2612.36436](http://arxiv.org/abs/2612.36436)|null|
+|**2026-12-22**|**Does One Prompt Represent a Physical Scenario? Physics Evaluation through Prompt Sets**|Jun Dai et.al.|[2612.36424](http://arxiv.org/abs/2612.36424)|null|
+|**2026-12-22**|**Code as Memory: Succinct World Modeling for Long-Horizon Video Generation**|Xinyi Chen et.al.|[2612.36366](http://arxiv.org/abs/2612.36366)|null|
+|**2026-12-22**|**Raiden: Multi-Modal Data Collection and Digital-Twin Policy Evaluation for Bimanual YAMs**| TRI Raiden Team et.al.|[2612.36361](http://arxiv.org/abs/2612.36361)|null|
+|**2026-12-22**|**Visual Memory as Evidence: Persistent Task-State Reasoning in World-Action Models**|Junjie Gao et.al.|[2612.36341](http://arxiv.org/abs/2612.36341)|null|
+|**2026-12-22**|**4DTac: Imagining Touch from Visual Geometry for Contact-Rich Manipulation**|Haoming Li et.al.|[2612.36281](http://arxiv.org/abs/2612.36281)|null|
+|**2026-12-21**|**GP-JEPA: Learning Distributional World Models under Partial Observability with Gaussian Processes**|Iain Rice et.al.|[2612.36031](http://arxiv.org/abs/2612.36031)|null|
+|**2026-12-21**|**Interaction-Aware Diffusion for Safety-Critical Scenario Generation via Latent World Models**|Huiwen Yang et.al.|[2612.36025](http://arxiv.org/abs/2612.36025)|null|
+|**2026-12-21**|**Quiet Multi-Agent Systems via Predictive World Modeling and Selective Communications**|Anthony Goeckner et.al.|[2612.35942](http://arxiv.org/abs/2612.35942)|null|
+|**2026-12-21**|**Image-Space Physical Problem Solving**|Misora Sugiyama et.al.|[2612.35777](http://arxiv.org/abs/2612.35777)|null|
+|**2026-12-21**|**The Pygmalion Problem in Video Generation Models**|Xujun Che et.al.|[2612.35704](http://arxiv.org/abs/2612.35704)|null|
+|**2026-12-21**|**W $^4$ Mem: Relevance, Reliability, and Timing for Long-Horizon Video World Memory**|Bonan Ding et.al.|[2612.35621](http://arxiv.org/abs/2612.35621)|null|
+|**2026-12-21**|**Scaling Reinforcement Learning in World Models for Generalist Embodied Agents**|Zhilong Zhang et.al.|[2612.35592](http://arxiv.org/abs/2612.35592)|null|
 |**2026-12-21**|**Atlas: Persistent Spatial Memory for Map-Grounded World Generation**|Alexander Pondaven et.al.|[2612.35528](http://arxiv.org/abs/2612.35528)|null|
 |**2026-12-21**|**TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models**|Yufeng Yuan et.al.|[2612.35525](http://arxiv.org/abs/2612.35525)|null|
 |**2026-12-21**|**DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation**| Sharpa et.al.|[2612.35449](http://arxiv.org/abs/2612.35449)|null|
@@ -3687,12 +3707,13 @@
 |**2026-08-18**|**Electromagnetic World Model for 6G: A Unified Framework for Joint Environment Reconstruction and Channel Prediction**|Yizhu Zhao et.al.|[2608.17769](http://arxiv.org/abs/2608.17769)|null|
 |**2026-08-18**|**Offline Multi-Agent Reinforcement Learning with a Physics-Informed World Model for Cooperative Mixed Traffic Control**|Lu Liu et.al.|[2608.17739](http://arxiv.org/abs/2608.17739)|null|
 
-<p align=right>(<a href=#updated-on-20261222>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261223>back to top</a>)</p>
 
 ## Autoregressive and Streaming Video
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-22**|**VoxelMem: video generation with 4D voxel control and memory**|Zhiyuan Zhang et.al.|[2612.36479](http://arxiv.org/abs/2612.36479)|null|
 |**2026-12-21**|**Fewer Tokens, Fewer Layers: Efficient Vision Token Pruning and On-Policy Distillation to Accelerate VLMs**|Shuai Wang et.al.|[2612.34850](http://arxiv.org/abs/2612.34850)|null|
 |**2026-12-21**|**CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation**|Yongwei Chen et.al.|[2612.34071](http://arxiv.org/abs/2612.34071)|null|
 |**2026-12-19**|**CadenceKV: Efficient Long-Horizon Robotic World Modeling via Predictive KV Cache Offloading**|Yangming Zhang et.al.|[2612.31771](http://arxiv.org/abs/2612.31771)|null|
@@ -3905,7 +3926,7 @@
 |**2026-07-22**|**Diffusion ReRoll: Revisable Denoising for Robotic Sequential Prediction**|Seonsoo Kim et.al.|[2607.19919](http://arxiv.org/abs/2607.19919)|null|
 |**2026-07-20**|**Surprise Forcing: What to Remember, When to Skip in Long Video Generation**|Shuwei Shi et.al.|[2607.18436](http://arxiv.org/abs/2607.18436)|null|
 
-<p align=right>(<a href=#updated-on-20261222>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261223>back to top</a>)</p>
 
 ## Efficient Video Diffusion
 
@@ -3915,7 +3936,7 @@
 |**2026-12-07**|**StudentProbe: What Survives Distillation in Training-Free Video Diffusion Acceleration**|Runguo Li et.al.|[2612.10628](http://arxiv.org/abs/2612.10628)|null|
 |**2026-12-03**|**Semantic Token Ordering for Faithful Video Diffusion Acceleration**|Qinfeng Xiao et.al.|[2612.05158](http://arxiv.org/abs/2612.05158)|null|
 |**2026-12-02**|**Native Autoregressive Few-step Video Diffusion Model**|Haoyu Wu et.al.|[2612.04334](http://arxiv.org/abs/2612.04334)|null|
-|**2026-11-29**|**TSD: Few-Step Video Diffusion with Temporal Subspace Distillation**|Ziyi Yang et.al.|[2611.39940](http://arxiv.org/abs/2611.39940)|null|
+|**2026-12-22**|**TSD: Few-Step Video Diffusion with Temporal Subspace Distillation**|Ziyi Yang et.al.|[2611.39940](http://arxiv.org/abs/2611.39940)|null|
 |**2026-11-25**|**Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation**|Shaoteng Liu et.al.|[2611.34907](http://arxiv.org/abs/2611.34907)|null|
 |**2026-11-24**|**Residual Guidance for Real-Time Interactive Video Generation**|NaHyeon Park et.al.|[2611.32820](http://arxiv.org/abs/2611.32820)|null|
 |**2026-11-07**|**ESTRA: Enabling Extreme Attention Sparsity for Training-Free Video Diffusion Acceleration**|Enhuai Liu et.al.|[2611.10448](http://arxiv.org/abs/2611.10448)|null|
@@ -3954,5 +3975,5 @@
 |**2025-02-27**|**Real-Time Video Generation with Pyramid Attention Broadcast**|Xuanlei Zhao et.al.|[2408.12588](http://arxiv.org/abs/2408.12588)|null|
 |**2024-03-19**|**AnimateDiff-Lightning: Cross-Model Diffusion Distillation**|Shanchuan Lin et.al.|[2403.12706](http://arxiv.org/abs/2403.12706)|null|
 
-<p align=right>(<a href=#updated-on-20261222>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261223>back to top</a>)</p>
 
