@@ -1,95 +1,65 @@
 {
-  "generated_at": "2026-12-23T18:16:39+00:00",
+  "generated_at": "2026-12-24T03:46:13+00:00",
   "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
   "papers": [
     {
-      "id": "2612.35525",
-      "date": "2026-12-21",
+      "id": "2612.38546",
+      "date": "2026-12-23",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Control Delayed, Not Denied: Low-Latency Video World Models with Speculative Camera Conditioning and Late-Arrival Correction",
+      "abstract": "Recent video world models can generate realistic videos at real-time frame rates. However, high throughput does not necessarily mean low response latency. We reveal that existing generation pipelines introduce substantial input-waiting latency beyond the cost of denoising itself. To address this, we propose a latency-hiding approach that begins denoising with predicted camera controls and corrects intermediate latents as actual inputs arrive. Specifically, we combine infinite-homography warping with modified DMD post-training to enable joint camera correction and denoising. Our method integrates with both Self-Forcing and Rolling-Forcing, achieving $1.65\\times$ and $6.01\\times$ input-to-latent latency speedups on an single GPU, respectively, with only $5.6\\%$ and $4.9\\%$ lower FPS while maintaining comparable camera accuracy and visual quality.",
+      "authors": [
+        "Haolin Lu",
+        "Yanni Zhang",
+        "Jinxu Xiang",
+        "Hanlei Guo",
+        "Haodong Li",
+        "Alan Zhao",
+        "Ran Zhang"
+      ],
+      "url": "http://arxiv.org/abs/2612.38546v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "",
+      "score": 70,
+      "priority": "skim",
+      "summary_cn": "论文针对摄像机条件视频世界模型中输入等待造成的响应延迟问题，提出“预测后校正”推理框架。模型在真实摄像机姿态到达前，先使用轻量预测器预测未来姿态并开始去噪；随着真实姿态到达，再通过学习到的无限单应性潜空间变形、可见性感知重新加噪以及经改进 DMD 后训练的去噪器，逐步校正中间潜变量。该方法集成到 Self-Forcing 和 Rolling-Forcing 后，在单 GPU 上分别将关键延迟降低至原来的约 1/1.65 和 1/6.01，吞吐量仅小幅下降，且摄像机轨迹精度和视频质量总体与基线相当。实验还表明，更大的块大小可在延迟、吞吐量和质量之间提供新的折中。",
+      "contribution_cn": "提出一种面向低延迟视频世界模型的投机式摄像机条件推理框架，在真实控制输入到达前提前生成，并在输入到达后修正中间结果。提出轻量级摄像机姿态预测 Transformer，逐步预测未来多个姿态，并随着新观测到达持续更新预测。提出结合无限单应性变形、学习型潜变量变形、可见性感知重新加噪和改进 DMD 后训练的联合摄像机校正与去噪方法，以处理部分去噪潜变量的视角变化。将方法集成到 Self-Forcing 与 Rolling-Forcing，并在 SolarWM/WAN2.2-5B 上验证了显著的输入到潜变量延迟降低，同时保持相近的控制精度和视觉质量。",
+      "relevance_cn": "论文与研究重点高度相关：它直接研究视频扩散世界模型的实时生成和低响应延迟，使用多步去噪、DMD 蒸馏、时间自回归生成以及 Rolling-Forcing 流式生成。其核心机制通过预测未来摄像机控制、提前计算、潜变量校正和 KV-cache 工作流重叠来隐藏输入等待时间，属于动作或控制条件视觉世界模型的闭环交互加速方案。实验报告 Self-Forcing 的输入到潜变量延迟加速 1.65 倍、Rolling-Forcing 加速 6.01 倍，FPS 仅下降 5.6% 和 4.9%，对实时交互、流式生成和长序列连续生成具有直接参考价值。",
+      "limitations_cn": "论文明确指出，大幅摄像机校正仍可能产生视觉伪影，尤其是在 RF-B1 中；例如突然的 18° 视角修正可能导致前景人物重复、错位或新暴露区域去噪不足。更大的生成块虽然可提高 FPS，但可能降低摄像机精度和视觉质量，存在效率与质量的权衡。该方法主要针对摄像机条件，尚未验证对其他控制信号的实际效果。论文的延迟评估聚焦输入到潜变量延迟，将 VAE 解码排除在研究范围之外。实验主要基于单 GPU、SolarWM/WAN2.2-5B、480×864 分辨率和 250 个测试案例，跨模型、硬件和更复杂控制场景的泛化能力论文未明确说明。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "近期的视频世界模型能够以实时帧率生成逼真视频。然而，高吞吐量并不一定意味着低响应延迟。我们发现，现有生成流程除了去噪本身的耗时之外，还会引入显著的输入等待延迟。为此，我们提出一种隐藏延迟的方法：利用预测的摄像机控制开始去噪，并在实际输入到达时校正中间潜变量。具体而言，我们结合无限单应性变形与改进的 DMD 后训练，使模型能够同时进行摄像机校正和去噪。我们的方法可与 Self-Forcing 和 Rolling-Forcing 结合，在单 GPU 上分别实现 1.65 倍和 6.01 倍的输入到潜变量延迟加速，同时 FPS 仅分别降低 5.6% 和 4.9%，并保持相当的摄像机精度与视觉质量。"
+    },
+    {
+      "id": "2612.37847",
+      "date": "2026-12-22",
       "topics": [
         "Video Generation",
         "World Models"
       ],
-      "title": "TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models",
-      "abstract": "Causal world models enable interactive video generation under camera and action control, yet their Diffusion Transformer (DiT) backbones incur prohibitive memory footprints and strict latency bottlenecks. While weight-activation quantization effectively alleviates both costs in bi-directional video diffusion models, directly applying it to causal world models causes severe visual degradation over long-horizon rollouts. We trace this temporal drift to causal context propagation: key/value (K/V) projections commit each video chunk into the KV cache once, which is then repeatedly queried by subsequent chunks across multiple denoising steps while continuous latent rollouts progressively compound errors forward. Relying on local, chunk-independent reconstruction objectives, standard quantizers and uniform low-rank compensation overlook this cross-chunk propagation structure, reconstructing all channels equally. To address this, we propose TRACER (Temporal Response-Aware Calibration for Error Reduction), a post-quantization K/V calibration method guided by causal attention sensitivity. Specifically, TRACER quantifies how strongly future chunks' attention outputs respond to perturbations in each cached channel, leveraging this sensitivity to allocate a finite low-rank budget toward the most impactful error directions. Guided by causal attention sensitivity, the low-rank correction branch is calibrated in closed form against full-precision targets on self-generated quantized trajectories via two-pass recollection. Experiments across four world models and four quantizers show that TRACER consistently improves visual quality and visual plausibility. Under W4A8, TRACER reduces end-to-end latency by up to 30.7% and peak memory by 59.0% over BF16.",
+      "title": "PAVE: Prompt-Aligned Video Exploration via Training-Free Inpainting-to-Video World Model",
+      "abstract": "Generating explorable photorealistic worlds that faithfully follow text instructions while remaining consistent over long camera trajectories is essential for interactive world generation. Explicit 3D methods coupled with inpainting offer strong geometric grounding, camera control, and control over newly synthesized content, but often accumulate rendering artifacts and appearance inconsistencies as the world expands. Video diffusion models produce realistic and temporally coherent transitions, yet provide limited control over the content and spatial layout of newly revealed regions. We formulate multi-segment text-guided world generation and present PAVE, a training-free framework that bridges text-guided image inpainting and a frozen video world model through virtual 3D anchors. For each camera-motion segment, an inpainting model synthesizes prompt-specified content in a coverage-guided target view. We align the completed view with the current reconstruction, lift newly authored regions into a posed RGB-D virtual anchor, and reproject the anchor along the trajectory to guide video generation. For long-horizon exploration, generated observations are incrementally registered into a persistent global 3D map, complementing the video model's native short-range memory with a reusable world representation for subsequent generation and revisitation. On the photorealistic split of WorldScore-Static, PAVE raises Object Control from 53.50 to 88.12 over the same video backbone. In 81 multi-segment rollouts with static objects, PAVE improves insertion and retention at the cost of lower photographic consistency. Tracking individual objects shows a larger advantage over FantasyWorld during continued exploration than on return visits.",
       "authors": [
-        "Yufeng Yuan",
-        "Shuaiting Li",
-        "Jiahao Wang",
-        "Jingye Chen",
-        "Qiuyu Wang",
-        "Hao Ouyang",
-        "Yujun Shen",
-        "Haibin Shen",
-        "Yao Yao"
+        "Cheng Yang",
+        "Chen Shi",
+        "Li Jiang"
       ],
-      "url": "http://arxiv.org/abs/2612.35525v1",
+      "url": "http://arxiv.org/abs/2612.37847v1",
       "categories": [
         "cs.CV"
       ],
-      "comment": "Project page at https://felixyuan-yf.github.io/TRACER/ | GitHub code at https://github.com/FelixYuan-YF/TRACER | Hugging Face checkpoints at https://huggingface.co/FelixYuan-YF/TRACER",
-      "score": 79,
-      "priority": "must-read",
-      "summary_cn": "论文研究因果世界模型在低比特量化后进行长时域视频生成时出现的质量持续下降问题。作者发现，误差主要通过K/V投影和KV缓存跨视频块传播，并在后续去噪步骤及连续潜变量rollout中累积。TRACER利用未来因果注意力对缓存通道的敏感度，识别对后续生成最重要的误差方向，再结合量化模型自身生成的轨迹、全精度投影目标和输入统计量，以闭式岭回归及加权SVD拟合固定秩的低秩K/V补偿。该方法无需修改基础量化器或在线使用全精度模型，能够同时服务于当前视频块去噪和KV缓存构建。实验覆盖HY-World 1.5、LingBot-World 2.0、Matrix-Game 2.0等模型，以及GPTQ、TurboBoA、SVDQuant和DVD-Quant等量化方法。结果显示，TRACER普遍改善整体及视频末段的成像质量、主体和背景一致性，并在较小延迟和内存开销下保留量化部署的效率优势。",
-      "contribution_cn": "1. 定位了量化因果世界模型中K/V投影在KV缓存构建和当前视频块去噪两个路径上的关键瓶颈，并指出缓存通道对未来因果注意力的影响存在显著不均衡性。2. 提出因果注意力敏感度指标，通过对注意力输出关于缓存键和值通道的导数进行解析计算，衡量不同误差方向对后续生成的影响。3. 提出TRACER后量化校准框架：在自生成的量化轨迹上拟合全精度K/V投影残差，使用正则化敏感度权重和输入统计量，通过闭式加权SVD压缩为固定秩低秩补偿，并在校准过程中迭代回忆轨迹以适应分布漂移。4. 在四个因果世界模型和四种量化器上验证了方法的泛化性；W3A8下平均提升成像质量2.43分，最高提升5.39分，末段成像质量最高额外提升3.22分。5. 在W4A8下，相比BF16最多降低30.7%的端到端延迟和59.0%的峰值内存；相较基础GPTQ，最多仅增加2.95%的延迟和0.05 GiB内存。",
-      "relevance_cn": "论文与研究重点高度相关。它直接面向因果、动作和相机可控的视觉世界模型，解决连续长视频生成及闭环rollout中的误差累积问题。其核心对象是KV缓存和跨视频块的因果上下文传播，因此与自回归、因果、流式和长视频生成密切相关。TRACER属于后量化误差补偿方法，通过低秩校正、敏感度引导和缓存复用来恢复量化模型的长期稳定性；实验还表明它能在不改变因果在线推理流程的情况下减少内存和延迟，适合实时交互式生成与闭环模拟部署。论文主要评估视觉质量、时序一致性、视觉合理性和导航表现，而不是提出新的动作条件建模或闭环控制算法。",
-      "limitations_cn": "论文的实验主要覆盖约10至15秒、16 fps的有限生成时长，尚未证明TRACER在更长时间跨度或无限流式生成中的稳定性。校准依赖16条具有代表性的轨迹、离线全精度目标和多轮自生成量化轨迹，校准成本以及对轨迹选择和场景覆盖度的敏感性仍可能限制实际部署。方法采用一阶、固定查询的因果注意力敏感度近似，未必能完整刻画多步去噪和长期非线性误差传播。实验中的低秩分支通常使用秩32，且需要额外的BF16参数；不同秩、量化位宽和硬件环境下的最优折中仍需进一步研究。论文报告了导航和视觉合理性指标，但TRACER并未显式优化动作控制或导航能力，其对真正闭环交互行为和物理一致性的提升仍有限。论文未明确说明在更多模型架构、动作分布、极端视角变化或真实机器人闭环环境中的表现。",
+      "comment": "15 pages, 10 figures. Accepted at AAAI 2027. Includes a technical appendix",
+      "score": 69,
+      "priority": "skim",
+      "summary_cn": "论文提出 PAVE，用于从单张图像出发进行多片段、文本引导的可探索世界生成。系统先利用文本图像修复在轨迹中覆盖不足的目标视图添加新内容，再通过深度对齐将新增区域提升为全局坐标系中的临时 RGB-D 虚拟锚点，并将其沿相机轨迹投影给冻结的视频扩散模型。生成的视频随后通过流式重建更新持久化全局点云，使较早生成的内容能够在长距离探索和回访时重新出现。PAVE 无需训练模型，仅进行场景级高斯代理拟合。在 1,000 个 WorldScore-Static 真实感案例上，Object Control 达到 88.12；在 81 次多片段实验中，插入成功率从 Lyra 2.0 DMD 的 43.21% 提升至 86.42%，保持率从 45.68% 提升至 76.54%，实例级保持和回访指标也明显提高，但照片一致性和主观质量有所下降。论文还通过消融实验验证了图像修复、虚拟锚点和全局地图的作用。",
+      "contribution_cn": "1. 提出多片段文本引导的世界生成设定：不同文本指令分别对应连续相机轨迹中的不同片段，并分别评估内容插入、探索期间保持和返回时恢复。2. 提出虚拟锚点接口，将提示条件图像修复得到的新内容注册到三维坐标系中，并以显式空间条件引导冻结的视频生成模型。3. 将视频生成与流式三维重建结合，把实际生成的视频观测注册到共享全局坐标系，使后续片段能够检索超出视频模型短期上下文的既有内容。4. 建立包含类别级和实例级指标的多片段评测协议，并通过消融实验分析临时锚点与持久化记忆的作用。",
+      "relevance_cn": "论文与研究重点高度相关。它直接研究视频世界模型、视频扩散生成和可探索视觉世界；通过相机位姿条件和连续轨迹实现受控的视觉世界模拟；通过虚拟三维锚点实现文本条件下的新物体插入；通过流式重建的全局点云提供跨片段的长时记忆，解决视频模型短程记忆不足、遗忘和回访不一致问题。系统使用冻结的蒸馏视频扩散骨干，并在推理时结合锚点重投影、全局空间记忆和视频模型原生记忆，体现了实时生成相关的缓存与记忆复用思想。不过，论文未以实时性能为主要目标：单张 A100 上初始化耗时 12.3 分钟，每个 21 帧片段耗时 5.7 分钟，仍明显慢于未增强的 Lyra 2.0 DMD。",
+      "limitations_cn": "论文明确指出：实验主要针对静态物体，尚未处理物体运动和交互；大幅平移可能暴露宽阔区域，但可用几何信息不足；跨场景过渡可能产生边界接缝；在雪街场景中出现拉伸纹理并替代请求的桥梁；一旦这些伪影被写入全局地图，持久化机制也会将错误传播到后续视图。PAVE 还会降低照片一致性、主观质量和部分风格一致性，并且生成成本较高，单张 A100 的模型显存占用约为 71 GB。长时域实验显示，插入物体与观察位置相隔约五个片段后，检测式保持率会进一步下降；这既可能源于物体真正丢失，也可能是遮挡、尺寸变小或离开视野造成的。对于论文未明确说明的其他限制，论文未明确说明。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "因果世界模型支持在相机和动作控制下进行交互式视频生成，但其扩散Transformer（DiT）骨干网络带来了高昂的内存占用和严格的延迟瓶颈。尽管权重-激活量化能够有效降低双向视频扩散模型的这两项成本，但将其直接应用于因果世界模型会导致长时域 rollout 中严重的视觉退化。我们将这种时间漂移追溯到因果上下文传播：键/值（K/V）投影仅在每个视频块写入KV缓存一次，随后在多个去噪步骤中被后续视频块反复查询，而连续的潜变量 rollout 会使误差逐步向前累积。标准量化器和均匀低秩补偿依赖局部的、与视频块无关的重建目标，忽略了这种跨块传播结构，对所有通道进行同等重建。为此，我们提出TRACER（Temporal Response-Aware Calibration for Error Reduction，时间响应感知的误差降低校准），一种由因果注意力敏感度引导的后量化K/V校准方法。具体而言，TRACER量化未来视频块的注意力输出对缓存中各通道扰动的响应强度，并利用该敏感度将有限的低秩预算分配给影响最大的误差方向。在因果注意力敏感度的引导下，低秩校正分支通过双遍回忆机制，在模型自身生成的量化轨迹上针对全精度目标进行闭式校准。在四个世界模型和四种量化器上的实验表明，TRACER能够持续提升视觉质量和视觉合理性。在W4A8设置下，与BF16相比，TRACER最多可将端到端延迟降低30.7%，将峰值内存降低59.0%。",
-      "note_path": "2026-12-23/2612.35525-tracer-temporal-response-aware-calibration-for-e.md"
-    },
-    {
-      "id": "2612.35449",
-      "date": "2026-12-21",
-      "topics": [
-        "World Models"
-      ],
-      "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
-      "abstract": "Agentic robotics extends the capabilities of vision-language models (VLMs) from the digital realm to the physical world. However, directly relying on VLMs for physical execution often incurs high computational overhead and leads to open-loop control, which is particularly problematic in dexterous manipulation. We advocate for a two-level architecture for agentic dexterous manipulation, with a general-purpose VLM for semantic reasoning and an embodied foundation model for reactive physical control, and instantiate the latter as a Dexterous World-Language-Action (DexWLA) model. We design DexWLA around three core capabilities: (i) multi-granularity instruction following with diverse linguistic and visual prompts, (ii) heterogeneous data integration, from egocentric videos to teleoperated tactile recordings, and (iii) omni-world modeling with privileged information about physical dynamics across modalities. We also develop an agentic harness to connect DexWLA with the VLM through multimodal prompts and a critic, for real-time human-robot interaction and closed-loop recovery. As we scale egocentric video pre-training to 32k hours, DexWLA shows a more favorable scaling law on dexterous hand tasks than on parallel-jaw gripper tasks, with success rate gains 2.4x as large under matched downstream supervision. In simulation, DexWLA achieves state-of-the-art results on MoMaInf Kitchen10 with the 22-DoF Sharpa W01 hand, as well as Bench2Dex, DexJoCo, and RoboCasa-GR1. On the real-world Sharpa North platform, DexWLA runs at 25 Hz, achieves 65% zero-shot success rate on 10 diverse tasks, and outperforms the strongest baselines by up to 35% on 6 contact-rich tasks after fine-tuning. Our agentic system reacts to user interruptions in 146.6 ms on average. In a puzzle game with external disturbances, it completes 92.1% of puzzles, whereas a Code as Policy baseline completes only 55.6%.",
-      "authors": [
-        " Sharpa",
-        " :",
-        "Shuai Chen",
-        "Yiming Chen",
-        "Yiyang Chen",
-        "Zhongxi Chen",
-        "Zhijie Deng",
-        "Xiaoyang Du",
-        "Haotian He",
-        "Xiao Huang",
-        "Jiachun Jin",
-        "Jiacheng Li",
-        "Yaping Li",
-        "Zhanhui Lin",
-        "Xiangcheng Liu",
-        "Zhihong Liu",
-        "Haonan Wang",
-        "Yiqing Wang",
-        "Xiaoqian Wu",
-        "Ziheng Xi",
-        "Xiao Xia",
-        "Wei Xiao",
-        "Congsheng Xu",
-        "Yi Yang",
-        "Mingzhe Ye",
-        "Wenchao Yue",
-        "Qi Zhang",
-        "Zhisheng Zheng",
-        "Jianbo Zhou",
-        "Zetong Zhou"
-      ],
-      "url": "http://arxiv.org/abs/2612.35449v1",
-      "categories": [
-        "cs.RO",
-        "cs.AI"
-      ],
-      "comment": "54 pages, 34 figures, 8 tables. Project page: https://dexwla.github.io",
-      "score": 78,
-      "priority": "must-read",
-      "summary_cn": "Agentic robotics extends the capabilities of vision-language models (VLMs) from the digital realm to the physical world.",
-      "contribution_cn": "请快速查看方法图和主要实验表确认具体贡献。",
-      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, closed-loop, simulation, embodied, real-time",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
+      "abstract_cn": "生成能够探索的逼真世界，使其忠实遵循文本指令并在较长的相机轨迹上保持一致性，对于交互式世界生成至关重要。结合修复的显式三维方法具有较强的几何基础、相机控制能力以及对新合成内容的控制，但随着世界不断扩展，往往会累积渲染伪影和外观不一致。视频扩散模型能够生成逼真且具有时间连贯性的过渡，但对新揭示区域的内容和空间布局控制有限。我们提出多片段文本引导的世界生成任务，并提出 PAVE：一种无需训练的框架，通过虚拟三维锚点连接文本引导的图像修复与冻结的视频世界模型。对于每个相机运动片段，图像修复模型会在覆盖范围引导的目标视图中合成由提示词指定的内容。我们将完成后的视图与当前重建结果对齐，把新生成的区域提升为具有位姿的 RGB-D 虚拟锚点，并沿轨迹重新投影该锚点，以引导视频生成。对于长时域探索，生成的观测会被增量注册到持久化的全局三维地图中，从而用可复用的世界表示补充视频模型原生的短程记忆，以支持后续生成和场景重访。在 WorldScore-Static 的真实感数据划分上，在使用相同视频骨干模型的情况下，PAVE 将 Object Control 从 53.50 提升至 88.12。在包含静态物体的 81 次多片段轨迹中，PAVE 提高了物体插入率和保持率，但代价是较低的照片一致性。对单个物体进行跟踪表明，与 FantasyWorld 相比，PAVE 在持续探索过程中的优势大于其在返回访问中的优势。"
     },
     {
       "id": "2611.39940",
@@ -113,12 +83,12 @@
       "comment": "Project Page: https://ingra14m.github.io/TSD-website/",
       "score": 68,
       "priority": "skim",
-      "summary_cn": "论文研究少步视频扩散蒸馏在持续训练中的运动坍缩问题：DMD虽然能提升帧级细节，但训练延长后可能产生近乎静止、时间不连续或不合理交互的视频。作者发现教师模型较可靠地保留视频潜变量的粗粒度时间均值，却会收缩时间偏差，因此将潜变量分解为时间均值子空间和零均值偏差子空间。TSD在均值子空间使用身份锚点进行教师监督，在偏差子空间使用学生自身统计量的运动下限、速度下限和时间平滑来保护变化；动态版本进一步采用教师运动显著性和跨数据并行进程的统计同步。Wan2.1和CogVideoX实验表明，TSD能在不增加推理成本的情况下显著减缓运动坍缩，并在视觉质量、运动质量和用户偏好上优于DMD及多个基线。论文同时指出，TSD主要缓解坍缩症状而未解释其根因，且潜变量变化不一定对应可见运动。",
-      "contribution_cn": "1. 提出时间子空间蒸馏（TSD），将视频潜变量正交分解为持久内容的时间均值和时间变化的零均值偏差，以实现针对性监督。 2. 提出身份锚点，仅将教师的时间均值传递给学生；提出运动下限和速度下限等单侧潜变量约束，以保护学生自身的时间变化而不规定具体轨迹。 3. 提出基于教师预测的运动显著性加权和跨进程统计同步，形成动态版本TSD-D。 4. 在Wan2.1和CogVideoX两类模型上进行三随机种子评测、基线比较和消融实验，并通过盲测验证视觉质量和运动质量的提升。",
-      "relevance_cn": "该工作直接面向视频扩散模型的少步生成、持续蒸馏和实时应用场景。它保留学生模型与推理流程，不增加推理成本，因此适合低延迟和交互式视频生成。TSD针对DMD训练后运动坍缩的问题，通过时间子空间分解保护长期时间变化；其学生可为因果模型，Wan2.1实验使用4步、81帧、16帧每秒的视频生成，因而与因果、流式和长视频生成密切相关。论文还讨论了自回归和实时视频生成背景，但方法本身主要是训练阶段的蒸馏监督，并未提出新的缓存复用、稀疏注意力或闭环动作条件世界模型机制。",
-      "limitations_cn": "论文明确指出：作者的测量定位了教师模型何时适合作为监督目标，但没有解释DMD发生运动坍缩的根本原因；运动下限与AVD正则化一样主要是在缓解症状。因果实验仍遵循当前方法较短的DMD训练阶段，TSD-D的动态程度在该阶段仍下降；DMD继承的训练不稳定性也仍然存在。大多数实验使用总批量大小8，规模化训练验证有限。运动显著性加权和跨进程统计同步提升了VBench-1，但试验性用户研究未检测到其相对TSD-B的感知差异。论文未评估空间低通的均值锚点。运动下限只惩罚潜变量变化不足，不能判断运动是否正确，类似相机运动的变化也可能满足约束；不同提示共享下限，因此近乎静态的提示也会受到相同约束。潜变量变化不一定表现为可见运动。论文未明确说明该方法在动作条件视觉世界模型、闭环仿真、缓存复用或稀疏注意力方面的能力。",
+      "summary_cn": "论文研究少步视频扩散模型在持续蒸馏训练中的运动坍缩问题：DMD虽能提升帧级细节，但训练延长后视频可能趋于静止、出现时间不连续或不合理交互。作者将视频潜变量正交分解为跨帧时间均值和零均值时间偏差，并提出TSD框架。身份锚定仅用教师预测监督时间均值，以保持内容和视觉保真度；运动下限、速度下限及时间平滑则在学生自身统计量不足时保护时间变化，动态版本进一步使用教师运动显著性和跨数据并行进程的参考值。实验覆盖Wan2.1和CogVideoX模型，结果显示TSD在较长训练中显著减缓运动坍缩，并在VBench指标和盲测中优于DMD、AVD等基线，同时不增加推理开销。论文也指出，TSD主要缓解运动坍缩的表现而非解释其根因，且潜变量变化不一定对应可见运动。",
+      "contribution_cn": "1. 提出时间子空间蒸馏（TSD），将视频潜变量分解到时间均值子空间和零均值偏差子空间，分别处理持久内容与时间变化。2. 提出身份锚定，仅在时间均值子空间传递教师信息，避免教师预测对运动偏差的收缩作用。3. 提出运动下限和速度下限等单侧约束，并结合时间平滑，在不规定具体运动轨迹的情况下防止学生模型时间变化不足。4. 提出基于教师预测的运动显著性加权和跨进程参考统计，改善变化保护的位置选择与训练稳定性。5. 在Wan2.1和CogVideoX两类模型上进行多随机种子实验、消融实验及盲测，验证了方法对视觉质量和运动连贯性的提升。",
+      "relevance_cn": "论文与视频扩散和实时生成高度相关：它针对DMD将视频扩散采样压缩到少数步骤后，在持续训练中出现的运动坍缩问题，直接提升少步视频生成的质量与时序连贯性。其学生模型包括1.3B因果模型，采用4步去噪并生成81帧视频，方法保留原有学生架构和推理流程且不增加推理成本，因此适用于实时或交互式视频生成。TSD还涉及因果生成、长时间训练中的运动保持、时间子空间建模以及利用教师预测进行选择性监督，但它不是新的自回归采样机制，也不直接提出缓存复用或新的闭环世界模型。",
+      "limitations_cn": "论文明确指出：作者的测量定位了教师预测可靠的部分，但没有解释DMD发生运动坍缩的根本原因；运动下限和AVD正则化一样主要缓解症状。因果实验仍遵循当前方法中较短的DMD训练阶段，TSD-D在该阶段动态程度也下降了0.14；DMD本身的训练不稳定性仍会被继承。大多数实验使用总批量大小8，规模化训练的结论有限。运动显著性加权和跨进程统计虽提高了VBench-1，但试点用户研究未发现其相对TSD-B具有感知差异。论文未评估空间低通的均值锚定。下限约束惩罚的是潜变量变化不足，而不是错误运动，因此类似相机运动的变化也可能满足约束；其参考值跨提示词共享，对本应近乎静止的提示词也施加相同下限。此外，潜变量变化未必表现为可见运动。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "可靠的视频生成是交互式应用和数字内容创作的核心。尽管分布匹配蒸馏（DMD）能够实现少步视频生成，但在长时间训练过程中，如何平衡视觉保真度与运动连贯性仍然具有挑战性，时间变化甚至可能发生坍缩。我们提出时间子空间蒸馏（Temporal Subspace Distillation，TSD），一种旨在更充分利用教师模型知识的通用监督框架。我们的核心思想是将视频潜变量分解为跨帧复制的时间均值和零均值偏差。这些成分位于相互正交的子空间中，因此可以分别监督持久的视觉内容和时间变化。在此分解基础上，我们引入身份锚点，将教师模型中的时间不变内容传递给学生模型；同时引入单侧偏差下限，以惩罚学生模型中不足的时间变化。我们还从同一教师模型的预测中提取运动显著性，用于指导应保护哪些位置的变化，而不规定具体的运动轨迹。实验表明，与基线方法相比，TSD能够提升视频质量，生成具有高视觉保真度以及连贯、合理运动的视频。TSD保留学生模型的架构和推理过程，不增加推理成本。项目主页：https://ingra14m.github.io/TSD-website/。"
+      "abstract_cn": "可靠的视频生成是交互式应用和数字内容创作的核心。尽管分布匹配蒸馏（DMD）能够实现少步视频生成，但在长时间训练过程中，视觉保真度与运动连贯性之间仍难以平衡，时间变化甚至可能发生坍缩。我们提出时间子空间蒸馏（Temporal Subspace Distillation，TSD），一种旨在更充分利用教师模型知识进行持续训练的通用监督框架。我们的核心思想是将视频潜变量分解为跨帧复制的时间均值和零均值偏差。这些成分位于相互正交的子空间中，因此可以分别监督持久的视觉内容和时间变化。在此分解基础上，我们引入身份锚定，将教师模型中的时间不变内容传递给学生模型；同时引入单侧偏差下限，以惩罚学生模型时间变化不足的情况。我们还从同一教师预测中提取运动显著性，用于引导应保护哪些位置的变化，而不规定具体的运动轨迹。实验表明，与基线方法相比，TSD能够提升视频质量，生成具有高视觉保真度以及连贯、合理运动的视频。TSD保留学生模型的架构和推理过程，并且不增加推理成本。项目主页：https://ingra14m.github.io/TSD-website/。"
     },
     {
       "id": "2612.37657",
@@ -145,6 +115,36 @@
       "summary_cn": "Real-time robotic manipulation requires rapid action updates, yet the inference latency of vision-language-action (VLA) policies and world-action models (WAMs) constrains closed-loop responsiveness.",
       "contribution_cn": "To address this limitation, we propose PipeKV, a progressive KV refresh framework for robotic policies built on a decoupled architecture comprising a conditional backbone and an action expert, where conditioning information is conveyed through layer-wise key-value (KV) caches.",
       "relevance_cn": "匹配研究线：efficient generation, world model；关键词：closed-loop, real-time, cache, kv cache",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.38689",
+      "date": "2026-12-23",
+      "topics": [
+        "World Models"
+      ],
+      "title": "IC$^2$: Imagine-Compare-Correct Planning with World Models for Aerial Image-Goal Navigation",
+      "abstract": "Aerial image-goal navigation requires a drone to fly to the location where a single goal image was taken. Existing world-model-based methods imagine the future views of many candidate trajectories, score each one against the goal image, and select the best. However, this score compresses the visual discrepancy between the imagined view and the goal image into a scalar, discarding the direction in which the trajectory should be corrected. As a result, these methods must evaluate many candidates to compensate, which leads to heavy computation and high planning latency. To address this limitation, we propose Imagine-Compare-Correct (IC$^2$), which reformulates trajectory planning as discrepancy-guided trajectory correction. Specifically, IC$^2$ imagines a trajectory's endpoint view with a frozen world model, and a lightweight comparator predicts a position and heading correction from its discrepancy with the goal image. This lets IC$^2$ directly use the directional information in the visual discrepancy to correct the trajectory, with very few world-model rollouts. Extensive offline and closed-loop simulation experiments show that IC$^2$ outperforms state-of-the-art methods, improving navigation performance substantially while using more than an order of magnitude fewer world-model rollouts.",
+      "authors": [
+        "Hong Hong",
+        "Feiyu Liao",
+        "Haitao Wang",
+        "Guowei Zou",
+        "Yukun Qian",
+        "Hejun Wu"
+      ],
+      "url": "http://arxiv.org/abs/2612.38689v1",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "comment": "19 pages. Project page: https://honghongres.github.io/ic2/ Code: https://github.com/honghongdev/ic2",
+      "score": 63,
+      "priority": "skim",
+      "summary_cn": "Aerial image-goal navigation requires a drone to fly to the location where a single goal image was taken.",
+      "contribution_cn": "To address this limitation, we propose Imagine-Compare-Correct (IC$^2$), which reformulates trajectory planning as discrepancy-guided trajectory correction.",
+      "relevance_cn": "匹配研究线：world model；关键词：world model, closed-loop, simulation",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     },
@@ -203,13 +203,13 @@
     },
     {
       "id": "2612.36781",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "topics": [
         "Video Generation",
         "World Models"
       ],
       "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
-      "abstract": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot motion as sequences of pixel-aligned canonical coordinate maps (CCMs). Each valid robot pixel stores the normalized coordinates of its corresponding surface point in a fixed reference pose, providing consistent surface encoding across time and views independently of texture and illumination. Mira-Action serves as both a conditioning signal for action-conditioned world modeling and a prediction target for robot action prediction. This formulation supports action recovery from RGB videos and joint prediction of future videos and visual action maps. Predicted maps are converted into executable actions through either a learned neural decoder or an optimization-based solver, with the latter exploiting canonical surface correspondences without additional training. Mira-Action also provides a common visual format for cross-embodiment training, with robot-specific action decoding. Experiments on RoboTwin2.0 demonstrate improved video prediction, action recovery, and policy performance. Real-world manipulation experiments demonstrate robustness to visual distractors and changes in object position. Additional RGB-CCM pretraining experiments further suggest that Mira-Action is scalable.",
+      "abstract": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot motion as sequences of pixel-aligned canonical coordinate maps (CCMs). Each valid robot pixel stores the normalized coordinates of its corresponding surface point in a fixed reference pose, providing consistent surface encoding across time and views independently of texture and illumination. Mira-Action serves as both a conditioning signal for action-conditioned world modeling and a prediction target for robot action prediction. This formulation supports action recovery from RGB videos and joint prediction of future videos and visual action maps. Predicted maps are converted into executable actions through either a learned neural decoder or an optimization-based solver, with the latter exploiting canonical surface correspondences without additional training. Mira-Action also provides a common visual format for cross-embodiment training, with robot-specific action decoding. Experiments on RoboTwin2.0 demonstrate improved video prediction, action recovery, and policy performance. Real-world manipulation experiments demonstrate robustness to visual distractors and changes in object position. Additional RGB-CCM pretraining experiments further suggest that Mira-Action is scalable. Project Page: https://vast-eden.ai/?p=mira-action",
       "authors": [
         "Zeyuan He",
         "Tianjia Liu",
@@ -220,7 +220,7 @@
         "Li Jiang",
         "Xiaojuan Qi"
       ],
-      "url": "http://arxiv.org/abs/2612.36781v1",
+      "url": "http://arxiv.org/abs/2612.36781v2",
       "categories": [
         "cs.RO"
       ],
@@ -230,35 +230,6 @@
       "summary_cn": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations.",
       "contribution_cn": "We introduce Mira-Action, a visual action representation that expresses robot motion as sequences of pixel-aligned canonical coordinate maps (CCMs).",
       "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, action-conditioned, video diffusion",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2612.35621",
-      "date": "2026-12-21",
-      "topics": [
-        "World Models"
-      ],
-      "title": "W$^4$Mem: Relevance, Reliability, and Timing for Long-Horizon Video World Memory",
-      "abstract": "Video world models can generate realistic short sequences. However, they often lose scene identity as observations leave the local context and generation errors accumulate. We argue that effective long-horizon memory is not only a storage problem, since its utility depends on which observations are retrieved, how reliable the memory is, and when it is read during denoising. We introduce W$^4$Mem, a memory framework that collectively addresses these three factors through Role-factorized Retrieval, Diffused Memory Conditioning, and Denoising-Stage Routing. W$^4$Mem retrieves stable anchors, target-view revisits, and complementary views, and combines them with role and target-relative geometry. During training, our Diffused Memory Conditioning trains the model to use memories with query-dependent fidelity without expensive autoregressive rollouts. Denoising-Stage Routing allocates memory roles across denoising stages, reducing unnecessary computation. With the same backbone and memory budget as the baseline, our W$^4$Mem reduces MSE by 36.1%, LPIPS by 35.6%, and FID by 82.0%, while improving PSNR by 3.68 dB over Minecraft 500-frame rollouts. It also reduces inference time by 23.5% and peak memory of the GPU by 36.9%. On 300-frame forward-and-return RealEstate10K trajectories, W$^4$Mem also improves long-horizon scene consistency. Our results show that long-horizon world modeling benefits from jointly controlling memory relevance, reliability, and timing.",
-      "authors": [
-        "Bonan Ding",
-        "Abdelrahman M. Shaker",
-        "Mubarak Shah",
-        "Salman Khan",
-        "Fahad Shahbaz Khan"
-      ],
-      "url": "http://arxiv.org/abs/2612.35621v1",
-      "categories": [
-        "cs.CV",
-        "cs.AI"
-      ],
-      "comment": "Accepted at ICLR 2027. 30 pages, 14 figures, and 22 tables. Project page: https://tldbn.github.io/W4Mem-page/ Code: https://github.com/TLDBN/W4Mem",
-      "score": 60,
-      "priority": "skim",
-      "summary_cn": "Video world models can generate realistic short sequences.",
-      "contribution_cn": "We introduce W$^4$Mem, a memory framework that collectively addresses these three factors through Role-factorized Retrieval, Diffused Memory Conditioning, and Denoising-Stage Routing.",
-      "relevance_cn": "匹配研究线：world model, streaming video；关键词：world model, video world model, autoregressive",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     },
@@ -322,5 +293,5 @@
       "assessment_source": "heuristic"
     }
   ],
-  "cursor_summaries_completed": 2
+  "cursor_summaries_completed": 3
 }
