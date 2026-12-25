@@ -1,6 +1,6 @@
 # Generation Research Daily Digest
 
-> 生成时间：2026-12-25T03:29:40+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
+> 生成时间：2026-12-25T17:58:20+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
 > 精读只保留短目录；详细笔记按日期放在 [docs/notes](../notes/index.md)。
 
 ## 优先精读
@@ -10,7 +10,7 @@
 - **评分**：74/100
 - **作者**：Jipu Li, Shan Tian, Marco Diana et al.
 - **方向**：World Models
-- **一句话**：论文提出 DIWM，用于在自动驾驶世界模型中模拟具有持续驾驶风格差异的多智能体反事实交互。模型通过成对递归架构并行演化事实和反事实世界，利用普通运动与干预响应双路径网络建模交互传播，再通过风格调制和控制残差分解产生保留事实一致性的保守、正常和激进行为。运动控制经过受限自行车模型执行，并驱动 3D 高斯渲染和 NeoVerse 视频扩散生成几何一致的反事实视…
+- **一句话**：论文提出DIWM自动驾驶世界模型，针对传统模型将周围车辆视为同质实体、难以表现驾驶风格差异和多智能体交互级联传播的问题，采用配对递归架构并行演化事实与反事实世界。模型通过双通路时空交互网络、风格调制与控制残差分解、运动学约束执行器，实现可控且物理有效的保守、正常和激进驾驶行为及其传播；再结合4D高斯渲染和视频扩散生成与轨迹一致的反事实视频。在Waymo数据…
 - **精读笔记**：[打开笔记](../notes/2026-12-25/2612.40652-inferring-counterfactual-traffic-worlds-under-he.md)
 
 ### 2. [StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render](http://arxiv.org/abs/2612.39090v1)
@@ -18,7 +18,7 @@
 - **评分**：74/100
 - **作者**：Yanzuo Lu, Tian Ye, Yitong Li et al.
 - **方向**：World Models
-- **一句话**：论文提出 StreamRender-H3，将确定性的代码游戏引擎与流式视频扩散渲染器解耦：前者负责地图、物理、碰撞、相机和玩家输入，后者依据逐帧扁平语义地图、开场参考图像和固定文本提示生成逼真视频。系统采用带持久锚点和近期历史的双向滑动窗口、Resampling Forcing、三分支结构引导拟合和两步流式 DMD，以降低长序列生成中的漂移并实现实时生成。…
+- **一句话**：论文提出 StreamRender-H3，将确定性的代码游戏引擎与流式视频扩散渲染器分离：前者负责地图、物理、碰撞、相机和玩家输入，后者依据逐帧扁平语义地图、初始参考图像和固定文本提示生成逼真的视频。系统结合滑动窗口中的持久锚点与历史、Resampling Forcing、三分支结构引导拟合、两步流式 DMD、短跨度时间线判别器，以及严格因果的视频 VAE…
 - **精读笔记**：[打开笔记](../notes/2026-12-25/2612.39090-streamrender-h3-interactive-coding-worlds-with-r.md)
 
 ### 3. [ReCast: Customizing and Recasting Subjects on the Fly in Streaming Video Generation](http://arxiv.org/abs/2612.25882v2)
@@ -26,24 +26,24 @@
 - **评分**：73/100
 - **作者**：Wenchuan Wang, Shaojin Wu, Mengqi Huang et al.
 - **方向**：Autoregressive and Streaming Video
-- **一句话**：论文研究因果流式视频生成中的参考引导主体切换：用户在视频生成过程中提供新的参考图像，系统需要替换原主体，同时保留场景并维持时间连续性。作者指出，缓存历史同时包含场景信息和旧主体信息，整体保留会阻碍切换，整体清除又会破坏场景；关键在于有选择地屏蔽旧主体对应的历史标记。ReCast 冻结因果生成骨干，仅训练参考分支和轻量主体定位模块。FCA 与参考条件 DMD…
+- **一句话**：ReCast 面向因果流式视频生成中的在线主体替换问题：用户在视频生成过程中提供新的参考图像，系统需要更换主体，同时保持原场景和时间连续性。论文发现，简单保留、重新计算或清空 KV 历史都无法兼顾这些目标，关键在于有选择地移除历史中属于旧主体的令牌。方法冻结因果生成骨干，仅通过少步条件对齐和参考条件分布匹配蒸馏适配参考分支，再利用参考注意力训练角色记忆来定…
 - **精读笔记**：[打开笔记](../notes/2026-12-25/2612.25882-recast-customizing-and-recasting-subjects-on-the.md)
 
 ## 快速浏览
 
-### 1. [ORIGIN-0: Embracing Action-Centric Physical AI Pretraining](http://arxiv.org/abs/2612.40796v1)
+### 1. [World2Code: Rethinking the Role of Video Diffusion in Code World Models](http://arxiv.org/abs/2612.41084v1)
+
+- **评分**：73/100
+- **作者**：Xuechen Wang, Yangguang Zhang, Yanming Yang et al.
+- **方向**：Video Generation, World Models
+- **一句话**：Video world models leverage video diffusion models to generate dynamic and interactive virtual worlds, yet struggle to maintain persistent world states and causal consistency.
+
+### 2. [ORIGIN-0: Embracing Action-Centric Physical AI Pretraining](http://arxiv.org/abs/2612.40796v1)
 
 - **评分**：72/100
 - **作者**：Zikang Zhou, Chantong Wang, Hongxin Chen et al.
 - **方向**：World Models
 - **一句话**：While multimodal large language models (MLLMs) have unlocked scaling in the digital world, the path toward physical intelligence remains fragmented across vision-language-action m…
-
-### 2. [Control Delayed, Not Denied: Low-Latency Video World Models with Speculative Camera Conditioning and Late-Arrival Correction](http://arxiv.org/abs/2612.38546v1)
-
-- **评分**：70/100
-- **作者**：Haolin Lu, Yanni Zhang, Jinxu Xiang et al.
-- **方向**：World Models
-- **一句话**：Recent video world models can generate realistic videos at real-time frame rates.
 
 ### 3. [Everett: Exact and Efficient State Restoration for Autoregressive World Models](http://arxiv.org/abs/2612.40198v1)
 
@@ -52,30 +52,30 @@
 - **方向**：World Models
 - **一句话**：Generative video models are rapidly evolving towards world models that serve as learned simulators for self-driving, robotics, and gameplay.
 
-### 4. [PAVE: Prompt-Aligned Video Exploration via Training-Free Inpainting-to-Video World Model](http://arxiv.org/abs/2612.37847v1)
-
-- **评分**：69/100
-- **作者**：Cheng Yang, Chen Shi, Li Jiang
-- **方向**：Video Generation, World Models
-- **一句话**：Generating explorable photorealistic worlds that faithfully follow text instructions while remaining consistent over long camera trajectories is essential for interactive world ge…
-
-### 5. [SolarWM-Lite: Less Is More for Interactive World Models](http://arxiv.org/abs/2612.39765v1)
+### 4. [SolarWM-Lite: Less Is More for Interactive World Models](http://arxiv.org/abs/2612.39765v1)
 
 - **评分**：64/100
 - **作者**：Junchao Huang, Shengju Qian, Zixin Zhang et al.
 - **方向**：World Models
 - **一句话**：Interactive video world models are usually improved with more data and more training steps, and each new capability often requires re-running the full pipeline of bidirectional tr…
 
-### 6. [JASPER: Joint Action-State Prediction with Embedding Regularization](http://arxiv.org/abs/2612.40588v1)
+### 5. [JASPER: Joint Action-State Prediction with Embedding Regularization](http://arxiv.org/abs/2612.40588v1)
 
 - **评分**：64/100
 - **作者**：Akash Karnatak, Abhishek Parmar, Anurag Maurya
 - **方向**：World Models
 - **一句话**：World-action models (WAMs) mostly use future prediction as a training signal and report limited benefit from imagining the future at test time.
 
-### 7. [WorldVerse: Any Views To Compose, One World To Traverse](http://arxiv.org/abs/2612.39578v1)
+### 6. [WorldVerse: Any Views To Compose, One World To Traverse](http://arxiv.org/abs/2612.39578v1)
 
 - **评分**：64/100
 - **作者**：Yuxue Yang, Chenjie Cao, Yisu Zhang et al.
 - **方向**：World Models
 - **一句话**：Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes.
+
+### 7. [Applications of world models in autonomous driving](http://arxiv.org/abs/2612.40879v1)
+
+- **评分**：64/100
+- **作者**：Zhengxian Chen, Pengyi Xiao, Boqi Li et al.
+- **方向**：World Models
+- **一句话**：World models for autonomous driving predict how traffic scenes evolve and are increasingly used for data generation, representation learning, simulation and planning.
