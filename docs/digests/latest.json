@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T16:59:54+00:00",
+  "generated_at": "2026-12-27T02:57:15+00:00",
   "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
   "papers": [
     {
@@ -26,13 +26,13 @@
       "comment": "16 pages, 7 figures",
       "score": 74,
       "priority": "must-read",
-      "summary_cn": "论文提出DIWM，用于在自动驾驶闭环仿真中建模反事实干预下不同驾驶风格引起的多智能体交互及其级联传播。模型通过共享场景编码、事实与反事实并行递归分支、普通运动与干预响应双路径网络、持久风格调制和成对响应残差，将局部车辆干预传播到周围交通参与者，并利用运动学约束执行器保证轨迹物理可行。随后，模型将轨迹输入基于3D高斯的4D场景渲染和NeoVerse视频扩散管线，生成与几何和轨迹一致的反事实视频。在Waymo数据集上的实验表明，DIWM在事实轨迹精度、交互传播、风格多样性、真实行为分布匹配和跟车响应预测方面整体优于基线，同时显著降低虚假响应和物理不合规行为。闭环测试显示，异质化交通流能发现更多制动和切入规划缺陷；消融实验表明，成对响应残差主要保证反事实不变性，递归状态反馈负责多跳传播，门控标量适配器抑制弱风格扰动的空间溢出。",
-      "contribution_cn": "1. 提出成对递归架构和双路径时空交互网络，从共享历史状态并行演化事实与反事实世界，显式分离直接干预响应和多智能体级联传播。2. 提出组合式风格调制与控制分解机制，通过持久风格嵌入、门控标量适配器和成对响应残差，将保守、正常、激进等风格映射为可控且物理有效的控制差异，同时保持事实一致性和无干预一致性。3. 设计带加速度、转向、横向加速度、横摆率和加加速度约束的运动学执行器，使递归 rollout 更符合车辆动力学。4. 构建从轨迹到4D场景渲染再到视频扩散生成的可追踪管线，在保持车辆几何、遮挡和轨迹对齐的同时生成反事实驾驶视频。5. 建立涵盖事实准确性、交互传播、风格多样性、物理合规性、闭环规划缺陷和轨迹—视频一致性的评测体系，并在Waymo数据上验证方法效果。",
-      "relevance_cn": "论文与研究重点高度相关。它是一个面向自动驾驶的动作/轨迹条件交互式视觉世界模型，能够在闭环递归仿真中根据源车辆的反事实动作和周围车辆的持久驾驶风格生成后续多智能体状态。其双路径交互网络和递归状态反馈直接处理因果交互传播；运动学约束执行器提高了闭环世界模型的物理可信度；4D高斯渲染与Wan 2.1 14B骨干的NeoVerse视频扩散模块则把动作和轨迹条件转化为几何一致的反事实视频。论文还涉及视频生成、扩散式视觉合成和闭环安全测试，但重点是交通场景中的轨迹级世界建模，而不是通用长视频、自回归视频生成、实时生成、蒸馏、稀疏注意力或缓存复用。",
-      "limitations_cn": "论文明确指出，反事实真实观测通常不可获得，因此风格适配依赖结合事实轨迹、IDM跟车偏好以及合流/交叉规则的离线物理引导教师，可能限制风格监督的真实性。论文还将未来工作列为：使用真实驾驶偏好进行语义化风格校准、扩展到多个并发干预源，以及增强现实世界泛化能力。实验主要基于Waymo Open Motion Dataset，视频评估仅覆盖23个场景、92段50帧、960×640的视频 rollout，因此对更长时域、更大规模场景和真实部署的有效性尚未充分验证。视频扩散结果虽然保持了轨迹几何对齐，但相较直接3D高斯渲染，NeoVerse的LPIPS、FID和FVD更高，说明其感知质量指标存在一定折衷。论文未报告实时推理速度、计算成本、蒸馏、稀疏注意力或缓存复用方面的结果。",
+      "summary_cn": "本文提出DIWM，用于在自动驾驶世界模型中模拟具有持久驾驶风格差异的多智能体反事实交互。模型从相同场景状态并行递归生成事实和反事实世界，通过普通运动与干预响应双路径网络、风格调制、成对响应残差以及运动学约束执行器，建模局部干预在交通参与者之间的多跳传播。随后，模型将轨迹驱动的四维场景渲染与NeoVerse视频扩散结合，生成与车辆几何和运动一致的反事实视频。在Waymo数据集上的实验表明，DIWM在事实预测、真实行为分布、交互传播、风格多样性和物理可行性方面总体优于基线，并能在闭环测试中发现更多规划器缺陷，同时保持较好的轨迹—视频对齐。",
+      "contribution_cn": "1. 提出成对递归架构和双路径时空交互网络，从共享历史状态并行演化事实与反事实交通世界，显式区分直接干预响应和多智能体传播响应。2. 提出组合式驾驶风格调制与控制分解机制，利用持久风格嵌入、门控标量适配器和成对响应残差，将保守、正常和激进风格映射为可控的异质行为，同时保持无干预时的事实一致性。3. 引入带加速度、曲率和加加速度约束的运动学执行器及递归状态反馈，使风格变化能够沿交互链传播并满足物理可行性。4. 构建从轨迹到四维几何渲染再到视频扩散的可追溯生成管线，生成与反事实车辆状态、遮挡关系和相机视角一致的视频。5. 在Waymo Open Motion Dataset上进行事实预测、行为分布、传播效果、物理合规性、闭环规划测试和视频一致性评估，验证了模型的有效性。",
+      "relevance_cn": "论文与研究重点高度相关。它是一个面向自动驾驶的动作和干预条件世界模型，能够在闭环递归模拟中根据指定车辆轨迹及其他车辆的驾驶风格生成多智能体响应。其成对事实—反事实建模、因果式交互传播和运动学约束直接涉及动作条件视觉世界模型与闭环仿真；递归状态反馈支持跨车辆、跨时间的长程传播，属于因果和自回归式世界演化。论文还将轨迹状态输入四维渲染和Wan 2.1 14B基础上的视频扩散模型，生成50帧、960×640的反事实视频，因此也涉及视频扩散和可控视频生成。论文没有重点研究实时生成、蒸馏、稀疏注意力或缓存复用；视频扩散部分主要作为轨迹驱动的视觉合成模块，而非提出新的扩散加速方法。",
+      "limitations_cn": "论文明确指出，真实配对的反事实观测通常不可获得，因此风格适配依赖融合事实轨迹、IDM跟驰偏好以及并线和交叉逻辑的离线物理引导教师，教师偏差可能影响反事实监督。模型目前主要使用保守、正常和激进三类离散风格，论文计划进一步使用真实驾驶偏好进行语义风格校准。当前设定主要围绕单个干预源展开，未来工作包括扩展到多个并发干预源。实验主要基于Waymo Open Motion Dataset，真实世界泛化能力仍需增强。视频验证仅覆盖23个场景、92个50帧视频序列，规模和时长有限。论文未明确说明模型的实际推理速度、计算成本，以及是否满足实时生成要求。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "世界模型能够支持自动驾驶的闭环安全测试，但许多面向视频的方法没有显式建模内生的多智能体交互和持续存在的驾驶风格异质性，从而限制了真实交互多样性的呈现。我们提出多样化交互世界模型（DIWM），通过成对递归架构，从共享的先验状态并行演化事实交通世界和反事实交通世界。DIWM结合双路径时空交互网络、组合式风格调制与控制分解模块，将不同的风格标签映射为异质化的控制调整，同时保持事实一致性。在Waymo Open Motion Dataset上，DIWM在事实准确性、交互传播和虚假响应抑制方面优于现有最先进基线，并使物理有效的风格多样性提升至三倍以上。在留出的真实驾驶操作上，它取得了最低的行为分布差异和跟车轨迹误差，并且是唯一满足物理加加速度约束、消除虚假安全规避假象的方法。在闭环测试中，风格多样的交通流发现的制动规划器缺陷数量是同质化仿真的1.7至2.9倍；结合式4D渲染与视频扩散能够合成几何对齐且无轨迹漂移的反事实视频。因此，DIWM为安全测试和可控驾驶视频生成提供了物理合规的基础。",
-      "note_path": "2026-12-26/2612.40652-inferring-counterfactual-traffic-worlds-under-he.md"
+      "abstract_cn": "世界模型能够支持自动驾驶的闭环安全测试，但许多面向视频的方法没有显式建模多智能体的内生交互以及持续存在的驾驶风格异质性，从而限制了真实交互的多样性。我们提出多样化交互世界模型（DIWM），通过成对递归架构，从共享的先验状态同时演化事实交通世界与反事实交通世界。该模型结合双路径时空交互网络，以及组合式风格调制与控制分解模块，将不同的风格标签映射为异质化的控制调整，同时保持事实一致性。在Waymo Open Motion Dataset上，DIWM在事实准确性、交互传播和虚假响应抑制方面优于现有最先进基线，并使物理有效的风格多样性提高到三倍以上。在留出的真实驾驶操作上，DIWM取得了最低的行为分布差异和跟随车辆轨迹误差，并且是唯一满足物理加加速度约束、消除虚假安全规避假象的方法。在闭环测试中，风格多样的交通流发现的制动规划器缺陷数量是同质化模拟的1.7至2.9倍；同时，耦合的四维渲染与视频扩散能够合成几何对齐且无轨迹漂移的反事实视频。因此，DIWM为安全测试和可控驾驶视频生成提供了符合物理规律的基础。",
+      "note_path": "2026-12-27/2612.40652-inferring-counterfactual-traffic-worlds-under-he.md"
     },
     {
       "id": "2612.39090",
@@ -59,13 +59,13 @@
       "comment": "Project Page: https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/",
       "score": 74,
       "priority": "must-read",
-      "summary_cn": "论文提出 StreamRender-H3，将确定性的代码游戏引擎与流式视频扩散渲染器分离：前者负责地图、物理、碰撞和相机状态，后者依据逐帧扁平语义地图、初始参考图像和固定文本提示生成照片级视频。系统结合滑动窗口双向注意力、Resampling Forcing、三分支结构引导拟合、两步流式 DMD、因果 VAE 以及多 GPU 推理优化，在赛车场景中实现了 24 fps、连续一分钟的实时交互式渲染，并支持同一状态流的外观重设。",
-      "contribution_cn": "1. 提出基于扁平语义地图接口的世界模拟与视觉渲染解耦架构，使代码引擎提供确定性状态、物理和几何，而扩散模型独立生成材质、光照、天气和风格。2. 设计两步流式视频扩散渲染方案，结合汇聚区与历史窗口、前缀缓存、Resampling Forcing、三分支文本/语义引导拟合，以及带短跨度时间提示判别器的流式 DMD。3. 构建 Fast Causal H3 VAE，通过层剪枝、严格因果时空处理、KV 缓存、蒸馏和自动化内核优化，在保持较高细节的同时将 720p 两潜变量帧解码延迟降至 23.8 毫秒。4. 在八张 GB200 GPU 上利用 Ulysses 并行、静态上下文 KV 缓存、AdaLN 缓存、FlashAttention-4 和持久化 KV 布局，将两步 DiT 延迟降至 217.96 毫秒。5. 在多赛道、多光照和多车辆涂装的连续一分钟赛车驾驶中验证长时稳定性、语义对齐、外观解耦和实例外观持久性。",
-      "relevance_cn": "与视频生成和视频扩散直接相关：系统以视频扩散模型进行受语义结构控制的照片级视频合成。与动作条件视觉世界模型和闭环模拟相关：用户的转向、油门和刹车输入驱动代码引擎的确定性状态转移，生成的语义帧再由渲染器转化为可观看视频，形成逐块闭环交互。与自回归、因果、流式和长视频生成相关：模型以滑动窗口和历史状态逐块生成，在两步去噪下连续运行一分钟；因果 VAE 仅使用当前及过去潜变量，避免未来帧等待。与实时生成、蒸馏、稀疏/高效注意力和缓存复用相关：论文采用流式 DMD 将生成压缩为每块两步，使用前缀 KV 缓存、AdaLN 投影缓存、持久化 KV、FlashAttention-4、上下文并行和因果解码，实现 24 fps 交互式预算。",
-      "limitations_cn": "论文明确指出系统目前仅在赛车场景和追逐视角上训练与评估，尚未验证更广泛的游戏类型、摄像机视角、室内环境或开放世界，也未量化域适应所需的数据规模。部署依赖完整的 MiniMax-H3 DiT 和八张 NVIDIA GB200 GPU，尚未实现面向消费级设备的单 GPU 部署。扁平类别语义图会将同类实例标记为相同颜色，多车辆等多实例的区分主要依赖视觉历史和文本上下文，可能影响身份稳定性。论文未报告系统与其他实时交互式世界模型的系统性定量质量比较，也未提供更广泛场景下的失败率或长期稳定性统计。",
+      "summary_cn": "论文提出 StreamRender-H3，将确定性的代码游戏引擎与流式视频扩散渲染器分离：前者负责地图、物理、碰撞和相机状态，后者依据逐帧扁平语义地图、开场参考图像和固定文本提示生成逼真视频。系统通过滑动窗口中的锚点与历史上下文、Resampling Forcing、三分支结构引导拟合和流式 DMD，将每个视频块的生成压缩为两步去噪；同时构建严格因果的 Fast Causal H3 VAE，并使用 Sol-Engine、KV 缓存和 FlashAttention-4 加速部署。在赛车实验中，系统实现了 24 fps 交互式渲染，并展示了跨赛道、光照和车辆涂装的一分钟连续生成。",
+      "contribution_cn": "1. 提出基于扁平语义地图接口的世界模拟与视觉渲染解耦框架，使代码引擎提供确定性状态和物理规则，扩散模型独立控制外观。 2. 设计结合持久锚点、近期历史、前缀缓存、Resampling Forcing、三分支结构引导拟合和流式 DMD 的两步流式视频扩散渲染器。 3. 构建 Fast Causal H3 VAE，通过层裁剪、严格因果时空解码、KV 缓存和自动化内核优化，在保持较高重建质量的同时显著降低解码延迟。 4. 基于八张 GB200 GPU 和 Sol-Engine，结合静态上下文 KV 缓存、AdaLN 缓存、FlashAttention-4 及持久化 KV 布局，实现实时流式推理。 5. 在 24 fps 赛车闭环场景中验证连续一分钟生成、语义结构对齐、风格重绘和多车辆外观持久性。",
+      "relevance_cn": "与研究重点高度相关。该工作直接研究视频扩散、流式生成、因果解码和长视频自回归稳定性；通过两步 DMD、Resampling Forcing、滑动窗口锚点与历史缓存降低生成延迟并抑制长序列漂移。它还构建了动作条件的闭环视觉世界系统：用户的转向、油门和制动输入先驱动确定性的代码游戏引擎，再通过语义流传递给视频扩散渲染器。静态上下文 KV 缓存、AdaLN 投影缓存、FlashAttention-4 和因果 VAE 则对应实时生成、稀疏或高效注意力以及缓存复用方向。与完全神经化的动作条件世界模型不同，该方法将规则、物理和状态转移保留在显式代码引擎中，扩散模型主要承担视觉渲染。",
+      "limitations_cn": "论文明确指出以下局限：模型目前仅在赛车场景和追逐相机视角下训练与评估，尚未验证更广泛的游戏类型、相机视角、室内环境或开放世界，也未量化领域适配所需的数据规模；部署依赖八张 NVIDIA GB200 GPU 上的完整 MiniMax-H3 DiT，尚未实现面向消费级单 GPU 的压缩部署；扁平类别语义图会将同类实例赋予相同颜色，多辆同类车辆的实例区分和身份跟踪主要依赖视觉历史与文本上下文，可能影响多对象身份稳定性。论文未明确说明更广泛场景下的定量画质、端到端联合延迟，以及与其他闭环世界模型的系统性比较。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "交互式世界必须在用户输入下保持确定性的状态转移，同时实时合成连贯、照片级真实感的视频。纯神经世界模型能够提供灵活的视觉外观，但难以实现精确的几何结构、物理规律以及长时间游玩过程中的持久地图一致性。传统游戏引擎能够执行明确规则并提供可靠状态，但其视觉保真度仍依赖定制的三维资产和着色器。我们提出 StreamRender-H3，一种实时交互式渲染框架，通过扁平语义地图接口将世界模拟与视觉合成解耦。代码游戏引擎维护地图、物理、碰撞和相机姿态，并将每一帧的语义地图发送给一个基于 MiniMax-H3 Ref2VA 微调的流式视频扩散渲染器。视觉外观由一张初始参考图像和在整个会话中保持不变的结构化文本提示独立控制。为实现实时流式生成，渲染器在包含持久汇聚区和近期历史的滑动窗口内，对每个视频块进行双向去噪。我们使用教师强制、Resampling Forcing 以及针对文本和语义输入的三分支引导拟合进行模型预训练，随后采用流式分布匹配蒸馏（DMD）和短跨度原生双向判别器，使部署后的生成器能够通过两步去噪生成每个视频块。为消除解码瓶颈，我们通过自动化编码代理循环和内核优化构建了 Fast Causal H3 VAE；它在单张 NVIDIA GB200 GPU 上以 23.8 毫秒解码 720p 分辨率下的两个潜变量帧，相比发布版解码器提速 13.7 倍，同时达到 33.04 dB 的 PSNR。在八张 GB200 GPU 上通过 Sol-Engine 部署，并结合静态上下文 KV 缓存、AdaLN 投影缓存和针对 Blackwell 优化的 FlashAttention-4，两步扩散渲染器的每次流式处理延迟达到 218 毫秒，相比 PyTorch 基线提速 3.67 倍。我们在 1344×768 分辨率和 24 fps 的赛车场景中验证了 StreamRender-H3：单个模型仅依据语义流，在不同赛道、光照风格和车辆涂装下渲染了 20 段连续一分钟的驾驶过程。",
-      "note_path": "2026-12-26/2612.39090-streamrender-h3-interactive-coding-worlds-with-r.md"
+      "abstract_cn": "交互式世界必须在用户输入下保持确定性的状态转移，同时实时合成连贯、逼真的视频。纯神经世界模型能够提供灵活的视觉外观，但难以保证精确的几何结构、物理规律以及长时间游玩过程中的地图持久一致性。传统游戏引擎能够执行明确规则并提供可靠状态，但其视觉保真度仍依赖定制的三维资产和着色器。我们提出 StreamRender-H3，一种实时交互式渲染框架，通过扁平语义地图接口将世界模拟与视觉合成解耦。代码游戏引擎维护地图、物理、碰撞和相机姿态，并将每一帧的语义地图发送给一个基于 MiniMax-H3 Ref2VA 微调的流式视频扩散渲染器。视觉外观由单张开场参考图像和在整个会话中保持不变的结构化文本提示独立控制。为实现实时流式生成，渲染器在包含持久锚点和近期历史的滑动窗口内对每个视频块进行双向去噪。我们使用教师强制、Resampling Forcing 以及针对文本和语义输入的三分支引导拟合进行模型预训练，随后采用流式分布匹配蒸馏（DMD）和短跨度原生双向判别器，使部署后的生成器能够通过两步去噪生成每个视频块。为消除解码瓶颈，我们通过自动化编码代理循环和内核优化构建了 Fast Causal H3 VAE；它在单张 NVIDIA GB200 GPU 上以 23.8 毫秒解码 720p 分辨率下的两个潜变量帧，相比发布版解码器实现 13.7 倍加速，同时达到 33.04 dB 的 PSNR。在八张 GB200 GPU 上通过 Sol-Engine 部署，并结合静态上下文 KV 缓存、AdaLN 投影缓存和针对 Blackwell 优化的 FlashAttention-4，两步扩散渲染器的每个流式步骤耗时达到 218 毫秒，相比 PyTorch 基线实现 3.67 倍加速。我们在 1344×768 分辨率和 24 fps 的赛车场景中验证了 StreamRender-H3：单个模型仅依据语义流，在不同赛道、光照风格和车辆涂装下渲染了 20 段连续一分钟的驾驶过程。",
+      "note_path": "2026-12-27/2612.39090-streamrender-h3-interactive-coding-worlds-with-r.md"
     },
     {
       "id": "2612.25882",
@@ -92,13 +92,13 @@
       "comment": "Project page: https://wenc-k.github.io/ReCast-page/",
       "score": 73,
       "priority": "must-read",
-      "summary_cn": "ReCast 研究因果流式视频生成中的在线主体替换问题：在生成过程中更新参考图像时，既要让新主体替换旧主体，又要保留原场景和运动连续性。方法冻结因果生成骨干，仅通过少步条件对齐和参考条件分布匹配蒸馏训练参考分支，并利用参考注意力训练角色记忆，以定位缓存历史中属于旧主体的令牌。参考更新后，记忆引导的历史路由只屏蔽旧主体令牌，保留其余场景历史。实验表明，该方法在 1.3B 规模下具有很低的生成延迟，并在 SwitchBench 上显著优于保留、重缓存、清空或随机屏蔽历史等策略。",
-      "contribution_cn": "1. 提出一种适用于因果流式生成器的轻量级主体到视频管线：通过少步条件对齐和参考条件分布匹配蒸馏，仅训练参考分支，使其适配冻结的少步因果骨干网络。\\n2. 提出 ReCast 在线主体切换模块：角色记忆从生成器自身的参考注意力中预测主体位置，记忆引导的历史路由在参考更新后屏蔽旧主体令牌，同时保留场景上下文。该模块仅增加约 246 万个参数和约 2% 的每块生成时间。\\n3. 提出 SwitchBench，包括 162 个测试案例、5 类主体和 3 个切换位置，用于共同评估主体替换、场景保持和时间连续性。\\n4. 在 LongLive 和 Causal Forcing 两个骨干上分别达到 87.2% 和 83.4% 的主体切换成功率，并以超过十倍的低延迟实现具有竞争力的主体保真度。",
-      "relevance_cn": "该工作直接对应视频生成与视频扩散领域中的因果、流式和长视频生成问题。它允许在视频持续生成时通过新参考图像在线更换主体，不必重新开始生成，适合交互式视频编辑和持续世界模拟。其核心贡献是对缓存历史进行内容感知的稀疏访问：利用参考注意力定位主体，并选择性屏蔽相关历史令牌，从而在保持场景与时间连续性的同时完成主体替换。这与实时生成、缓存复用和高效注意力密切相关；冻结骨干、轻量训练和每块仅约 2% 的额外开销也支持低延迟应用。论文主要关注参考引导的主体切换，而不是动作条件控制或闭环物理世界建模。",
-      "limitations_cn": "论文未明确系统讨论方法的局限性。根据实验设置可见，其评估主要基于 1.3B 规模的 LongLive 和 Causal Forcing 两个骨干，以及 162 个 SwitchBench 案例；对更大规模模型、更复杂多主体场景和更长时间跨度的泛化仍缺乏证据。角色记忆的训练标签依赖 Grounding DINO、SAM2 和 DINO 特征匹配生成的分割结果，尽管推理时不需要这些外部模型，训练标签质量可能影响性能。方法还依赖参考注意力能够可靠反映主体位置，并通过固定阈值和膨胀操作进行历史屏蔽；主体严重遮挡、快速运动、多个相似主体或主体与背景高度交叠时的表现未被充分说明。",
+      "summary_cn": "论文研究因果流式视频生成中的参考引导主体切换问题：用户在视频生成过程中提供新的主体参考图像，系统需要替换旧主体，同时保持场景和运动连续。作者发现，缓存历史不能整体保留或整体丢弃，关键在于识别并移除其中属于旧主体的标记。ReCast 冻结因果生成骨干，仅通过少步条件对齐和参考条件分布匹配蒸馏校准参考分支，再利用 Role Memory 从参考注意力中预测主体位置，并通过 Memory-Guided History Routing 屏蔽旧主体历史。实验表明，该方法在 1.3B 规模下具有较高的主体保真度和超过 10 倍的延迟优势；在新建的 162 例 SwitchBench 上，能够较好地兼顾主体替换、场景保持与时间连续性。",
+      "contribution_cn": "1. 提出一种面向因果流式生成器的轻量级主体到视频生成方案，通过少步条件对齐和参考条件分布匹配蒸馏，仅训练参考分支并保持因果骨干冻结。\\n2. 提出 Role Memory，从生成器自身的参考注意力中读取并保存历史标记对应的主体位置。\\n3. 提出 Memory-Guided History Routing，在参考更新后仅屏蔽旧主体的历史标记，从而保留场景上下文和时间信息。\\n4. 提出 SwitchBench，一个包含 162 个案例、5 类主体和 3 个切换位置的主体切换基准，用共享前缀评估主体替换、场景保持和时间连续性。\\n5. 在 LongLive 和 Causal Forcing 两个骨干上取得 87.2% 和 83.4% 的切换成功率，并以约 2.46M 个额外参数和约 2% 的每块生成时间开销实现切换。",
+      "relevance_cn": "论文与研究重点高度相关。它直接研究因果、流式和长视频生成中的在线条件更新，并通过缓存历史的选择性路由解决参考主体动态替换问题。Role Memory 利用注意力信息定位主体，Memory-Guided History Routing 则属于缓存复用与稀疏历史访问机制，可在不重建整个历史的情况下实现实时切换。冻结骨干、轻量分支训练、少步蒸馏和低延迟设计也与实时生成及蒸馏方向直接相关。论文主要面向参考图像驱动的主体切换，而不是动作条件视觉世界模型或闭环动作模拟；不过其因果历史管理和在线条件更新机制可为这些任务提供技术参考。",
+      "limitations_cn": "论文的评估主要集中在参考图像引导的主体替换，不涵盖动作条件控制、交互式闭环环境模拟或显式世界模型能力。实验规模和范围有限：SwitchBench 只有 162 个案例，覆盖 5 类主体和 3 个切换位置。方法依赖生成器参考注意力能够提供可靠的主体位置线索，注意力定位不准确时可能导致旧主体残留或场景失真。主体切换仍会带来一定上下文失真，ReCast 的 LPIPS 和运动平滑度并未达到无切换基线。论文还指出降低主体阈值或扩大膨胀范围会提高切换成功率，但会牺牲场景保持。对于更复杂的多主体、频繁连续切换、长时间滚动生成以及超出实验分布的场景，论文未明确说明。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "参考引导的主体切换，是指在因果流式视频生成过程中接收到新的参考图像时，替换视频中的主体。一次成功的切换必须同时替换主体、保留场景并延续视频。然而，改变主体会使缓存历史与新参考部分不兼容，而相同的历史对于场景和时间连续性仍然至关重要。因此，保留或重新缓存历史会保留原主体，而丢弃历史又会丢失场景。我们发现，切换结果取决于移除的是历史中的哪一部分，而不是移除多少历史；同时，生成器的参考注意力包含主体位置的线索。基于此，我们提出 ReCast：冻结因果骨干网络，仅训练轻量组件。少步条件对齐和参考条件分布匹配蒸馏，将预训练的参考分支校准到少步骨干网络上。角色记忆利用一个小型头部从注意力分数中读取每个主体的位置图；当参考更新后，记忆引导的历史路由会在后续视频块中屏蔽原主体的令牌。我们还提出了用于主体切换的 SwitchBench 基准。在同等规模的主体到视频模型中，ReCast 以低十倍以上的延迟取得了领先的主体保真度。在 SwitchBench 上，ReCast 在两个骨干网络上分别有 87.2% 和 83.4% 的案例成功切换主体，而保留或重新缓存历史的成功率最高不超过 11.3%；与此同时，其上下文失真低于丢弃历史方案的五分之一。",
-      "note_path": "2026-12-26/2612.25882-recast-customizing-and-recasting-subjects-on-the.md"
+      "abstract_cn": "参考引导的主体切换，是指在因果流式视频生成过程中，当新的参考图像到达时替换视频中的主体。成功的切换必须同时替换主体、保留场景并延续视频。然而，主体变化会使缓存历史与新参考部分不兼容，而相同的历史对于场景和时间连续性又至关重要。因此，保留或重新缓存历史会保留先前主体，而丢弃历史则会丢失场景。我们发现，结果取决于移除的是历史的哪一部分，而不是移除多少历史；同时，生成器的参考注意力包含主体位置的线索。基于此，我们提出 ReCast：冻结因果骨干网络，仅训练轻量组件。少步条件对齐和参考条件分布匹配蒸馏，将预训练的参考分支校准到少步骨干网络。Role Memory 使用一个小型头部从注意力分数中读取每个主体的位置图；当参考发生更新后，Memory-Guided History Routing 会在后续视频块中屏蔽先前主体的历史标记。我们还提出了用于主体切换的 SwitchBench 基准。在同等规模的主体到视频模型中，ReCast 以低超过 10 倍的延迟取得领先的主体保真度。在 SwitchBench 上，它在两个骨干网络上的主体切换成功率分别达到 87.2% 和 83.4%；相比之下，保留或重新缓存历史的成功率最高仅为 11.3%，且其上下文失真低于清除历史时的五分之一。",
+      "note_path": "2026-12-27/2612.25882-recast-customizing-and-recasting-subjects-on-the.md"
     },
     {
       "id": "2612.41084",
@@ -280,39 +280,6 @@
       "assessment_source": "heuristic"
     },
     {
-      "id": "2612.39578",
-      "date": "2026-12-23",
-      "topics": [
-        "World Models"
-      ],
-      "title": "WorldVerse: Any Views To Compose, One World To Traverse",
-      "abstract": "Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes. View-based models synthesize separated views without guaranteeing trajectory smoothness, whereas trajectory-based video models waste computation on transition frames and weaken consistency across routes and revisits. We introduce WorldVerse, a versatile video-diffusion world model unifying precise camera control, flexible view organization, and consistent cross-view synthesis through three designs. First, frame-wise VAE latents and bidirectional joint attention decouple views from sequential clips to compose discrete, continuous, and hybrid layouts in one pass. Second, Rank-Based Rotary Positional Encoding (RankRoPE) replaces frame indices with pose ranks for trajectory smoothness, permutation invariance, and spatial memory across revisits. Third, unified 3D rendering guidance injects point-cloud or 3D Gaussian Splatting (3DGS) priors alongside Plücker rays and camera-only training to preserve generative priors across unobserved and corrupted regions. We further adapt WorldVerse into a 4-step autoregressive variant for streaming, long-horizon exploration. Experiments show that WorldVerse excels in single-image exploration with precise camera control and spatial memory, sparse-view novel view synthesis, and 3DGS enhancement. Our project page is available at https://world-verse.github.io.",
-      "authors": [
-        "Yuxue Yang",
-        "Chenjie Cao",
-        "Yisu Zhang",
-        "Xuhui Zuo",
-        "Yuyang Yin",
-        "Junta Wu",
-        "Lue Fan",
-        "Chunchao Guo",
-        "Tengfei Wang",
-        "Zhaoxiang Zhang"
-      ],
-      "url": "http://arxiv.org/abs/2612.39578v1",
-      "categories": [
-        "cs.CV"
-      ],
-      "comment": "Project Page: https://world-verse.github.io",
-      "score": 64,
-      "priority": "skim",
-      "summary_cn": "Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes.",
-      "contribution_cn": "We introduce WorldVerse, a versatile video-diffusion world model unifying precise camera control, flexible view organization, and consistent cross-view synthesis through three designs.",
-      "relevance_cn": "匹配研究线：streaming video, world model；关键词：world model, autoregressive, streaming",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
       "id": "2612.40879",
       "date": "2026-12-24",
       "topics": [
@@ -344,6 +311,39 @@
       "summary_cn": "World models for autonomous driving predict how traffic scenes evolve and are increasingly used for data generation, representation learning, simulation and planning.",
       "contribution_cn": "To assess how long predictions remain useful for a particular task, we propose reporting the credible rollout horizon.",
       "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, action-conditioned, closed-loop, driving, simulation, real-time",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.39578",
+      "date": "2026-12-23",
+      "topics": [
+        "World Models"
+      ],
+      "title": "WorldVerse: Any Views To Compose, One World To Traverse",
+      "abstract": "Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes. View-based models synthesize separated views without guaranteeing trajectory smoothness, whereas trajectory-based video models waste computation on transition frames and weaken consistency across routes and revisits. We introduce WorldVerse, a versatile video-diffusion world model unifying precise camera control, flexible view organization, and consistent cross-view synthesis through three designs. First, frame-wise VAE latents and bidirectional joint attention decouple views from sequential clips to compose discrete, continuous, and hybrid layouts in one pass. Second, Rank-Based Rotary Positional Encoding (RankRoPE) replaces frame indices with pose ranks for trajectory smoothness, permutation invariance, and spatial memory across revisits. Third, unified 3D rendering guidance injects point-cloud or 3D Gaussian Splatting (3DGS) priors alongside Plücker rays and camera-only training to preserve generative priors across unobserved and corrupted regions. We further adapt WorldVerse into a 4-step autoregressive variant for streaming, long-horizon exploration. Experiments show that WorldVerse excels in single-image exploration with precise camera control and spatial memory, sparse-view novel view synthesis, and 3DGS enhancement. Our project page is available at https://world-verse.github.io.",
+      "authors": [
+        "Yuxue Yang",
+        "Chenjie Cao",
+        "Yisu Zhang",
+        "Xuhui Zuo",
+        "Yuyang Yin",
+        "Junta Wu",
+        "Lue Fan",
+        "Chunchao Guo",
+        "Tengfei Wang",
+        "Zhaoxiang Zhang"
+      ],
+      "url": "http://arxiv.org/abs/2612.39578v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project Page: https://world-verse.github.io",
+      "score": 64,
+      "priority": "skim",
+      "summary_cn": "Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes.",
+      "contribution_cn": "We introduce WorldVerse, a versatile video-diffusion world model unifying precise camera control, flexible view organization, and consistent cross-view synthesis through three designs.",
+      "relevance_cn": "匹配研究线：streaming video, world model；关键词：world model, autoregressive, streaming",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     }

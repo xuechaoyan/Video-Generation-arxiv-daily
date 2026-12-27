@@ -1,6 +1,6 @@
 # Generation Research Daily Digest
 
-> 生成时间：2026-12-26T16:59:54+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
+> 生成时间：2026-12-27T02:57:15+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
 > 精读只保留短目录；详细笔记按日期放在 [docs/notes](../notes/index.md)。
 
 ## 优先精读
@@ -10,24 +10,24 @@
 - **评分**：74/100
 - **作者**：Jipu Li, Shan Tian, Marco Diana et al.
 - **方向**：World Models
-- **一句话**：论文提出DIWM，用于在自动驾驶闭环仿真中建模反事实干预下不同驾驶风格引起的多智能体交互及其级联传播。模型通过共享场景编码、事实与反事实并行递归分支、普通运动与干预响应双路径网络、持久风格调制和成对响应残差，将局部车辆干预传播到周围交通参与者，并利用运动学约束执行器保证轨迹物理可行。随后，模型将轨迹输入基于3D高斯的4D场景渲染和NeoVerse视频扩散管…
-- **精读笔记**：[打开笔记](../notes/2026-12-26/2612.40652-inferring-counterfactual-traffic-worlds-under-he.md)
+- **一句话**：本文提出DIWM，用于在自动驾驶世界模型中模拟具有持久驾驶风格差异的多智能体反事实交互。模型从相同场景状态并行递归生成事实和反事实世界，通过普通运动与干预响应双路径网络、风格调制、成对响应残差以及运动学约束执行器，建模局部干预在交通参与者之间的多跳传播。随后，模型将轨迹驱动的四维场景渲染与NeoVerse视频扩散结合，生成与车辆几何和运动一致的反事实视频。…
+- **精读笔记**：[打开笔记](../notes/2026-12-27/2612.40652-inferring-counterfactual-traffic-worlds-under-he.md)
 
 ### 2. [StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render](http://arxiv.org/abs/2612.39090v1)
 
 - **评分**：74/100
 - **作者**：Yanzuo Lu, Tian Ye, Yitong Li et al.
 - **方向**：World Models
-- **一句话**：论文提出 StreamRender-H3，将确定性的代码游戏引擎与流式视频扩散渲染器分离：前者负责地图、物理、碰撞和相机状态，后者依据逐帧扁平语义地图、初始参考图像和固定文本提示生成照片级视频。系统结合滑动窗口双向注意力、Resampling Forcing、三分支结构引导拟合、两步流式 DMD、因果 VAE 以及多 GPU 推理优化，在赛车场景中实现了…
-- **精读笔记**：[打开笔记](../notes/2026-12-26/2612.39090-streamrender-h3-interactive-coding-worlds-with-r.md)
+- **一句话**：论文提出 StreamRender-H3，将确定性的代码游戏引擎与流式视频扩散渲染器分离：前者负责地图、物理、碰撞和相机状态，后者依据逐帧扁平语义地图、开场参考图像和固定文本提示生成逼真视频。系统通过滑动窗口中的锚点与历史上下文、Resampling Forcing、三分支结构引导拟合和流式 DMD，将每个视频块的生成压缩为两步去噪；同时构建严格因果的 F…
+- **精读笔记**：[打开笔记](../notes/2026-12-27/2612.39090-streamrender-h3-interactive-coding-worlds-with-r.md)
 
 ### 3. [ReCast: Customizing and Recasting Subjects on the Fly in Streaming Video Generation](http://arxiv.org/abs/2612.25882v2)
 
 - **评分**：73/100
 - **作者**：Wenchuan Wang, Shaojin Wu, Mengqi Huang et al.
 - **方向**：Autoregressive and Streaming Video
-- **一句话**：ReCast 研究因果流式视频生成中的在线主体替换问题：在生成过程中更新参考图像时，既要让新主体替换旧主体，又要保留原场景和运动连续性。方法冻结因果生成骨干，仅通过少步条件对齐和参考条件分布匹配蒸馏训练参考分支，并利用参考注意力训练角色记忆，以定位缓存历史中属于旧主体的令牌。参考更新后，记忆引导的历史路由只屏蔽旧主体令牌，保留其余场景历史。实验表明，该方法…
-- **精读笔记**：[打开笔记](../notes/2026-12-26/2612.25882-recast-customizing-and-recasting-subjects-on-the.md)
+- **一句话**：论文研究因果流式视频生成中的参考引导主体切换问题：用户在视频生成过程中提供新的主体参考图像，系统需要替换旧主体，同时保持场景和运动连续。作者发现，缓存历史不能整体保留或整体丢弃，关键在于识别并移除其中属于旧主体的标记。ReCast 冻结因果生成骨干，仅通过少步条件对齐和参考条件分布匹配蒸馏校准参考分支，再利用 Role Memory 从参考注意力中预测主体…
+- **精读笔记**：[打开笔记](../notes/2026-12-27/2612.25882-recast-customizing-and-recasting-subjects-on-the.md)
 
 ## 快速浏览
 
@@ -66,16 +66,16 @@
 - **方向**：World Models
 - **一句话**：World-action models (WAMs) mostly use future prediction as a training signal and report limited benefit from imagining the future at test time.
 
-### 6. [WorldVerse: Any Views To Compose, One World To Traverse](http://arxiv.org/abs/2612.39578v1)
-
-- **评分**：64/100
-- **作者**：Yuxue Yang, Chenjie Cao, Yisu Zhang et al.
-- **方向**：World Models
-- **一句话**：Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes.
-
-### 7. [Applications of world models in autonomous driving](http://arxiv.org/abs/2612.40879v1)
+### 6. [Applications of world models in autonomous driving](http://arxiv.org/abs/2612.40879v1)
 
 - **评分**：64/100
 - **作者**：Zhengxian Chen, Pengyi Xiao, Boqi Li et al.
 - **方向**：World Models
 - **一句话**：World models for autonomous driving predict how traffic scenes evolve and are increasingly used for data generation, representation learning, simulation and planning.
+
+### 7. [WorldVerse: Any Views To Compose, One World To Traverse](http://arxiv.org/abs/2612.39578v1)
+
+- **评分**：64/100
+- **作者**：Yuxue Yang, Chenjie Cao, Yisu Zhang et al.
+- **方向**：World Models
+- **一句话**：Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes.
