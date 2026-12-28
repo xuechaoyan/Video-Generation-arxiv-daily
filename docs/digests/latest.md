@@ -1,6 +1,6 @@
 # Generation Research Daily Digest
 
-> 生成时间：2026-12-27T17:31:52+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
+> 生成时间：2026-12-28T03:29:24+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
 > 精读只保留短目录；详细笔记按日期放在 [docs/notes](../notes/index.md)。
 
 ## 优先精读
@@ -10,24 +10,24 @@
 - **评分**：74/100
 - **作者**：Jipu Li, Shan Tian, Marco Diana et al.
 - **方向**：World Models
-- **一句话**：论文提出DIWM，用于在自动驾驶闭环仿真中建模驾驶风格异质性及其沿多车辆交互链的传播。模型通过共享场景编码、事实/反事实成对递归分支、普通运动与干预响应双路径网络、风格调制控制分解以及带加速度、曲率和加加速度约束的运动学执行器，生成物理可行的多智能体轨迹。随后利用3D高斯渲染和基于Wan 2.1 14B的NeoVerse视频扩散，将轨迹转换为几何一致的反事…
-- **精读笔记**：[打开笔记](../notes/2026-12-27/2612.40652-inferring-counterfactual-traffic-worlds-under-he.md)
+- **一句话**：论文提出DIWM，用配对递归架构并行演化事实与反事实交通世界，通过双路径时空交互网络建模普通运动和干预响应，再利用持久化的保守、正常、激进驾驶风格调制控制输出。运动学约束执行器和递归状态反馈使局部风格变化能够沿多车辆交互链传播；随后，轨迹驱动的4D高斯渲染与视频扩散生成几何一致的反事实视频。在Waymo数据集上的实验表明，DIWM在轨迹预测、交互传播、行为…
+- **精读笔记**：[打开笔记](../notes/2026-12-28/2612.40652-inferring-counterfactual-traffic-worlds-under-he.md)
 
 ### 2. [StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render](http://arxiv.org/abs/2612.39090v1)
 
 - **评分**：74/100
 - **作者**：Yanzuo Lu, Tian Ye, Yitong Li et al.
 - **方向**：World Models
-- **一句话**：论文提出 StreamRender-H3，将确定性的代码游戏引擎与流式视频扩散渲染器分离：前者负责地图、物理、碰撞和相机状态，后者依据逐帧扁平语义地图、开场参考图和固定文本提示生成照片级视频。系统结合滑动窗口双向注意力、历史重采样、三分支结构引导拟合、两步流式 DMD、因果 VAE 以及多 GPU 推理优化，在赛车场景中实现了长达一分钟的连续实时渲染和外观…
-- **精读笔记**：[打开笔记](../notes/2026-12-27/2612.39090-streamrender-h3-interactive-coding-worlds-with-r.md)
+- **一句话**：论文提出 StreamRender-H3，将确定性的代码游戏引擎与流式视频扩散渲染器分离：前者维护地图、物理、碰撞和相机状态，后者依据逐帧扁平语义地图、初始参考图像和固定文本提示生成逼真视频。系统结合滑动窗口中的锚点与历史上下文、Resampling Forcing、三分支结构引导拟合和两步流式 DMD，配合因果 VAE 与多 GPU 推理优化，在赛车场景…
+- **精读笔记**：[打开笔记](../notes/2026-12-28/2612.39090-streamrender-h3-interactive-coding-worlds-with-r.md)
 
 ### 3. [ReCast: Customizing and Recasting Subjects on the Fly in Streaming Video Generation](http://arxiv.org/abs/2612.25882v2)
 
 - **评分**：73/100
 - **作者**：Wenchuan Wang, Shaojin Wu, Mengqi Huang et al.
 - **方向**：Autoregressive and Streaming Video
-- **一句话**：论文研究因果流式视频生成中的参考引导主体切换问题：在不重启生成的情况下，使用新参考图像替换视频主体，同时保持场景和运动连续性。作者提出 ReCast，通过少步条件对齐与参考条件分布匹配蒸馏，使轻量参考分支适配冻结的因果骨干；再利用生成器参考注意力训练角色记忆，定位缓存历史中的主体令牌，并通过记忆引导历史路由仅屏蔽旧主体、保留背景和时序上下文。作者还构建了包…
-- **精读笔记**：[打开笔记](../notes/2026-12-27/2612.25882-recast-customizing-and-recasting-subjects-on-the.md)
+- **一句话**：论文研究因果流式视频生成中的在线主体替换问题：用户在视频生成过程中提供新的参考图像，系统需要替换原主体，同时保持场景布局和时间、运动连续性。作者发现，缓存历史中同时包含场景信息和旧主体信息，整体保留会阻碍切换，整体清除则会破坏场景。ReCast 冻结因果生成骨干，仅通过少步条件对齐和参考条件分布匹配蒸馏训练参考分支，并利用参考注意力预测历史令牌对应的主体区…
+- **精读笔记**：[打开笔记](../notes/2026-12-28/2612.25882-recast-customizing-and-recasting-subjects-on-the.md)
 
 ## 快速浏览
 
