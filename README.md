@@ -17,6 +17,11 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-28**|**CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis**|Yunqiao Yang et.al.|[2612.45348](http://arxiv.org/abs/2612.45348)|null|
+|**2026-12-28**|**Hearing Where It Is Seen: Training-free Joint Generation of 360-degree Video and Object-level Spatial Audio for Virtual Reality**|Minjae Kim et.al.|[2612.44450](http://arxiv.org/abs/2612.44450)|null|
+|**2026-12-28**|**Does Representation Alignment Make Video Diffusion Models Understand Intuitive Physics Better?**|Tuhin Subhra De et.al.|[2612.44044](http://arxiv.org/abs/2612.44044)|null|
+|**2026-12-27**|**ReCollage: Self-Supervised Token Collages as Memory for Controllable Video Generation**|Wenqi Ouyang et.al.|[2612.43692](http://arxiv.org/abs/2612.43692)|null|
+|**2026-12-27**|**Video Diffusion Models as Critics: Learning 3D Hand Reconstruction from Unlabeled Video**|Zhexin Liang et.al.|[2612.43640](http://arxiv.org/abs/2612.43640)|null|
 |**2026-12-26**|**HOIDirector: Unified Co-Generation of Motion and Videos for Hand-Object Interaction**|David Romero et.al.|[2612.42892](http://arxiv.org/abs/2612.42892)|null|
 |**2026-12-26**|**Beyond Code or Pixels: Spatiotemporal Orchestration for Controllable Long-Form Video Generation**|Yihui Qu et.al.|[2612.42579](http://arxiv.org/abs/2612.42579)|null|
 |**2026-12-25**|**FoMo: Generative 4D Morphing for Motion Tracking**|Yuzhuo Ao et.al.|[2612.42019](http://arxiv.org/abs/2612.42019)|null|
@@ -26,7 +31,7 @@
 |**2026-12-25**|**StyleSlot: Temporal Slot Separation and Scheduled Anti-CFG Distillation for Style Transfer**|Enzo Vega et.al.|[2612.41771](http://arxiv.org/abs/2612.41771)|null|
 |**2026-12-24**|**DrivENVS: Generative Novel View Synthesis from Monocular Driving Videos**|Phuc D. A. Nguyen et.al.|[2612.41578](http://arxiv.org/abs/2612.41578)|null|
 |**2026-12-24**|**Motion World Models for Robot Control**|Xiang Li et.al.|[2612.41448](http://arxiv.org/abs/2612.41448)|null|
-|**2026-12-24**|**WorldGPT: Geometry-Grounded Video Synthesis with Revisit Consistency and Input Fidelity**|Man Jiang et.al.|[2612.41293](http://arxiv.org/abs/2612.41293)|null|
+|**2026-12-28**|**WorldGPT: Geometry-Grounded Video Synthesis with Revisit Consistency and Input Fidelity**|Man Jiang et.al.|[2612.41293](http://arxiv.org/abs/2612.41293)|null|
 |**2026-12-24**|**World2Code: Rethinking the Role of Video Diffusion in Code World Models**|Xuechen Wang et.al.|[2612.41084](http://arxiv.org/abs/2612.41084)|null|
 |**2026-12-24**|**Plan Where You Can Predict: Continuous Visual Semantics for Video Generation**|Ye Tian et.al.|[2612.41068](http://arxiv.org/abs/2612.41068)|null|
 |**2026-12-24**|**Tango-Realtime: Adapting Turn-Based Models to Full-Duplex Streaming Interaction**|Mengze Hong et.al.|[2612.40543](http://arxiv.org/abs/2612.40543)|null|
@@ -1821,6 +1826,36 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-28**|**PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents**|Chongyu Fan et.al.|[2612.45377](http://arxiv.org/abs/2612.45377)|null|
+|**2026-12-28**|**MimicDuo: Co-Designed Differentiable Physics and Policy Learning for General Humanoid Motion Tracking in Minutes**|Yufei Jia et.al.|[2612.45358](http://arxiv.org/abs/2612.45358)|null|
+|**2026-12-28**|**Q-PAIR: Questions as Predictions for Acquiring and Integrating Relational Evidence in Symbolic World Models**|Aniruddha Chattopadhyay et.al.|[2612.45303](http://arxiv.org/abs/2612.45303)|null|
+|**2026-12-28**|**Gamification Is All You Need**|Bill X. Huang et.al.|[2612.45075](http://arxiv.org/abs/2612.45075)|null|
+|**2026-12-28**|**Learning Which Experiences to Reuse in World Action Models**|Wenzhan Li et.al.|[2612.45018](http://arxiv.org/abs/2612.45018)|null|
+|**2026-12-28**|**Learning to Drive from the Future, Planning Trajectories in One Forward Pass**|Chengrui Dong et.al.|[2612.45006](http://arxiv.org/abs/2612.45006)|null|
+|**2026-12-28**|**Kinvas: Grounding World Action Models with Kinematic Canvases**|Weirong Chen et.al.|[2612.44926](http://arxiv.org/abs/2612.44926)|null|
+|**2026-12-28**|**The Shipwrecked Sailor's Challenge: 15 Questions that Spatial Mapping Theories Should Support**|Paria Mehrani et.al.|[2612.44923](http://arxiv.org/abs/2612.44923)|null|
+|**2026-12-28**|**MXI-Heft: Outcome-Driven Dexterous Control from Incomplete Intents**|Yang Li et.al.|[2612.44851](http://arxiv.org/abs/2612.44851)|null|
+|**2026-12-28**|**ShiftMind: Dual-System Reinforcement Learning for NMR Structure Elucidation**|Jiarun Liu et.al.|[2612.44685](http://arxiv.org/abs/2612.44685)|null|
+|**2026-12-28**|**Inverse Forcing for World Action Modeling**|Lihong Lin et.al.|[2612.44619](http://arxiv.org/abs/2612.44619)|null|
+|**2026-12-28**|**When Do World Models Get "What If" Right? Auditing Self-Imagined Interventions via Checkpoint-Forked Rung-2 CATE**|Junichiro Niimi et.al.|[2612.44547](http://arxiv.org/abs/2612.44547)|null|
+|**2026-12-28**|**CodeWM-RL: Training a Small Language Model to Write Executable World Models from Verifier Feedback**|Jiaxin Bai et.al.|[2612.44518](http://arxiv.org/abs/2612.44518)|null|
+|**2026-12-28**|**Forged Proprioception: Measurement-Forgery Prompt Injection in Vision-Language-Action Policies**|Itamar Eliakim et.al.|[2612.44514](http://arxiv.org/abs/2612.44514)|null|
+|**2026-12-28**|**Hi-AM: Efficient World-Action Modeling for Humanoid Loco-Manipulation**|Zhaowei Lu et.al.|[2612.44425](http://arxiv.org/abs/2612.44425)|null|
+|**2026-12-28**|**Mochi 2: Scaling Next-Frame Prediction for Generalist Robot Intelligence**| Genmo Team et.al.|[2612.44398](http://arxiv.org/abs/2612.44398)|null|
+|**2026-12-28**|**AeroEVA: Unified World Modeling and VLM Policy Learning for Embodied Aerial Search**|Tianyi Gao et.al.|[2612.44292](http://arxiv.org/abs/2612.44292)|null|
+|**2026-12-28**|**Gamma-Zero ( $γ_0$ ): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation**|Jiakun Zheng et.al.|[2612.44265](http://arxiv.org/abs/2612.44265)|null|
+|**2026-12-28**|**Harnessing General Foundation Models as World Models**|Zongtan Li et.al.|[2612.44233](http://arxiv.org/abs/2612.44233)|null|
+|**2026-12-28**|**Knowing Without Expecting: V-JEPA 2 Encodes What Agents Believe but Does Not Predict With It**|Yigui Feng et.al.|[2612.44217](http://arxiv.org/abs/2612.44217)|null|
+|**2026-12-28**|**SimFoundry: Closed-Loop Simulation Generation with Embodied Program Validation**|Wei Liu et.al.|[2612.44077](http://arxiv.org/abs/2612.44077)|null|
+|**2026-12-27**|**Do Physical World Models Get Interventions Right? Exact Counterfactual Tests in Fission and Fusion**|Bahumanya R G et.al.|[2612.43794](http://arxiv.org/abs/2612.43794)|null|
+|**2026-12-27**|**Relay Forcing: Real-Time Streaming Video Generation at 1.58 NFE**|Yanzuo Lu et.al.|[2612.43772](http://arxiv.org/abs/2612.43772)|null|
+|**2026-12-27**|**VILM: Voxel-Indexed Latent Memory for Video World Models**|Changsong Lei et.al.|[2612.43557](http://arxiv.org/abs/2612.43557)|null|
+|**2026-12-27**|**Ananke-WorldModel via Contractive 4D Lorentz Dynamics**|Zhongping Ji et.al.|[2612.43483](http://arxiv.org/abs/2612.43483)|null|
+|**2026-12-27**|**From VLA to WAM: Rethinking Hardware Architecture Design for Embodied AI**|Zeyu Guo et.al.|[2612.43411](http://arxiv.org/abs/2612.43411)|null|
+|**2026-12-27**|**Sci-Universe: Scaling Verifiable Scientific Environments via Trajectory Rewinding**|Yuxuan Cai et.al.|[2612.43389](http://arxiv.org/abs/2612.43389)|null|
+|**2026-12-27**|**E5prit: Explore, Envision, Execute, Evaluate, and Evolve in 4D for Robot-Use Agents**|Lingwei Dang et.al.|[2612.43366](http://arxiv.org/abs/2612.43366)|null|
+|**2026-12-27**|**DexTacMimic: Toward Long-Horizon Dexterous Manipulation via Touch World Modeling**|Yibiao Hu et.al.|[2612.43260](http://arxiv.org/abs/2612.43260)|null|
+|**2026-12-27**|**VGN: Value-Guided Navigation from RGB for Robot Motion Planning**|Md. Al-Masrur Khan et.al.|[2612.43132](http://arxiv.org/abs/2612.43132)|null|
 |**2026-12-26**|**AnchorWAM: Imagining Key Events for Faster and Reliable Robotic Manipulation**|Jiaming Huang et.al.|[2612.42918](http://arxiv.org/abs/2612.42918)|null|
 |**2026-12-26**|**AerialWAM: Reconstructive Aerial World Action Model for Open-world Semantic-level Object-goal Search**|Tongtong Feng et.al.|[2612.42894](http://arxiv.org/abs/2612.42894)|null|
 |**2026-12-26**|**PhyStory Technical Report: Persistent Chronological Memory and Real-Time Egocentric World Modeling**|Yijie Xu et.al.|[2612.42818](http://arxiv.org/abs/2612.42818)|null|
@@ -3839,6 +3874,11 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-28**|**PaceKV: Progressive Coding of Shared Activations for Autoregressive Video Diffusion**|Jun Ouyang et.al.|[2612.44317](http://arxiv.org/abs/2612.44317)|null|
+|**2026-12-27**|**Relay Forcing: Real-Time Streaming Video Generation at 1.58 NFE**|Yanzuo Lu et.al.|[2612.43772](http://arxiv.org/abs/2612.43772)|null|
+|**2026-12-27**|**ReCollage: Self-Supervised Token Collages as Memory for Controllable Video Generation**|Wenqi Ouyang et.al.|[2612.43692](http://arxiv.org/abs/2612.43692)|null|
+|**2026-12-27**|**Subject-Consistent Multi-Shot Video Generation via Condition Selection**|Kaixin Shen et.al.|[2612.43285](http://arxiv.org/abs/2612.43285)|null|
+|**2026-12-24**|**Perceive, Remember, Respond: Towards Interactive Streaming Video Generation**|Haoran Jia et.al.|[2612.43209](http://arxiv.org/abs/2612.43209)|null|
 |**2026-12-25**|**SpectralMemory: Frequency-Aware Cache Control for Interactive Autoregressive Video Generation**|Jia Li et.al.|[2612.42023](http://arxiv.org/abs/2612.42023)|null|
 |**2026-12-25**|**Causality Lives Between Steps: What Autoregressive Video Diffusion Needs from Its Past**|Zekun Zhang et.al.|[2612.41961](http://arxiv.org/abs/2612.41961)|null|
 |**2026-12-25**|**SpecAhead: Lookahead Scheduling and Speculative Decoding for Fast Autoregressive Video Diffusion**|Ruiqiang Zhang et.al.|[2612.41851](http://arxiv.org/abs/2612.41851)|null|

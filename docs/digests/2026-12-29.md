@@ -1,81 +1,81 @@
 # Generation Research Daily Digest
 
-> 生成时间：2026-12-29T05:01:07+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
+> 生成时间：2026-12-29T19:16:01+00:00 · 筛选方式：规则评分 + Cursor 全文阅读
 > 精读只保留短目录；详细笔记按日期放在 [docs/notes](../notes/index.md)。
 
 ## 优先精读
 
-### 1. [SpecAhead: Lookahead Scheduling and Speculative Decoding for Fast Autoregressive Video Diffusion](http://arxiv.org/abs/2612.41851v1)
+### 1. [ReCollage: Self-Supervised Token Collages as Memory for Controllable Video Generation](http://arxiv.org/abs/2612.43692v1)
 
-- **评分**：76/100
-- **作者**：Ruiqiang Zhang, Zhenxin Zhu, Zhijian Huang et al.
-- **方向**：Video Generation, World Models, Autoregressive and Streaming Video
-- **一句话**：论文提出 SpecAhead，用小型草稿模型预测未来视频帧，同时让冻结的大型目标模型负责锚点去噪和所有帧的提交，从而确保 KV 缓存始终由目标模型写入。方法包括在锚点第一次去噪后依据难度和位置先验决定草稿长度的前瞻调度、利用目标模型中间特征进行锁步推测解码，以及针对锁步信息结构的轨迹蒸馏。基于 14B 目标模型和 1.3B 草稿模型的实验表明，草稿比例提高…
-- **精读笔记**：[打开笔记](../notes/2026-12-29/2612.41851-specahead-lookahead-scheduling-and-speculative-d.md)
+- **评分**：80/100
+- **作者**：Wenqi Ouyang, Yifan Zhou, Yuxi Wang et al.
+- **方向**：Video Generation, Autoregressive and Streaming Video
+- **一句话**：ReCollage 面向长视频生成中的有限上下文和长期一致性问题，学习将历史视频压缩为少量带有原始时空位置的 VAE token。其上下文编码器利用可学习查询产生 token 拼贴，并通过 collage-and-scatter 机制将选择结果映射回原始视频网格，再借助视频扩散模型的自监督重建损失学习内容自适应的 token 选择。训练完成后，冻结的选择器…
+- **精读笔记**：[打开笔记](../notes/2026-12-29/2612.43692-recollage-self-supervised-token-collages-as-memo.md)
 
-### 2. [TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models](http://arxiv.org/abs/2612.35525v2)
+### 2. [Relay Forcing: Real-Time Streaming Video Generation at 1.58 NFE](http://arxiv.org/abs/2612.43772v1)
 
-- **评分**：76/100
-- **作者**：Yufeng Yuan, Shuaiting Li, Jiahao Wang et al.
-- **方向**：Video Generation
-- **一句话**：论文研究因果视频世界模型在低比特量化后出现的长时域视觉退化问题。作者发现，误差主要通过KV缓存的构建和后续跨块注意力读取持续传播；传统局部重建或均匀低秩补偿无法区分不同缓存通道对未来生成的影响。TRACER在量化模型自身的滚动轨迹上计算因果注意力敏感度，使用输入统计和敏感度加权的闭式岭回归与低秩SVD，对K/V投影进行后量化校准，并通过多轮轨迹回忆适应分布…
-- **精读笔记**：[打开笔记](../notes/2026-12-29/2612.35525-tracer-temporal-response-aware-calibration-for-e.md)
+- **评分**：79/100
+- **作者**：Yanzuo Lu, Ronglai Zuo, Shuiyang Mao et al.
+- **方向**：World Models, Autoregressive and Streaming Video
+- **一句话**：论文提出Relay Forcing，用于实时流式视频生成和交互式世界模型。方法先在与学生模型相同的流式窗口机制下训练中继教师，通过双向中继延续和自历史重演缓解教师—学生结构不匹配与曝光偏差；随后利用非线性轨迹头，在一次中继DiT计算中展开8个ODE步，并通过DMD及后期步GAN监督实现1.58 NFE生成。基于Wan2.2-TI2V-5B和LTX-2.3-…
+- **精读笔记**：[打开笔记](../notes/2026-12-29/2612.43772-relay-forcing-real-time-streaming-video-generati.md)
 
-### 3. [Inferring counterfactual traffic worlds under heterogeneous driving styles: A diverse interactive world model](http://arxiv.org/abs/2612.40652v1)
-
-- **评分**：74/100
-- **作者**：Jipu Li, Shan Tian, Marco Diana et al.
-- **方向**：World Models
-- **一句话**：论文提出DIWM，用于在自动驾驶闭环仿真中生成具有持续驾驶风格差异的多智能体反事实交通世界。模型从相同历史状态并行演化事实分支和反事实分支，通过普通运动与干预响应双路径网络、成对响应残差、风格调制和递归状态反馈，建模局部干预引发的多跳交互传播；随后利用运动学约束执行器保证轨迹物理可行，并通过3D高斯渲染和NeoVerse视频扩散生成几何一致的反事实视频。在…
-- **精读笔记**：[打开笔记](../notes/2026-12-29/2612.40652-inferring-counterfactual-traffic-worlds-under-he.md)
-
-## 快速浏览
-
-### 1. [SpectralMemory: Frequency-Aware Cache Control for Interactive Autoregressive Video Generation](http://arxiv.org/abs/2612.42023v1)
+### 3. [SpectralMemory: Frequency-Aware Cache Control for Interactive Autoregressive Video Generation](http://arxiv.org/abs/2612.42023v1)
 
 - **评分**：74/100
 - **作者**：Jia Li, Xiaomeng Fu
 - **方向**：Autoregressive and Streaming Video
-- **一句话**：Interactive autoregressive video generation requires balancing prompt responsiveness with temporal consistency.
+- **一句话**：论文研究交互式自回归视频生成中的提示词切换问题，指出持久 sink 记忆偏向保留低频的全局场景结构，近期记忆偏向保留高频的局部细节，而运动增强时模型更依赖当前块。基于此，SpectralMemory 对不同缓存来源施加非对称的频域调制：衰减 sink 中的高频信息以抑制旧场景细节，衰减切换前短期记忆中的低频信息以减弱旧布局影响，同时通过 CLIP 提示词语…
+- **精读笔记**：[打开笔记](../notes/2026-12-29/2612.42023-spectralmemory-frequency-aware-cache-control-for.md)
 
-### 2. [World2Code: Rethinking the Role of Video Diffusion in Code World Models](http://arxiv.org/abs/2612.41084v1)
+## 快速浏览
 
-- **评分**：73/100
-- **作者**：Xuechen Wang, Yangguang Zhang, Yanming Yang et al.
-- **方向**：Video Generation, World Models
-- **一句话**：Video world models leverage video diffusion models to generate dynamic and interactive virtual worlds, yet struggle to maintain persistent world states and causal consistency.
-
-### 3. [ORIGIN-0: Embracing Action-Centric Physical AI Pretraining](http://arxiv.org/abs/2612.40796v2)
+### 1. [Mochi 2: Scaling Next-Frame Prediction for Generalist Robot Intelligence](http://arxiv.org/abs/2612.44398v1)
 
 - **评分**：72/100
-- **作者**：Zikang Zhou, Chantong Wang, Hongxin Chen et al.
+- **作者**：Genmo Team
 - **方向**：World Models
-- **一句话**：While multimodal large language models (MLLMs) have unlocked scaling in the digital world, the path toward physical intelligence remains fragmented across vision-language-action m…
+- **一句话**：World models promise scalable robot learning by predicting how actions change the physical world, but frontier video generators distort unfamiliar robot embodiments, lose consiste…
 
-### 4. [JASPER: Joint Action-State Prediction with Embedding Regularization](http://arxiv.org/abs/2612.40588v1)
-
-- **评分**：64/100
-- **作者**：Akash Karnatak, Abhishek Parmar, Anurag Maurya
-- **方向**：World Models
-- **一句话**：World-action models (WAMs) mostly use future prediction as a training signal and report limited benefit from imagining the future at test time.
-
-### 5. [Applications of world models in autonomous driving](http://arxiv.org/abs/2612.40879v1)
-
-- **评分**：64/100
-- **作者**：Zhengxian Chen, Pengyi Xiao, Boqi Li et al.
-- **方向**：World Models
-- **一句话**：World models for autonomous driving predict how traffic scenes evolve and are increasingly used for data generation, representation learning, simulation and planning.
-
-### 6. [PhyStory Technical Report: Persistent Chronological Memory and Real-Time Egocentric World Modeling](http://arxiv.org/abs/2612.42818v1)
+### 2. [PhyStory Technical Report: Persistent Chronological Memory and Real-Time Egocentric World Modeling](http://arxiv.org/abs/2612.42818v1)
 
 - **评分**：61/100
 - **作者**：Yijie Xu, Sicheng Hu, Hongyang Cheng et al.
 - **方向**：World Models
 - **一句话**：Hands change the world; cameras only look at it.
 
-### 7. [Motion World Models for Robot Control](http://arxiv.org/abs/2612.41448v1)
+### 3. [DSSF: Robust Latent State Construction for JEPA-Based Visual Planning](http://arxiv.org/abs/2612.42044v1)
 
-- **评分**：60/100
-- **作者**：Xiang Li, Yichi Zhang, Kanchana Ranasinghe et al.
-- **方向**：Video Generation, World Models
-- **一句话**：We introduce Motion World Models (MWMs), a framework for language-conditioned robot control that jointly predicts future RGB frames, dense pixel motion, and relative depth with RG…
+- **评分**：57/100
+- **作者**：Hongda Zhang, Yi Liu, Siao Liu et al.
+- **方向**：World Models
+- **一句话**：Latent world models based on the Joint-Embedding Predictive Architecture provide an efficient approach to dynamics modeling for visual planning by predicting future representation…
+
+### 4. [Hi-AM: Efficient World-Action Modeling for Humanoid Loco-Manipulation](http://arxiv.org/abs/2612.44425v1)
+
+- **评分**：57/100
+- **作者**：Zhaowei Lu, Ziluo Ding, Xin Deng et al.
+- **方向**：World Models
+- **一句话**：World--action models (WAMs) guide robot control by jointly predicting visual dynamics and actions, but their large video-generation backbones limit real-time onboard deployment, a…
+
+### 5. [Causality Lives Between Steps: What Autoregressive Video Diffusion Needs from Its Past](http://arxiv.org/abs/2612.41961v1)
+
+- **评分**：57/100
+- **作者**：Zekun Zhang, Yixiang Cai, Zhenyi Deng et al.
+- **方向**：Video Generation, Autoregressive and Streaming Video
+- **一句话**：Autoregressive video diffusion models typically require each video chunk to be fully denoised before generating the next, limiting their efficiency in real-time applications.
+
+### 6. [ProxyAnything: Scalable Video-to-Proxy Synthesis for Code World Models](http://arxiv.org/abs/2612.42000v1)
+
+- **评分**：51/100
+- **作者**：Puyi Wang, Jihai Zhang, Guanjie Chen et al.
+- **方向**：World Models
+- **一句话**：Code World Models use executable 3D programs to control video generation, but training their neural renderers requires large collections of videos paired with simplified rendering…
+
+### 7. [AeroEVA: Unified World Modeling and VLM Policy Learning for Embodied Aerial Search](http://arxiv.org/abs/2612.44292v1)
+
+- **评分**：50/100
+- **作者**：Tianyi Gao, Danielle Beaulieu, Chih-Chuan Hsu et al.
+- **方向**：World Models
+- **一句话**：Efficient aerial search for human-specified goals requires anticipating what each move will reveal.

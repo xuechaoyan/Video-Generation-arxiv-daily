@@ -1,108 +1,73 @@
 {
-  "generated_at": "2026-12-29T05:01:07+00:00",
+  "generated_at": "2026-12-29T19:16:01+00:00",
   "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
   "papers": [
     {
-      "id": "2612.41851",
-      "date": "2026-12-25",
+      "id": "2612.43692",
+      "date": "2026-12-27",
       "topics": [
         "Video Generation",
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "ReCollage: Self-Supervised Token Collages as Memory for Controllable Video Generation",
+      "abstract": "Long video generation requires history compression that preserves informative content to maintain consistency within limited context budgets. Existing KV-cache policies remain compatible with high-performing autoregressive models by selecting informative history tokens, but often rely on hand-designed rules that overlook uneven information density or favor recent observations. Reconstruction-based compression learns adaptive memory representations, but requires additional generator training to use them, complicating integration with existing high-performing video diffusion models. To combine the strengths of both approaches, we introduce ReCollage, a self-supervised method that learns through reconstruction to select informative VAE tokens from past frames as collage memory for video generation. A context encoder compresses history via learnable queries into the collage memory, which is supplied as an inpainting condition to a video diffusion model for reconstruction. During training, content-dependent selections that retain informative VAE tokens while reducing redundancy emerge, making collage an effective history representation. The frozen selector supports two interfaces: sparse memory conditioning and an autoregressive KV-cache policy. We evaluate them on general and revisit benchmarks spanning jointly hand-and-camera-controlled generation and text-to-video generation. Under matched memory budgets, ReCollage improves the recovery of content despite intervening distractors and repetitive intervals. These experiments demonstrate ReCollage's effectiveness for long-video history compression. Please see our project page at https://vicky0522.github.io/recollage-webpage/ .",
+      "authors": [
+        "Wenqi Ouyang",
+        "Yifan Zhou",
+        "Yuxi Wang",
+        "Yushi Lan",
+        "Zeqi Xiao",
+        "Xiaoyang Kang",
+        "Lei Yang",
+        "Shuai Yang",
+        "Xingang Pan"
+      ],
+      "url": "http://arxiv.org/abs/2612.43692v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project page: https://vicky0522.github.io/recollage-webpage/",
+      "score": 80,
+      "priority": "must-read",
+      "summary_cn": "ReCollage 面向长视频生成中的有限上下文和长期一致性问题，学习将历史视频压缩为少量带有原始时空位置的 VAE token。其上下文编码器利用可学习查询产生 token 拼贴，并通过 collage-and-scatter 机制将选择结果映射回原始视频网格，再借助视频扩散模型的自监督重建损失学习内容自适应的 token 选择。训练完成后，冻结的选择器既可为经过 LoRA 微调的生成器提供稀疏记忆条件，也可作为自回归模型的 KV-cache 保留与淘汰策略。实验覆盖文本到视频及手部与相机联合控制生成，并专门构建了内容离开视野后再次出现的回访场景。结果显示，在相同记忆预算下，ReCollage 在长期内容恢复、主体一致性和回访一致性方面总体优于近期采样、均匀采样、基于视场或其他压缩方法；但其槽位数量固定、缺乏未来需求感知，并且训练免费的稀疏记忆使用仍受生成器能力限制。",
+      "contribution_cn": "1. 提出一种在生成器原生 VAE token 空间中进行自监督重建的长视频历史压缩方法，使模型能够在固定预算下内容自适应地保留信息。\n2. 设计可微分的 collage-and-scatter 机制：利用查询与历史 token 的分配权重生成 token 拼贴，并将其散射回原始时空位置，从而在不使用离散采样或策略梯度的情况下学习 token 选择及其源位置。\n3. 证明冻结后的选择器可以支持两种记忆接口：一种是需要轻量生成器适配的稀疏记忆条件，另一种是无需额外生成器训练的自回归 KV-cache 策略。\n4. 在文本到视频及手部与相机联合控制任务的通用和回访基准上进行评估，显示该方法能在干扰内容或长时间重复片段之后更可靠地恢复历史主体和内容。\n5. 通过消融实验分析软选择与硬选择、分块与一次性选择以及源位置保留的重要性，并观察到训练过程中会形成尖锐且依赖内容的选择。",
+      "relevance_cn": "该论文与研究重点直接相关。它针对长视频生成和视频扩散中的历史压缩问题，通过内容自适应 token 选择提升长期一致性和远距离内容回访能力；其自回归 KV-cache 策略适用于因果、流式和长时段生成，并且每轮只处理保留 token 与新候选 token，计算开销不随完整视频历史长度增长。它还适用于动作和相机控制的视频世界模型场景，在手部与相机联合控制任务中测试了物体状态和外观的再次恢复。方法保留生成器原生 VAE token 和源时空位置，可作为稀疏注意力、缓存复用和记忆压缩模块；不过论文主要关注记忆效率和一致性，没有直接提出新的实时蒸馏方法或系统级实时生成方案。",
+      "limitations_cn": "论文明确指出：1. 槽位数量在训练时固定，无法根据历史内容自动增加或减少；2. 重建过程只保留历史信息，并不知道未来的查询需求，因此缺少面向任务或查询的记忆选择能力，可能需要与检索机制结合；3. 训练免费的集成方式受自回归生成器利用稀疏历史的能力限制，因为这些生成器通常没有被专门训练来消费稀疏记忆。论文还观察到，即使完整历史存在于 KV cache 中，LingBot-World v2 仍可能无法忠实恢复早期视角。此外，分块选择与一次性选择存在性能差异，且训练长度与推理长度不匹配时可能出现长度外推问题。对于论文未进一步量化的局限，论文未明确说明。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "长视频生成需要进行历史压缩，并在有限的上下文预算内保留具有信息量的内容，以维持一致性。现有的 KV-cache 策略通过选择具有信息量的历史 token，与高性能自回归模型保持兼容，但通常依赖手工设计的规则，忽略了信息密度的不均匀性，或偏向于保留近期观测。基于重建的压缩方法能够学习自适应的记忆表示，但需要额外训练生成器来使用这些表示，从而增加了与现有高性能视频扩散模型集成的复杂度。为结合两类方法的优势，我们提出 ReCollage，一种通过重建进行自监督学习的方法，从过去帧中选择具有信息量的 VAE token，形成用于视频生成的拼贴记忆。上下文编码器通过可学习查询压缩历史信息，生成拼贴记忆，并将其作为视频扩散模型的修复条件，用于重建视频。训练过程中，模型会产生依赖内容的选择：保留具有信息量的 VAE token，同时减少冗余，使拼贴成为有效的历史表示。冻结后的选择器支持两种接口：稀疏记忆条件和自回归 KV-cache 策略。我们在通用基准和回访基准上进行评估，覆盖手部与相机联合控制生成以及文本到视频生成。在匹配的记忆预算下，ReCollage 即使面对中间干扰内容和重复片段，也能更好地恢复先前出现的内容。这些实验表明，ReCollage 能够有效压缩长视频历史信息。项目页面见 https://vicky0522.github.io/recollage-webpage/ 。",
+      "note_path": "2026-12-29/2612.43692-recollage-self-supervised-token-collages-as-memo.md"
+    },
+    {
+      "id": "2612.43772",
+      "date": "2026-12-27",
+      "topics": [
         "World Models",
         "Autoregressive and Streaming Video"
       ],
-      "title": "SpecAhead: Lookahead Scheduling and Speculative Decoding for Fast Autoregressive Video Diffusion",
-      "abstract": "Autoregressive video diffusion models, the basis of interactive world models and streaming generation, generate a video frame by frame with a KV cache; even a four-step large model runs four denoising passes and a commit pass per frame. We present SpecAhead, in which a small Drafter drafts upcoming frames while a frozen large Target writes all the memory. After an anchor frame's first denoising step, Lookahead Scheduling predicts the drafting error of the next frames from the current anchor's difficulty estimate and a position prior and chooses how many to draft under a budget $λ$. Lockstep Speculative Decoding denoises the drafts at the anchor's noise level from the Target's in-flight features and clean estimate, has the Target commit every drafted frame, and trains the Drafter by lockstep trajectory distillation. With a 14B few-step Target and a 1.3B Drafter, SpecAhead speeds up the generation loop by a measured $1.73\\times$ when 51\\% of the latent frames are drafted, is orthogonal to step distillation, and spans Target-only generation to the densest route with one $λ$. On a VBench subset, SpecAhead maintains broadly comparable performance to Target-only generation across evaluated dimensions, with aesthetic, imaging, and consistency-related scores within 0.88 points.",
+      "title": "Relay Forcing: Real-Time Streaming Video Generation at 1.58 NFE",
+      "abstract": "Most recent works on interactive world models distill offline teachers into few-step streaming students through Distribution Matching Distillation (DMD). However, this distillation is heterogeneous, as DMD must not only reduce steps but also address exposure bias and adapt bidirectional attention over a full clip to causal or windowed attention for generating video chunk by chunk. To resolve this mismatch, we introduce Relay Forcing, which pretrains a relay teacher in the streaming regime of the student so that DMD is homogeneous and focuses on reducing steps. In each window, our relay DiT attends bidirectionally over an attention sink, clean relay frames, and noisy targets, passing trailing denoised targets as the next relay frames. To mitigate exposure bias, we add noise to ground truth history in each window and reconstruct it without gradients to rehearse imperfect context. We then initialize the student and critics from this teacher and attach a nonlinear trajectory head to unroll eight ODE steps at the floating point operations (FLOPs) of 1.58 relay DiT passes, reported as 1.58 in the number of function evaluations (NFE) per chunk. Since the trajectory is unrolled rather than collapsed into one step, we apply DMD across all steps and a GAN loss only to the later steps to sharpen details while limiting disruption to scene geometry and camera motion. On Wan2.2-TI2V-5B and LTX-2.3-22B, Relay Forcing reaches 27.3 and 25.2 FPS with 0.44 and 0.95s latency on one H200 GPU, running faster than prior streaming world models and surpassing them in visual quality and camera control on 15 and 60s videos. Our code, data and models are all available at https://github.com/mvp-ai-lab/Relay-Forcing.",
       "authors": [
-        "Ruiqiang Zhang",
-        "Zhenxin Zhu",
-        "Zhijian Huang",
-        "Xiuyuan Ma",
-        "Bing Wang",
-        "Guang Chen",
-        "Hangjun Ye",
-        "Zehua Ma",
-        "Weiming Zhang"
+        "Yanzuo Lu",
+        "Ronglai Zuo",
+        "Shuiyang Mao",
+        "Wei Liu",
+        "Stefanos Zafeiriou",
+        "Jiankang Deng"
       ],
-      "url": "http://arxiv.org/abs/2612.41851v1",
+      "url": "http://arxiv.org/abs/2612.43772v1",
       "categories": [
         "cs.CV"
       ],
-      "comment": "",
-      "score": 76,
+      "comment": "Code, Data and Models: https://github.com/mvp-ai-lab/Relay-Forcing",
+      "score": 79,
       "priority": "must-read",
-      "summary_cn": "论文提出 SpecAhead，用小型草稿模型预测未来视频帧，同时让冻结的大型目标模型负责锚点去噪和所有帧的提交，从而确保 KV 缓存始终由目标模型写入。方法包括在锚点第一次去噪后依据难度和位置先验决定草稿长度的前瞻调度、利用目标模型中间特征进行锁步推测解码，以及针对锁步信息结构的轨迹蒸馏。基于 14B 目标模型和 1.3B 草稿模型的实验表明，草稿比例提高时速度最高达到校准预测 1.84 倍，固定路线实测达到 1.73 倍，同时大多数一致性指标基本保持不变，但审美、成像、多目标和空间关系等指标会出现一定下降。",
-      "contribution_cn": "1. 提出 Lookahead Scheduling：在锚点完成第一步去噪后，利用目标模型特征预测未来帧的生成难度，并通过预算 λ 自适应选择草稿帧数量。2. 提出 Lockstep Speculative Decoding：草稿模型与锚点去噪锁步运行，读取目标模型的多层中间特征和干净估计，而目标模型提交所有帧并独占 KV 缓存写入。3. 提出锁步轨迹蒸馏训练方式，使草稿标签符合推理时的信息结构，避免普通目标轨迹标签造成的模糊回归。4. 在冻结的 14B 少步目标模型和 1.3B 草稿模型上验证了速度、质量、难度预测和路由策略，并展示该方法与步数蒸馏的正交性。",
-      "relevance_cn": "论文与研究重点高度相关：它直接针对自回归视频扩散的逐帧生成、KV 缓存、流式生成和交互式世界模型推理加速。小模型提前生成未来帧、目标模型锁步提交的机制属于推测解码和大模型—小模型协作；难度感知调度能够根据当前视频内容动态平衡速度与质量。由于目标模型独自维护 KV 缓存，该方法尤其适合需要保持世界状态一致性的闭环模拟和长序列生成。论文还明确讨论了实时生成、步数蒸馏、缓存复用的组合潜力，但当前实验尚未覆盖动作条件输入或真正的闭环控制。",
-      "limitations_cn": "论文明确指出：草稿帧与目标模型原始结果不同，因此加速是有损的；调度器虽然在每个锚点更新难度，但一个草稿组内的长度保持不变；实验仅验证了 5 秒视频和一组 Wan2.1 模型对；更长视频需要覆盖更多锚点的位置先验；实验全部是文本到视频，只有在控制输入保持不变时才允许进行草稿生成。此外，论文尚未验证动作条件世界模型、闭环交互模拟、其他模型组合以及组内动态调度。",
+      "summary_cn": "论文提出Relay Forcing，用于实时流式视频生成和交互式世界模型。方法先在与学生模型相同的流式窗口机制下训练中继教师，通过双向中继延续和自历史重演缓解教师—学生结构不匹配与曝光偏差；随后利用非线性轨迹头，在一次中继DiT计算中展开8个ODE步，并通过DMD及后期步GAN监督实现1.58 NFE生成。基于Wan2.2-TI2V-5B和LTX-2.3-22B的实验表明，该方法在15秒和60秒生成任务中同时提升速度、视觉质量和摄像机轨迹控制，单H200 GPU达到27.3/25.2 FPS，延迟为0.44/0.95秒。",
+      "contribution_cn": "1. 提出Relay Forcing同质化流式蒸馏框架，使教师和学生共享窗口化双向注意力与流式生成机制，让DMD主要负责减少采样步数。2. 提出双向中继延续：模型在注意力汇聚帧、历史中继帧和当前带噪目标之间进行双向注意力，并将生成块的末端帧传递到下一窗口。3. 提出自历史重演，通过对真实历史加噪并逐窗口无梯度重建，缓解流式生成中的曝光偏差。4. 提出展开式轨迹分布匹配，利用轻量非线性轨迹头融合中继DiT的多层特征，以1.58 NFE展开8个ODE步；在全部步上使用DMD，仅在后期步使用GAN损失以提升细节并保护场景布局和摄像机运动。5. 在Wan2.2-TI2V-5B和LTX-2.3-22B上实现实时性能，并在SANA-WM-Bench的15秒和60秒评测中取得较好的视觉质量、长期一致性和摄像机控制结果。",
+      "relevance_cn": "论文与研究重点高度相关：它直接研究视频扩散模型的流式、因果/窗口化和长视频生成，并面向交互式世界模型和闭环式摄像机控制场景。其核心贡献是将离线扩散教师转化为可逐块生成的流式模型，同时通过轨迹头、特征复用和少步蒸馏将每块生成成本降至1.58 NFE，从而实现实时生成。自历史重演针对自回归历史导致的曝光偏差，双向中继窗口则增强了跨块的场景与摄像机运动建模。实验覆盖15秒和60秒滚动生成，表明该方法对长时间误差累积和摄像机轨迹保持具有实际价值。",
+      "limitations_cn": "论文明确指出，滑动窗口会丢弃注意力汇聚帧和相邻中继帧之外的更早帧，且没有显式空间记忆，因此在重新访问早期区域时，场景一致性可能不足。当前条件控制仅限于摄像机轨迹，不支持物体交互；作者计划扩展到包含物体和环境控制的更丰富动作空间。由单次中继DiT特征展开多个ODE步也意味着所有展开步共享一次主干特征，论文的消融实验显示继续增加步数或网络深度并不一定带来收益。除此之外，论文未明确说明更广泛动作条件、复杂交互场景和更长时间跨度下的性能。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "自回归视频扩散模型是交互式世界模型和流式生成的基础，它们借助 KV 缓存逐帧生成视频；即使大型模型只需四步，每帧仍需执行四次去噪和一次提交。我们提出 SpecAhead：在冻结的大型目标模型写入全部记忆的同时，由小型草稿模型预测即将生成的帧。在锚点帧完成第一次去噪后，前瞻调度器根据当前锚点的难度估计和位置先验，预测后续帧的草稿误差，并在预算 λ 下选择草稿帧数量。锁步推测解码利用目标模型正在计算的特征和干净估计，在锚点的噪声水平下对草稿进行去噪；目标模型提交每一帧草稿，并通过锁步轨迹蒸馏训练草稿模型。在采用 14B 少步目标模型和 1.3B 草稿模型时，当 51% 的潜在帧由草稿模型生成，SpecAhead 将生成循环加速 1.73 倍；该方法与步数蒸馏正交，并通过单一 λ 覆盖仅使用目标模型的生成路线到最密集的草稿路线。在 VBench 子集上，与仅使用目标模型相比，SpecAhead 在所评估的各个维度上总体保持了相近性能，其中审美、成像和一致性相关分数的差异在 0.88 分以内。",
-      "note_path": "2026-12-29/2612.41851-specahead-lookahead-scheduling-and-speculative-d.md"
-    },
-    {
-      "id": "2612.35525",
-      "date": "2026-12-25",
-      "topics": [
-        "Video Generation"
-      ],
-      "title": "TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models",
-      "abstract": "Causal world models enable interactive video generation under camera and action control, yet their Diffusion Transformer (DiT) backbones incur prohibitive memory footprints and strict latency bottlenecks. While weight-activation quantization effectively alleviates both costs in bi-directional video diffusion models, directly applying it to causal world models causes severe visual degradation over long-horizon rollouts. We trace this temporal drift to causal context propagation: key/value (K/V) projections commit each video chunk into the KV cache once, which is then repeatedly queried by subsequent chunks across multiple denoising steps while continuous latent rollouts progressively compound errors forward. Relying on local, chunk-independent reconstruction objectives, standard quantizers and uniform low-rank compensation overlook this cross-chunk propagation structure, reconstructing all channels equally. To address this, we propose TRACER (Temporal Response-Aware Calibration for Error Reduction), a post-quantization K/V calibration method guided by causal attention sensitivity. Specifically, TRACER quantifies how strongly future chunks' attention outputs respond to perturbations in each cached channel, leveraging this sensitivity to allocate a finite low-rank budget toward the most impactful error directions. Guided by causal attention sensitivity, the low-rank correction branch is calibrated in closed form against full-precision targets on self-generated quantized trajectories via two-pass recollection. Experiments across four world models and four quantizers show that TRACER consistently improves visual quality and visual plausibility. Under W4A8, TRACER reduces end-to-end latency by up to 30.7% and peak memory by 59.0% over BF16.",
-      "authors": [
-        "Yufeng Yuan",
-        "Shuaiting Li",
-        "Jiahao Wang",
-        "Jingye Chen",
-        "Qiuyu Wang",
-        "Hao Ouyang",
-        "Yujun Shen",
-        "Haibin Shen",
-        "Yao Yao"
-      ],
-      "url": "http://arxiv.org/abs/2612.35525v2",
-      "categories": [
-        "cs.CV"
-      ],
-      "comment": "Project page at https://robbyant-research.github.io/TRACER/ | GitHub code at https://github.com/robbyant-research/TRACER | Hugging Face checkpoints at https://huggingface.co/Robbyant-Research/TRACER",
-      "score": 76,
-      "priority": "must-read",
-      "summary_cn": "论文研究因果视频世界模型在低比特量化后出现的长时域视觉退化问题。作者发现，误差主要通过KV缓存的构建和后续跨块注意力读取持续传播；传统局部重建或均匀低秩补偿无法区分不同缓存通道对未来生成的影响。TRACER在量化模型自身的滚动轨迹上计算因果注意力敏感度，使用输入统计和敏感度加权的闭式岭回归与低秩SVD，对K/V投影进行后量化校准，并通过多轮轨迹回忆适应分布漂移。四个世界模型、四种量化器的实验显示，该方法显著改善整体及视频末段的图像质量、时序和主体一致性，同时基本保留量化带来的速度和内存优势。",
-      "contribution_cn": "1. 定位了KV缓存构建和当前视频块去噪中的K/V投影，是量化因果世界模型长时域退化的关键瓶颈。2. 提出因果注意力敏感度度量，按缓存通道对未来注意力输出的实际影响分配有限的低秩补偿容量。3. 提出TRACER后量化校准框架：在自生成量化轨迹上拟合全精度K/V目标，并结合敏感度加权、正则化和输入统计，通过闭式解及加权SVD得到低秩校正。4. 保持基础量化器和KV缓存存储精度不变，无需在线全精度模型或反向传播；在四个模型和四种量化器上验证了质量恢复与效率收益。",
-      "relevance_cn": "与研究重点高度相关。该工作直接面向因果视频生成、动作/相机控制的视觉世界模型和闭环式长时域推演，解决连续生成中KV缓存误差跨视频块累积的问题。其方法针对自回归、因果、流式生成中的历史上下文复用，利用KV缓存和注意力敏感度进行误差补偿，并与量化、低秩压缩和缓存复用紧密结合。在W4A8下，相比BF16最多降低30.7%的端到端延迟和59.0%的峰值内存；相对GPTQ额外延迟最多2.95%、额外峰值内存最多0.05 GiB，适合实时交互式世界模型部署。",
-      "limitations_cn": "论文的实验主要覆盖HY-World 1.5、LingBot-World 2.0和Matrix-Game 2.0等四个因果世界模型，生成时长约10至15秒，尚未证明对更长时域或更多模型架构的效果。校准依赖16条轨迹、离线全精度目标和多轮自生成量化轨迹，校准成本及其随模型规模和场景复杂度的扩展性未被充分量化。方法采用一阶、固定查询条件下的注意力敏感度，无法完整刻画跨步骤、非线性误差传播。实验主要聚焦W3A8、W4A8及部分W4A6设置，对更低比特、不同硬件和更广泛实时系统的表现仍缺乏验证。论文未明确说明在极端动作分布、强分布外场景或更长闭环交互中是否仍能稳定保持导航和世界建模能力。",
-      "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "因果世界模型支持在相机和动作控制下进行交互式视频生成，但其扩散Transformer（DiT）骨干网络带来了高昂的内存占用和严格的延迟瓶颈。尽管权重-激活量化能够有效降低双向视频扩散模型的这两项成本，但直接将其应用于因果世界模型会导致长时域推演中的严重视觉退化。我们将这种时间漂移追溯到因果上下文传播：键/值（K/V）投影只将每个视频块写入KV缓存一次，随后这些缓存会在多个去噪步骤中被后续视频块反复查询，而连续的潜变量推演又会使误差逐步向前累积。标准量化器和均匀低秩补偿依赖局部、与视频块无关的重建目标，忽略了这种跨块传播结构，对所有通道进行同等重建。为此，我们提出TRACER（Temporal Response-Aware Calibration for Error Reduction，面向误差降低的时间响应感知校准），一种由因果注意力敏感度引导的后量化K/V校准方法。具体而言，TRACER量化未来视频块的注意力输出对缓存中各通道扰动的响应强度，并利用这种敏感度，将有限的低秩预算分配给影响最大的误差方向。在因果注意力敏感度的指导下，低秩校正分支通过双遍回忆机制，在模型自身生成的量化轨迹上针对全精度目标进行闭式校准。在四个世界模型和四种量化器上的实验表明，TRACER能够持续提升视觉质量和视觉合理性。在W4A8设置下，相比BF16，TRACER最多可将端到端延迟降低30.7%，将峰值内存降低59.0%。",
-      "note_path": "2026-12-29/2612.35525-tracer-temporal-response-aware-calibration-for-e.md"
-    },
-    {
-      "id": "2612.40652",
-      "date": "2026-12-24",
-      "topics": [
-        "World Models"
-      ],
-      "title": "Inferring counterfactual traffic worlds under heterogeneous driving styles: A diverse interactive world model",
-      "abstract": "World models enable closed-loop safety testing for autonomous driving, yet many video-oriented approaches do not explicitly model endogenous multi-agent interactions and persistent driving style heterogeneity, limiting authentic interaction diversity. We propose the Diverse Interactive World Model (DIWM), which uses a Paired Recursive Architecture to concurrently evolve factual and counterfactual traffic worlds from a shared prior state. Integrating a dual-pathway spatiotemporal interaction network and a compositional style modulation and control decomposition module, DIWM maps distinct style labels into heterogeneous control adjustments while preserving factual consistency. On the Waymo Open Motion Dataset, DIWM outperforms state-of-the-art baselines in factual accuracy, interaction propagation, and false-response suppression, while more than tripling physically valid style diversity. Across held-out real maneuvers, it achieves the lowest behavioral distribution discrepancy and follower trajectory error and uniquely satisfies physical jerk bounds, eliminating false-safe avoidance illusions. In closed-loop testing, style-diverse traffic uncovers 1.7 to 2.9 times more braking planner defects than homogeneous simulation, and coupled 4D rendering and video diffusion synthesize geometry-aligned counterfactual videos without trajectory drift. Thus, DIWM provides a physically compliant foundation for safety testing and controllable driving video generation.",
-      "authors": [
-        "Jipu Li",
-        "Shan Tian",
-        "Marco Diana",
-        "Ye Li",
-        "Helai Huang",
-        "Zhongbin Luo"
-      ],
-      "url": "http://arxiv.org/abs/2612.40652v1",
-      "categories": [
-        "cs.CV",
-        "cs.RO"
-      ],
-      "comment": "16 pages, 7 figures",
-      "score": 74,
-      "priority": "must-read",
-      "summary_cn": "论文提出DIWM，用于在自动驾驶闭环仿真中生成具有持续驾驶风格差异的多智能体反事实交通世界。模型从相同历史状态并行演化事实分支和反事实分支，通过普通运动与干预响应双路径网络、成对响应残差、风格调制和递归状态反馈，建模局部干预引发的多跳交互传播；随后利用运动学约束执行器保证轨迹物理可行，并通过3D高斯渲染和NeoVerse视频扩散生成几何一致的反事实视频。在Waymo数据集上的实验表明，DIWM具有更高的事实轨迹准确性、更强的交互传播能力、更低的错误响应率和更大的物理有效风格多样性，在真实跟车、制动、变道和汇入事件上也更接近人类行为。闭环测试显示，风格多样的交通流能发现更多规划器缺陷；消融实验进一步表明，成对响应残差主要保障反事实一致性，递归反馈负责多智能体传播，门控标量适配器抑制弱风格扰动的空间外溢。",
-      "contribution_cn": "1. 提出成对递归架构和双路径时空交互网络，从共享历史状态并行建模事实与反事实世界，显式分离直接干预响应和多智能体传播响应，无需在推理时获得响应车辆的未来轨迹。2. 提出组合式风格调制与控制分解机制，包括持久风格嵌入、门控标量适配器和成对响应残差，将保守、正常、激进等风格映射为可控且物理可行的控制差异，同时保持事实行为和无干预一致性。3. 设计带加速度、加加速度、曲率、横向加速度和偏航率约束的运动学执行器，通过递归状态反馈传播风格影响，并建立物理合规性与错误安全现象的评估框架。4. 将轨迹滚动与4D几何渲染、深度和可见性引导的视频扩散结合，生成与车辆运动、遮挡和场景几何一致的反事实视频。5. 在Waymo Open Motion数据集上验证了轨迹保真度、交互传播、行为分布真实性、物理有效风格多样性、闭环规划缺陷发现能力以及轨迹到视频的一致性。",
-      "relevance_cn": "论文与研究重点高度相关。它面向自动驾驶行动条件下的视觉世界模型和闭环仿真，通过外部指定车辆轨迹与各响应车辆的持久驾驶风格共同条件化未来交通世界，显式建模干预导致的多智能体因果传播。其成对事实/反事实递归 rollout 属于可控的交互式世界建模，并通过运动学执行器保证闭环状态更新的物理约束。视觉侧使用4D渲染结果、深度、相机射线和可见性掩码条件化Wan 2.1 14B骨干的NeoVerse视频扩散模型，生成50帧、960×640的反事实视频，因此直接涉及视频扩散、轨迹条件视频生成和轨迹—视频对齐。论文还评估了闭环规划器缺陷、长链式交互传播和风格多样性，但重点是交通场景中的递归交互建模，而不是通用的自回归长视频、实时生成、蒸馏、稀疏注意力或缓存复用。",
-      "limitations_cn": "论文明确指出，真实世界的成对反事实观测通常不可获得，因此风格适配依赖结合事实轨迹跟踪、IDM跟驰偏好以及并线/交叉逻辑的离线物理引导教师，教师设计可能限制反事实监督的真实性。论文还将未来工作列为使用真实驾驶偏好进行语义风格校准、扩展到多个并发干预源，以及增强真实世界泛化能力。实验主要基于Waymo Open Motion Dataset，视频评估仅覆盖23个场景、92个50帧rollout，外推到其他道路环境和更长视频时长仍未得到充分验证。NeoVerse相较原始3DGS改善了几何对齐和新视角表现，但在参考视频质量指标上LPIPS、FID和FVD更差；视频扩散仍依赖预先生成的轨迹和几何引导，论文未报告实时生成速度、推理延迟、蒸馏、稀疏注意力或缓存复用。论文未明确说明更大规模、多摄像头、复杂天气及真实部署条件下的计算成本和鲁棒性。",
-      "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "世界模型能够支持自动驾驶的闭环安全测试，但许多面向视频的方法没有显式建模内生的多智能体交互和持续存在的驾驶风格异质性，从而限制了真实交互多样性的表现。我们提出多样化交互世界模型（DIWM），通过成对递归架构，从共享的先验状态同时演化事实交通世界和反事实交通世界。DIWM结合双路径时空交互网络、组合式风格调制与控制分解模块，将不同的风格标签映射为异质的控制调整，同时保持事实一致性。在Waymo Open Motion数据集上，DIWM在事实准确性、交互传播和错误响应抑制方面优于现有最先进基线，并使物理有效的风格多样性提升至三倍以上。在留出的真实驾驶操作上，它取得了最低的行为分布差异和跟车轨迹误差，并且是唯一满足物理加加速度边界的方法，从而消除了虚假的安全规避现象。在闭环测试中，风格多样的交通流发现的制动规划器缺陷数量是同质仿真的1.7至2.9倍；耦合的4D渲染与视频扩散能够合成与几何结构对齐且没有轨迹漂移的反事实视频。因此，DIWM为安全测试和可控驾驶视频生成提供了符合物理约束的基础。",
-      "note_path": "2026-12-29/2612.40652-inferring-counterfactual-traffic-worlds-under-he.md"
+      "abstract_cn": "近期大多数交互式世界模型通过分布匹配蒸馏（DMD）将离线教师模型蒸馏为少步流式学生模型。然而，这种蒸馏具有异质性，因为DMD不仅要减少采样步数，还要处理曝光偏差，并将针对完整视频片段的双向注意力改造成适用于逐块生成视频的因果或窗口化注意力。为了解决这一不匹配问题，我们提出Relay Forcing：在学生模型的流式生成机制下预训练一个中继教师模型，使DMD变得同质化并专注于减少步数。在每个窗口中，我们的中继DiT对注意力汇聚帧、干净的中继帧和带噪目标进行双向注意力计算，并将末端的去噪目标帧作为下一窗口的中继帧。为缓解曝光偏差，我们在每个窗口中向真实历史加入噪声，并在无梯度的情况下重建历史，以模拟不完美的上下文。随后，我们从该教师模型初始化学生模型和判别器，并附加一个非线性轨迹头，以中继DiT通过1.58次的浮点运算量展开8个ODE步；因此，每个视频块的函数评估次数（NFE）记为1.58。由于该轨迹是展开的而非压缩为单步，我们在所有步上应用DMD，并仅在后期步上施加GAN损失，以增强细节，同时限制其对场景几何结构和摄像机运动的扰动。在Wan2.2-TI2V-5B和LTX-2.3-22B上，Relay Forcing在单张H200 GPU上分别达到27.3和25.2 FPS，延迟分别为0.44秒和0.95秒；其运行速度超过此前的流式世界模型，并在15秒和60秒视频上取得更高的视觉质量和摄像机控制性能。我们的代码、数据和模型均已公开。",
+      "note_path": "2026-12-29/2612.43772-relay-forcing-real-time-streaming-video-generati.md"
     },
     {
       "id": "2612.42023",
@@ -122,153 +87,39 @@
       ],
       "comment": "Extended version of the paper accepted at AAAI 2027. 14 pages, 5 figures, 10 tables",
       "score": 74,
-      "priority": "skim",
-      "summary_cn": "Interactive autoregressive video generation requires balancing prompt responsiveness with temporal consistency.",
-      "contribution_cn": "Motivated by these findings, we propose SpectralMemory, a training-free method that selectively attenuates high-frequency components in persistent sink values and low-frequency components in pre-switch short-term memory.",
-      "relevance_cn": "匹配研究线：streaming video, video generation；关键词：interactive, autoregressive, self-forcing, temporal consistency, cache, video generation",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
+      "priority": "must-read",
+      "summary_cn": "论文研究交互式自回归视频生成中的提示词切换问题，指出持久 sink 记忆偏向保留低频的全局场景结构，近期记忆偏向保留高频的局部细节，而运动增强时模型更依赖当前块。基于此，SpectralMemory 对不同缓存来源施加非对称的频域调制：衰减 sink 中的高频信息以抑制旧场景细节，衰减切换前短期记忆中的低频信息以减弱旧布局影响，同时通过 CLIP 提示词语义距离控制强度。作者还提出 ARIS-256 基准，从提示词采纳、源内容保留和过渡平滑度评估交互式切换。在 Self-Forcing 和 LongLive 上，该方法相较原生缓存分别提升 2.0 和 2.4 个 ARIS 分数。",
+      "contribution_cn": "1. 系统分析自回归视频扩散模型中不同记忆来源在注意力头和去噪步骤上的频谱特性，发现 sink 主要提供全局低频结构，近期记忆相对提供局部高频细节，并揭示运动幅度与记忆分配之间的关系。 2. 提出无需训练的 SpectralMemory，通过对缓存值而非键或缓存成员进行来源特定的空间频率调制，并依据提示词语义距离自适应控制衰减强度。 3. 提出 ARIS-256 场景分层基准，覆盖 256 对提示词和七类切换场景，联合评估提示词采纳、源内容保留及过渡平滑度。 4. 在 Self-Forcing 和 LongLive 上取得最佳总体 ARIS 分数，相比原生缓存分别提升 2.0 和 2.4 分。",
+      "relevance_cn": "与研究重点高度相关。该工作直接面向自回归、交互式和长视频生成中的 KV 缓存控制，目标是在提示词切换时兼顾响应速度、视觉连续性和场景结构保留。它属于推理阶段的实时生成优化：无需训练、无需额外去噪步骤或注意力遍历，仅对有限缓存执行空间 FFT 和值调制，且固定更新计划下切换开销与视频总长度无关。其频率感知缓存策略也与稀疏记忆、缓存复用和闭环交互式视觉世界建模有关，但论文实验重点是文本提示词驱动的自回归视频扩散，并未直接研究动作条件控制或闭环环境模拟。",
+      "limitations_cn": "论文明确说明的局限包括：评估仅覆盖两个基于 Wan 架构的自回归视频扩散模型，频谱分析仅在 Self-Forcing 上进行；尚未验证所观察到的频谱专门化是否能推广到其他架构；尚未将缓存控制扩展到连续多次提示词切换；尚未通过人工评估考察感知质量。论文未明确说明 SpectralMemory 在动作条件控制、闭环交互模拟或更广泛实时系统中的表现。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "交互式自回归视频生成需要在提示词响应性与时间一致性之间取得平衡。保留键值（KV）缓存可能妨碍模型适应新提示词，而清空缓存则可能破坏视觉连续性。现有缓存管理策略主要关注压缩或有选择地保留历史信息。然而，不同记忆来源在视频生成中的作用仍缺乏充分理解。通过分析不同注意力头和去噪步骤中的注意力输出，我们发现不同记忆来源之间存在频谱分工：持久的 sink 记忆主要提供支持全局结构的低频信息，而近期记忆则相对贡献更多有助于维持局部连续性的高频细节。随着运动幅度增大，模型对当前块的注意力也会增强。基于这些发现，我们提出 SpectralMemory，一种无需训练的方法：选择性地衰减持久 sink 值中的高频成分，以及切换前短期记忆中的低频成分。衰减强度会根据提示词之间的语义距离自适应调整。我们进一步提出 ARIS-256，这是一个面向交互式视频生成的专用基准，包含涵盖七种代表性场景的 256 对提示词，从局部物体编辑到完整场景变化。该基准使用场景特定的权重，联合评估提示词采纳、源内容保留和过渡平滑度。SpectralMemory 在 Self-Forcing 和 LongLive 上均取得最高 ARIS 分数，相比原生缓存分别提升 2.0 和 2.4 分。我们的工作确立了空间频率这一维度，它可作为时间位置的补充，用于自回归缓存管理，从而更精细地控制提示词响应性与时间一致性之间的权衡。",
+      "note_path": "2026-12-29/2612.42023-spectralmemory-frequency-aware-cache-control-for.md"
     },
     {
-      "id": "2612.41084",
-      "date": "2026-12-24",
-      "topics": [
-        "Video Generation",
-        "World Models"
-      ],
-      "title": "World2Code: Rethinking the Role of Video Diffusion in Code World Models",
-      "abstract": "Video world models leverage video diffusion models to generate dynamic and interactive virtual worlds, yet struggle to maintain persistent world states and causal consistency. Code World Models (CWMs) address these challenges through executable code and explicit 3D proxies. However, their reliance on detailed geometric proxies makes complex dynamics costly to model and often reduces video models to passive renderers. We introduce World2Code, a framework that integrates coarse-conditioned or freely generated video with inverse code world modeling to achieve both world controllability and generative flexibility. Our key idea is to leverage video models for world creation and dynamic event generation, while using executable code to maintain persistent states and govern causal interactions. Starting from a real-world, coarse-conditioned, or freely generated video, World2Code recovers an executable world with editable physical properties, interaction rules, and autonomous agent policies through geometric reconstruction, semantic reasoning, and physics-based verification. During world evolution, we introduce coarse-grained event proxies that allow video models to synthesize complex motions, interactions, and secondary effects without explicitly modeling every detail. Inspired by recursive self-improvement (RSI), we establish a feedback loop between video generation and inverse world modeling, progressively converting generated content into explicitly controllable world states. Qualitative results across diverse scenes demonstrate that World2Code transforms monocular videos into interactive 3D worlds supporting free exploration, causal interventions, and rich dynamic generation.",
-      "authors": [
-        "Xuechen Wang",
-        "Yangguang Zhang",
-        "Yanming Yang",
-        "Bingshan Hu",
-        "Wenguan Wang",
-        "Weiwei Xu",
-        "Chi Zhang"
-      ],
-      "url": "http://arxiv.org/abs/2612.41084v1",
-      "categories": [
-        "cs.CV"
-      ],
-      "comment": "15 pages, 7 figures. Project page: https://kevinwang363.github.io/World2Code/",
-      "score": 73,
-      "priority": "skim",
-      "summary_cn": "Video world models leverage video diffusion models to generate dynamic and interactive virtual worlds, yet struggle to maintain persistent world states and causal consistency.",
-      "contribution_cn": "We introduce World2Code, a framework that integrates coarse-conditioned or freely generated video with inverse code world modeling to achieve both world controllability and generative flexibility.",
-      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video world model, interactive, video generation, video diffusion",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2612.40796",
-      "date": "2026-12-24",
+      "id": "2612.44398",
+      "date": "2026-12-28",
       "topics": [
         "World Models"
       ],
-      "title": "ORIGIN-0: Embracing Action-Centric Physical AI Pretraining",
-      "abstract": "While multimodal large language models (MLLMs) have unlocked scaling in the digital world, the path toward physical intelligence remains fragmented across vision-language-action models, world-action models, and action-conditioned world models. Beneath this fragmentation lies a foundational question: what learning objective and architecture make Physical AI scalable? Just as language-centric next-token prediction underpins MLLMs, this research explores the same rationale for physical intelligence, i.e., action-centric learning. Through self-supervised next-latent prediction over physical interaction sequences while decoding actions alone without pixel generation, a self-contained objective unifies representation learning, world modeling, and policy pretraining in latent space---a paradigm we term Representation-Action-World (RAW) learning. Realizing this principle demands a physics-native architecture beyond the abstractions of Digital AI. We introduce World Transformer (WoT), a space-time-action backbone featuring native 4D modeling across arbitrary sensors, ViT-free multimodal latent fusion towards scalable encoding, and arbitrary-dimensional, variable-length action chunk generation for heterogeneous embodiments. Together, they give rise to ORIGIN-0, the first physics-native foundation model pretrained in a truly end-to-end regime---entirely from scratch, without knowledge distillation, and in a single stage---powered by a universal data engine unifying 28,000 hours of driving, manipulation, navigation, and egocentric data. At a compact 1B-parameter scale, ORIGIN-0 transfers seamlessly across autonomous driving and embodied applications. To our knowledge, it is the first end-to-end Joint-Embedding Predictive Architecture (JEPA) to achieve frontier performance on non-toy, multi-domain Physical AI benchmarks, establishing a shared foundation across diverse tasks and embodiments.",
+      "title": "Mochi 2: Scaling Next-Frame Prediction for Generalist Robot Intelligence",
+      "abstract": "World models promise scalable robot learning by predicting how actions change the physical world, but frontier video generators distort unfamiliar robot embodiments, lose consistency across synchronized camera views, lack action and state interfaces, and remain too slow for real-time control. We show that scaling causal next-frame prediction yields a generalist world model for simulation and emergent zero-shot robot control. We introduce Mochi 2, a 45-billion-parameter sparse mixture-of-experts model trained on video that includes egocentric and robot video and covers more than 70 human and robot embodiments. We train it with a pure next-frame objective on action-free video and synchronized robot trajectories, using structured language to specify behavior. Mochi 2 simulates supplied action trajectories or decodes robot commands directly from backbone features with a lightweight inverse-dynamics action head, without rendering pixels. We propose distribution-matching self-distillation (DMSD), a joint alignment and distillation objective that transfers privileged teacher conditioning into a few-step student for real-time inference. Mochi 2 ranks first among nine frontier video models on WorldJudge, a blind pairwise benchmark for bimanual robot manipulation. It tracks held-out YAM trajectories with 1.2 cm median end-effector error after two minutes of self-forced simulation. On MolmoSpaces, Mochi 2 is the top end-to-end robot policy at 59.6% zero-shot success, 10 points above the next learned policy and 20.6 points above the best world action model on the leaderboard. It also controls bimanual YAM and Unitree G1 robots zero-shot across more than 70 physical tasks, without target-task demonstrations or task- or embodiment-specific fine-tuning. Mochi 2 marks a zero-shot moment for robotics: scaled next-frame prediction provides a foundation for generalist robot simulation and control.",
       "authors": [
-        "Zikang Zhou",
-        "Chantong Wang",
-        "Hongxin Chen",
-        "Liang Zhong",
-        "Yangxin Wu",
-        "Ruixiang Sun",
-        "Yiming Wan",
-        "Bin Zhang",
-        "Yi Sun",
-        "Kai Liang",
-        "Ruoyu Chen",
-        "Hua Hu",
-        "Xingtai Gui",
-        "Chuangrong Chen",
-        "Jianming Li",
-        "Hao Sun",
-        "Haokun Wang",
-        "Linjunhao Xiao",
-        "Lu Zhang",
-        "Wei Zhang",
-        "Zhaoyuan Zou",
-        "Zichao Guo",
-        "Peiliang Li",
-        "Xiaozhi Chen"
+        " Genmo Team"
       ],
-      "url": "http://arxiv.org/abs/2612.40796v2",
-      "categories": [
-        "cs.AI",
-        "cs.CV",
-        "cs.RO"
-      ],
-      "comment": "",
-      "score": 72,
-      "priority": "skim",
-      "summary_cn": "While multimodal large language models (MLLMs) have unlocked scaling in the digital world, the path toward physical intelligence remains fragmented across vision-language-action models, world-action models, and action-conditioned world models.",
-      "contribution_cn": "We introduce World Transformer (WoT), a space-time-action backbone featuring native 4D modeling across arbitrary sensors, ViT-free multimodal latent fusion towards scalable encoding, and arbitrary-dimensional, variable-length action chunk generation for heterogeneous embodiments.",
-      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, action-conditioned, driving, embodied, distillation",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2612.40588",
-      "date": "2026-12-24",
-      "topics": [
-        "World Models"
-      ],
-      "title": "JASPER: Joint Action-State Prediction with Embedding Regularization",
-      "abstract": "World-action models (WAMs) mostly use future prediction as a training signal and report limited benefit from imagining the future at test time. We argue that this stems from two design choices: frozen encoders, whose representations are not shaped by prediction, and action-conditioned predictors, which restrict imagination to the outcomes of candidate actions. We present JASPER, an end-to-end latent world-action model that jointly learns the encoder, an action-unconditioned future predictor, and a policy that attends to the imagined future while generating actions. We show that explicit future prediction significantly improves closed-loop control when the world model is trained end-to-end with control-relevant representations. For stable end-to-end learning, we identify two causes of feature collapse in flow-matching latent prediction and address them with clean-latent loss reweighting and a noised-input stop-gradient. Across 40 manipulation tasks, reading the imagined future improves success by up to 15 points over the same model with the future hidden, and JASPER outperforms an action-conditioned world-action model and Diffusion Policy on 34 tasks, with the highest average success among all compared methods.",
-      "authors": [
-        "Akash Karnatak",
-        "Abhishek Parmar",
-        "Anurag Maurya"
-      ],
-      "url": "http://arxiv.org/abs/2612.40588v1",
+      "url": "http://arxiv.org/abs/2612.44398v1",
       "categories": [
         "cs.RO",
+        "cs.AI",
+        "cs.CV",
         "cs.LG"
       ],
-      "comment": "19 pages, 5 figures, 11 tables. Project page: https://sentience.run/jasper",
-      "score": 64,
+      "comment": "Project page and videos at https://www.genmo.ai/blog/mochi2",
+      "score": 72,
       "priority": "skim",
-      "summary_cn": "World-action models (WAMs) mostly use future prediction as a training signal and report limited benefit from imagining the future at test time.",
-      "contribution_cn": "We present JASPER, an end-to-end latent world-action model that jointly learns the encoder, an action-unconditioned future predictor, and a policy that attends to the imagined future while generating actions.",
-      "relevance_cn": "匹配研究线：world model；关键词：world model, action-conditioned, closed-loop",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2612.40879",
-      "date": "2026-12-24",
-      "topics": [
-        "World Models"
-      ],
-      "title": "Applications of world models in autonomous driving",
-      "abstract": "World models for autonomous driving predict how traffic scenes evolve and are increasingly used for data generation, representation learning, simulation and planning. The requirements for these applications vary considerably. A simulated driving sequence may provide useful training data yet offer little insight into how surrounding traffic would respond to an alternative manoeuvre. In this Review, we examine driving world models in terms of their future-state representations, rollout mechanisms and roles in the driving system. The choice between sensor observations, structured scene states and latent states affects which prediction errors are observable and how readily they can be assessed. How these errors accumulate depends in part on the rollout mechanism, whereas their consequences depend on the intended application. We examine the evidence for action-conditioned prediction and recursive rollout, two capabilities that require separate evaluation. Existing benchmarks reveal discrepancies between visual fidelity, trajectory adherence and closed-loop performance. To assess how long predictions remain useful for a particular task, we propose reporting the credible rollout horizon. We also consider how computational constraints and prediction reliability affect the use of world models in real-time driving systems.",
-      "authors": [
-        "Zhengxian Chen",
-        "Pengyi Xiao",
-        "Boqi Li",
-        "Jiwei Yang",
-        "Lechen Hu",
-        "Wenfeng Guo",
-        "Jiapeng Li",
-        "Qizhang Wu",
-        "Yikai Zhang",
-        "Yanbiao Ma",
-        "Xiaoshuai Hao",
-        "Xiaoxi Hu",
-        "Chaosheng Huang"
-      ],
-      "url": "http://arxiv.org/abs/2612.40879v1",
-      "categories": [
-        "cs.RO"
-      ],
-      "comment": "",
-      "score": 64,
-      "priority": "skim",
-      "summary_cn": "World models for autonomous driving predict how traffic scenes evolve and are increasingly used for data generation, representation learning, simulation and planning.",
-      "contribution_cn": "To assess how long predictions remain useful for a particular task, we propose reporting the credible rollout horizon.",
-      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, action-conditioned, closed-loop, driving, simulation, real-time",
+      "summary_cn": "World models promise scalable robot learning by predicting how actions change the physical world, but frontier video generators distort unfamiliar robot embodiments, lose consistency across synchronized camera views, lack action and state interfaces, and remain too slow for real-time control.",
+      "contribution_cn": "We introduce Mochi 2, a 45-billion-parameter sparse mixture-of-experts model trained on video that includes egocentric and robot video and covers more than 70 human and robot embodiments.",
+      "relevance_cn": "匹配研究线：efficient generation, world model；关键词：world model, simulation, real-time, few-step, distillation",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     },
@@ -324,31 +175,171 @@
       "assessment_source": "heuristic"
     },
     {
-      "id": "2612.41448",
-      "date": "2026-12-24",
+      "id": "2612.42044",
+      "date": "2026-12-25",
       "topics": [
-        "Video Generation",
         "World Models"
       ],
-      "title": "Motion World Models for Robot Control",
-      "abstract": "We introduce Motion World Models (MWMs), a framework for language-conditioned robot control that jointly predicts future RGB frames, dense pixel motion, and relative depth with RGB-only visual conditioning. MWMs adapt a pretrained image-text-to-video diffusion model into a Motion Dreamer. Given the current RGB observation and a language instruction, the Motion Dreamer predicts a video using view tiling to combine camera views and all three modalities in each frame. The predicted motion and geometry make future scene changes explicit, providing richer cues for robot control than RGB alone. Then a transformer Action Expert maps the Motion Dreamer's internal features to robot action chunks in one forward pass. Our joint training design makes effective use of the pretrained diffusion model, enabling adaptation with limited data and modest fine-tuning. Joint motion and depth prediction also improves the quality of predicted RGB frames. Across multiple robot learning benchmarks, MWMs achieve higher task success rates than strong baselines, including RGB-only world models. We release the code and models at https://lostxine.github.io/MWMs/.",
+      "title": "DSSF: Robust Latent State Construction for JEPA-Based Visual Planning",
+      "abstract": "Latent world models based on the Joint-Embedding Predictive Architecture provide an efficient approach to dynamics modeling for visual planning by predicting future representations rather than reconstructing pixels. However, latent prediction primarily optimizes the predictability of visual information and does not guarantee that the retained factors are relevant to control. Consequently, task-irrelevant backgrounds and visual distractors may be encoded into the latent state, perturbing state prediction and goal matching when previously unseen visual distractors occur at test time. We propose DSSF, a two-stage latent-state construction method for improving planning robustness under unseen visual distractors. In the first stage, learnable prototypes model the feature-space support of non-distractor visual factors and filter out local factors that are not supported by the training distribution. In the second stage, DSSF sparsely selects information relevant to action-conditioned dynamics from the retained factors to construct a compact latent state. In this way, DSSF separately models whether a visual factor is supported by the training distribution and whether it is relevant to control, thereby suppressing both unseen distractors and in-distribution yet control-irrelevant information. We evaluate unseen distractor instances and cross-family distractors to systematically assess planning robustness under increasingly severe shifts in distractor appearance and count. Across multiple continuous-control tasks, DSSF better preserves clean-setting planning performance and consistently outperforms strong baselines under unseen distractors and cross-family distractor-appearance shifts, indicating that its robustness does not rely on memorizing the appearances of training distractors.",
       "authors": [
-        "Xiang Li",
-        "Yichi Zhang",
-        "Kanchana Ranasinghe",
-        "Ryan Burgert",
-        "Michael S. Ryoo"
+        "Hongda Zhang",
+        "Yi Liu",
+        "Siao Liu",
+        "Ziqing Zhou",
+        "Chen Yuning",
+        "Linqiang Hu",
+        "Chun Ouyang",
+        "Zhongxue Gan"
       ],
-      "url": "http://arxiv.org/abs/2612.41448v1",
+      "url": "http://arxiv.org/abs/2612.42044v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "comment": "",
+      "score": 57,
+      "priority": "skim",
+      "summary_cn": "Latent world models based on the Joint-Embedding Predictive Architecture provide an efficient approach to dynamics modeling for visual planning by predicting future representations rather than reconstructing pixels.",
+      "contribution_cn": "We propose DSSF, a two-stage latent-state construction method for improving planning robustness under unseen visual distractors.",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, action-conditioned, efficient",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.44425",
+      "date": "2026-12-28",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Hi-AM: Efficient World-Action Modeling for Humanoid Loco-Manipulation",
+      "abstract": "World--action models (WAMs) guide robot control by jointly predicting visual dynamics and actions, but their large video-generation backbones limit real-time onboard deployment, and existing efficient WAMs may trade robustness for speed. We present \\textbf{Hi-AM}, a compact WAM for humanoid loco-manipulation that rethinks how world dynamics are represented, modeled, and leveraged for action generation. Hi-AM predicts the future in the semantic feature space of a frozen visual encoder rather than in video-VAE latents, so that its backbone can focus on temporal dynamics. A deep, narrow DiT backbone models these dynamics, while a shallow, wide DDT head handles high-dimensional velocity prediction and is discarded at inference. Dual improved mean flows (iMF) enable single-pass future conditioning and few-step action generation, and action-centric visual token reweighting, supervised by the action loss alone, lets the action branch emphasize visual tokens relevant to the instruction and robot state. With \\textbf{0.9B parameters} and no video-generation or embodied pretraining, Hi-AM achieves 68.1\\% on the perturbed LIBERO-Plus benchmark with 2-step action denoising, outperforming the 6B Fast-WAM (53.8\\%), compact WAMs (58.3\\%, 25.3\\%), and the 6B pretrained OpenWAM-$α$ (67.7\\%). It also outperforms compact WAMs on the SIMPLE humanoid benchmark and achieves 85\\% and 70\\% success across two real-world bipedal humanoid task suites with onboard inference. Furthermore, when paired with multi-source embodied pretraining and training-only spatial supervision, Hi-AM lifts LIBERO-Plus performance to 82.2\\% at the same 0.9B footprint, showing that a compact WAM can retain strong scalability alongside efficiency.",
+      "authors": [
+        "Zhaowei Lu",
+        "Ziluo Ding",
+        "Xin Deng",
+        "Ming Yang",
+        "Weicong Liang",
+        "Siyu Chen",
+        "Fengchen Du",
+        "Jingming Wu",
+        "Hao Ji",
+        "Dongping Li",
+        "Yibo Peng",
+        "Rongkun Sun",
+        "Lulu Tang",
+        "Zhiyuan Xu",
+        "Jian Tang"
+      ],
+      "url": "http://arxiv.org/abs/2612.44425v1",
       "categories": [
         "cs.RO"
       ],
       "comment": "",
-      "score": 60,
+      "score": 57,
       "priority": "skim",
-      "summary_cn": "We introduce Motion World Models (MWMs), a framework for language-conditioned robot control that jointly predicts future RGB frames, dense pixel motion, and relative depth with RGB-only visual conditioning.",
-      "contribution_cn": "We introduce Motion World Models (MWMs), a framework for language-conditioned robot control that jointly predicts future RGB frames, dense pixel motion, and relative depth with RGB-only visual conditioning.",
-      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, text-to-video, video diffusion",
+      "summary_cn": "World--action models (WAMs) guide robot control by jointly predicting visual dynamics and actions, but their large video-generation backbones limit real-time onboard deployment, and existing efficient WAMs may trade robustness for speed.",
+      "contribution_cn": "We present \\textbf{Hi-AM}, a compact WAM for humanoid loco-manipulation that rethinks how world dynamics are represented, modeled, and leveraged for action generation.",
+      "relevance_cn": "匹配研究线：efficient generation, world model；关键词：embodied, real-time, few-step, efficient",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.41961",
+      "date": "2026-12-25",
+      "topics": [
+        "Video Generation",
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "Causality Lives Between Steps: What Autoregressive Video Diffusion Needs from Its Past",
+      "abstract": "Autoregressive video diffusion models typically require each video chunk to be fully denoised before generating the next, limiting their efficiency in real-time applications. While overlapping consecutive chunks offers a natural solution, naive overlap can introduce visible temporal seams, or abrupt changes at chunk boundaries. In this work, we show that the causal constraints of autoregressive video diffusion are finer-grained than commonly assumed. Different denoising steps require different levels of information from the preceding chunk, allowing early steps to proceed with coarse predictions while later steps benefit from progressively refined history. These observations suggest two principles for early reads. The relevant content should have largely settled, and its representation should be legible to the model. Building on these insights, we introduce StepRelay, a training-free framework that pipelines consecutive chunks across GPUs by progressively re-encoding clean predictions. StepRelay achieves a $1.93\\times$ denoising speedup while maintaining comparable video quality.",
+      "authors": [
+        "Zekun Zhang",
+        "Yixiang Cai",
+        "Zhenyi Deng",
+        "Tianle Liu",
+        "Tianxiang Wang",
+        "Zhengyang Huang",
+        "Yuxi Liu",
+        "Kun Yuan"
+      ],
+      "url": "http://arxiv.org/abs/2612.41961v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "21 pages, 10 figures. Code available at https://github.com/MelonGroup-MM/StepRelay",
+      "score": 57,
+      "priority": "skim",
+      "summary_cn": "Autoregressive video diffusion models typically require each video chunk to be fully denoised before generating the next, limiting their efficiency in real-time applications.",
+      "contribution_cn": "Building on these insights, we introduce StepRelay, a training-free framework that pipelines consecutive chunks across GPUs by progressively re-encoding clean predictions.",
+      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：autoregressive, real-time, video diffusion",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.42000",
+      "date": "2026-12-25",
+      "topics": [
+        "World Models"
+      ],
+      "title": "ProxyAnything: Scalable Video-to-Proxy Synthesis for Code World Models",
+      "abstract": "Code World Models use executable 3D programs to control video generation, but training their neural renderers requires large collections of videos paired with simplified renderings of the same scenes. For real footage, obtaining these proxies through 3D reconstruction is costly and error-prone. We show that a renderer can learn from proxies inferred directly from real footage and then follow proxies rendered by code, as both encode scene layout, object motion, and camera trajectories in a sequence of flat-shaded, low-poly views. We introduce ProxyAnything, a Video-to-Proxy model that learns proxy appearance from paired images. To obtain video supervision, we guide a frozen video generator with proxy keyframes and depth, then track motion in the source footage to filter out abrupt jumps and gradual drift. Trained jointly on the retained clips and image pairs, ProxyAnything ranks first overall on both real footage and gameplay benchmarks. We use this approach to build ProxyAnything-200K, a collection of 208,067 video-proxy pairs spanning 298.2 hours. With a renderer trained on these pairs, our system achieves 45.3% lower relative depth error than ProxyVerse on Core150. Without fine-tuning, the renderer achieves 99.2% accuracy on camera direction and 87.8% on semantic edits across 50 unseen Three.js scenes.",
+      "authors": [
+        "Puyi Wang",
+        "Jihai Zhang",
+        "Guanjie Chen",
+        "Dongbin Zhang",
+        "Chaoda Zheng",
+        "Minqi Wang",
+        "Kangjie Chen",
+        "Xiangyu Li",
+        "Yu Zhang",
+        "Boyang Wang",
+        "Qi Dou",
+        "Yu Cheng"
+      ],
+      "url": "http://arxiv.org/abs/2612.42000v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "17 pages, 10 figures, 9 tables. Project page: https://wangpuyi.github.io/ProxyAnything-page/ Code: https://github.com/wangpuyi/ProxyAnything",
+      "score": 51,
+      "priority": "skim",
+      "summary_cn": "Code World Models use executable 3D programs to control video generation, but training their neural renderers requires large collections of videos paired with simplified renderings of the same scenes.",
+      "contribution_cn": "We introduce ProxyAnything, a Video-to-Proxy model that learns proxy appearance from paired images.",
+      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.44292",
+      "date": "2026-12-28",
+      "topics": [
+        "World Models"
+      ],
+      "title": "AeroEVA: Unified World Modeling and VLM Policy Learning for Embodied Aerial Search",
+      "abstract": "Efficient aerial search for human-specified goals requires anticipating what each move will reveal. Content next to the current view is often predictable even when distant regions are not, yet existing agents remain limited in turning such local foresight into better actions. We introduce AeroEVA (Envision, Verify, and Act), a vision-language model (VLM) agent that uses transition prediction in two roles: as a training signal, and as evidence checked before each move. To envision, its vision tower learns to predict features of the nearest patches in the neighboring region under each action, and textual transition targets supervise the decoder alongside actions. To verify, AeroEVA reuses this predictor to score each candidate move against an aerial-image goal. To act, the policy judges when these one-step scores are relevant and combines them with observations and history. Imitation learning alone surpasses prior search agents, and multi-turn reinforcement learning widens the margin to nearly 20 points in success rate. Without retraining, AeroEVA also leads prior methods in unseen regions, with ground-photo and text goals, under disaster-induced appearance change, and on finer grids. We further introduce AeroTask, 696 search tasks across 13 application scenarios whose language goals state task requirements rather than target appearance. Code, model weights, and the dataset are released at https://humblegamer.github.io/aeroeva/ .",
+      "authors": [
+        "Tianyi Gao",
+        "Danielle Beaulieu",
+        "Chih-Chuan Hsu",
+        "Brian Wei",
+        "Xiaohan Zhang",
+        "Srikumar Sastry",
+        "Nathan Jacobs"
+      ],
+      "url": "http://arxiv.org/abs/2612.44292v1",
+      "categories": [
+        "cs.CV",
+        "cs.LG",
+        "cs.RO"
+      ],
+      "comment": "Accepted at ICLR 2027. Project page: https://humblegamer.github.io/aeroeva/",
+      "score": 50,
+      "priority": "skim",
+      "summary_cn": "Efficient aerial search for human-specified goals requires anticipating what each move will reveal.",
+      "contribution_cn": "We introduce AeroEVA (Envision, Verify, and Act), a vision-language model (VLM) agent that uses transition prediction in two roles: as a training signal, and as evidence checked before each move.",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, embodied, efficient",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     }
