@@ -1829,6 +1829,21 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-29**|**WorldBind: Surfel-Anchored Memory for Persistent World Generation**|Zijie Wu et.al.|[2612.47186](http://arxiv.org/abs/2612.47186)|null|
+|**2026-12-29**|**PixelWorld: Physically Consistent Video Generation with Pixel Programming**|Siyuan Ma et.al.|[2612.47147](http://arxiv.org/abs/2612.47147)|null|
+|**2026-12-29**|**ATLAS: Per-Terminal Agentic Uplink Scheduling for LEO Direct-to-Satellite IoT**|Mostafa Darabi et.al.|[2612.47128](http://arxiv.org/abs/2612.47128)|null|
+|**2026-12-29**|**PanoExchange: Consistent Multi-Agent World Modeling with a Shared Panoramic State**|Haowen Sun et.al.|[2612.47118](http://arxiv.org/abs/2612.47118)|null|
+|**2026-12-29**|**MixWorld: Sim-and-Real Co-Training for Robotic World Models**|Lei Huang et.al.|[2612.47093](http://arxiv.org/abs/2612.47093)|null|
+|**2026-12-29**|**Discovering Efficient Formulas from Code World Models**|Kai Ruan et.al.|[2612.47064](http://arxiv.org/abs/2612.47064)|null|
+|**2026-12-29**|**ReCAST-WAM: Rethinking Conditioning and Supervision Targets for Robust World-Action Modeling**|Shubin Chen et.al.|[2612.46953](http://arxiv.org/abs/2612.46953)|null|
+|**2026-12-29**|**CompWorld: Compositional Action Control for Video World Models**|Xuyuan Xiong et.al.|[2612.46951](http://arxiv.org/abs/2612.46951)|null|
+|**2026-12-29**|**Neural Network Programming Across Architectures and Modalities**|Mohan Liu et.al.|[2612.46933](http://arxiv.org/abs/2612.46933)|null|
+|**2026-12-29**|**InstantWAM: Instant World Action Model via Asymmetric One-Step Decoding**|Guiyi Wu et.al.|[2612.46840](http://arxiv.org/abs/2612.46840)|null|
+|**2026-12-29**|**When Actions Matter: Causal Affordances for Long-Horizon Credit Assignment in World Models**|Pradeep Kr. Banerjee et.al.|[2612.46760](http://arxiv.org/abs/2612.46760)|null|
+|**2026-12-29**|**Structural-Content Decoupled Graph Neural Network for Efficient Web Agent World Modeling**|Jiayuan Zhang et.al.|[2612.46670](http://arxiv.org/abs/2612.46670)|null|
+|**2026-12-29**|**VividWorld: Agentic Generation of Explorable and Dynamic 3D Worlds**|Zhengyuan Lin et.al.|[2612.46643](http://arxiv.org/abs/2612.46643)|null|
+|**2026-12-29**|**OmniNWM-fast: Real-Time Interactive 4D World Modeling for Autonomous Driving**|Bohan Li et.al.|[2612.46525](http://arxiv.org/abs/2612.46525)|null|
+|**2026-12-29**|**A Self-Learning Logical World Model for Hyperspectral Image Analysis: System Design and Initial Results**|Jee Eun Kim et.al.|[2612.46500](http://arxiv.org/abs/2612.46500)|null|
 |**2026-12-29**|**ED-WAM: Execution-Aware Adaptive Denoising for World Action Models**|Hongbo Gao et.al.|[2612.46225](http://arxiv.org/abs/2612.46225)|null|
 |**2026-12-29**|**BAAI REAL: A Unified Evaluation Framework for Physical AI in Real-World Applications**|Dahui Gao et.al.|[2612.46224](http://arxiv.org/abs/2612.46224)|null|
 |**2026-12-29**|**Two Birds, One Token: A Shared Representation for Unified World Modeling and Policy Learning in Minecraft**|Hang Yin et.al.|[2612.46165](http://arxiv.org/abs/2612.46165)|null|
