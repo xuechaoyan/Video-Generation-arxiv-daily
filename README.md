@@ -1,4 +1,4 @@
-## Updated on 2026.12.29
+## Updated on 2026.12.30
 > Welcome to Video Generation papers! 
 
 > [Read the ranked daily research digest](docs/digests/latest.md) and [must-read notes](docs/notes/index.md).
@@ -17,6 +17,9 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-29**|**ReKey: Benchmarking and Learning Agentic Keyframe Reflection for Video Generation**|Xinghua Lou et.al.|[2612.45908](http://arxiv.org/abs/2612.45908)|null|
+|**2026-12-28**|**HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors**|Zimu Zhang et.al.|[2612.45443](http://arxiv.org/abs/2612.45443)|null|
+|**2026-12-28**|**YiMu: Direct Your Avatar in Real Time with Versatile Control**|Yanghao Wang et.al.|[2612.45409](http://arxiv.org/abs/2612.45409)|null|
 |**2026-12-28**|**CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis**|Yunqiao Yang et.al.|[2612.45348](http://arxiv.org/abs/2612.45348)|null|
 |**2026-12-28**|**Hearing Where It Is Seen: Training-free Joint Generation of 360-degree Video and Object-level Spatial Audio for Virtual Reality**|Minjae Kim et.al.|[2612.44450](http://arxiv.org/abs/2612.44450)|null|
 |**2026-12-28**|**Does Representation Alignment Make Video Diffusion Models Understand Intuitive Physics Better?**|Tuhin Subhra De et.al.|[2612.44044](http://arxiv.org/abs/2612.44044)|null|
@@ -28,7 +31,7 @@
 |**2026-12-25**|**Causality Lives Between Steps: What Autoregressive Video Diffusion Needs from Its Past**|Zekun Zhang et.al.|[2612.41961](http://arxiv.org/abs/2612.41961)|null|
 |**2026-12-25**|**SpecAhead: Lookahead Scheduling and Speculative Decoding for Fast Autoregressive Video Diffusion**|Ruiqiang Zhang et.al.|[2612.41851](http://arxiv.org/abs/2612.41851)|null|
 |**2026-12-25**|**Channel-Consistent Generative Video Transmission With Adaptive Receiver-Side Refinement**|Xuyang Chen et.al.|[2612.41774](http://arxiv.org/abs/2612.41774)|null|
-|**2026-12-25**|**StyleSlot: Temporal Slot Separation and Scheduled Anti-CFG Distillation for Style Transfer**|Enzo Vega et.al.|[2612.41771](http://arxiv.org/abs/2612.41771)|null|
+|**2026-12-29**|**StyleSlot: Temporal Slot Separation and Scheduled Anti-CFG Distillation for Style Transfer**|Enzo Vega et.al.|[2612.41771](http://arxiv.org/abs/2612.41771)|null|
 |**2026-12-24**|**DrivENVS: Generative Novel View Synthesis from Monocular Driving Videos**|Phuc D. A. Nguyen et.al.|[2612.41578](http://arxiv.org/abs/2612.41578)|null|
 |**2026-12-24**|**Motion World Models for Robot Control**|Xiang Li et.al.|[2612.41448](http://arxiv.org/abs/2612.41448)|null|
 |**2026-12-28**|**WorldGPT: Geometry-Grounded Video Synthesis with Revisit Consistency and Input Fidelity**|Man Jiang et.al.|[2612.41293](http://arxiv.org/abs/2612.41293)|null|
@@ -1820,12 +1823,27 @@
 |**2023-07-11**|**Physics-Driven Diffusion Models for Impact Sound Synthesis from Videos**|Kun Su et.al.|[2303.16897](http://arxiv.org/abs/2303.16897)|null|
 |**2022-10-06**|**Imagen Video: High Definition Video Generation with Diffusion Models**|Jonathan Ho et.al.|[2210.02303](http://arxiv.org/abs/2210.02303)|null|
 
-<p align=right>(<a href=#updated-on-20261229>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261230>back to top</a>)</p>
 
 ## World Models
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-29**|**ED-WAM: Execution-Aware Adaptive Denoising for World Action Models**|Hongbo Gao et.al.|[2612.46225](http://arxiv.org/abs/2612.46225)|null|
+|**2026-12-29**|**BAAI REAL: A Unified Evaluation Framework for Physical AI in Real-World Applications**|Dahui Gao et.al.|[2612.46224](http://arxiv.org/abs/2612.46224)|null|
+|**2026-12-29**|**Two Birds, One Token: A Shared Representation for Unified World Modeling and Policy Learning in Minecraft**|Hang Yin et.al.|[2612.46165](http://arxiv.org/abs/2612.46165)|null|
+|**2026-12-29**|**SimpleAD: Exploring Temporal Modeling in Scene-Centric End-to-End Autonomous Driving**|Xiaoyu Li et.al.|[2612.46121](http://arxiv.org/abs/2612.46121)|null|
+|**2026-12-28**|**Failure-Driven Flywheel**|Heliang Pu et.al.|[2612.46009](http://arxiv.org/abs/2612.46009)|null|
+|**2026-12-29**|**Accelerating World Action Models at Test Time via Parallel Sampling**|Yuanzhe Liu et.al.|[2612.46000](http://arxiv.org/abs/2612.46000)|null|
+|**2026-12-29**|**Auditing world models with limited controller access**|Ayush Bhardwaj et.al.|[2612.45978](http://arxiv.org/abs/2612.45978)|null|
+|**2026-12-29**|**From In-Distribution to Out-of-Distribution: Rethinking Inference and RoPE in World-Action Models**|Jiahao Li et.al.|[2612.45950](http://arxiv.org/abs/2612.45950)|null|
+|**2026-12-29**|**World Models as Version Spaces: Safe Tool Use under Hidden Rules**|Yi Xu et.al.|[2612.45800](http://arxiv.org/abs/2612.45800)|null|
+|**2026-12-29**|**JEPA's Last Exam: Benchmarking Decision-Relevant Distinctions in World Models**|Zhewen He et.al.|[2612.45727](http://arxiv.org/abs/2612.45727)|null|
+|**2026-12-29**|**From Goal Competence to Predictive World Models in POMDPs**|Keshav Goyal et.al.|[2612.45693](http://arxiv.org/abs/2612.45693)|null|
+|**2026-12-28**|**FlashMimic: Fast and Precise General Humanoid Motion Tracking with Model-Free RL**|Zhanxiang Cao et.al.|[2612.45543](http://arxiv.org/abs/2612.45543)|null|
+|**2026-12-28**|**World Model Econometrics: With an Application to Yield Curve Pricing**|Ghassane Benmir et.al.|[2612.45496](http://arxiv.org/abs/2612.45496)|null|
+|**2026-12-28**|**Towards Open-World Video World Models: A Benchmark for Scene and Object Consistency and Training-Free 3D Guidance**|Amol Harsh et.al.|[2612.45474](http://arxiv.org/abs/2612.45474)|null|
+|**2026-12-28**|**GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction**|Dianyi Wang et.al.|[2612.45408](http://arxiv.org/abs/2612.45408)|null|
 |**2026-12-28**|**PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents**|Chongyu Fan et.al.|[2612.45377](http://arxiv.org/abs/2612.45377)|null|
 |**2026-12-28**|**MimicDuo: Co-Designed Differentiable Physics and Policy Learning for General Humanoid Motion Tracking in Minutes**|Yufei Jia et.al.|[2612.45358](http://arxiv.org/abs/2612.45358)|null|
 |**2026-12-28**|**Q-PAIR: Questions as Predictions for Acquiring and Integrating Relational Evidence in Symbolic World Models**|Aniruddha Chattopadhyay et.al.|[2612.45303](http://arxiv.org/abs/2612.45303)|null|
@@ -1838,7 +1856,7 @@
 |**2026-12-28**|**ShiftMind: Dual-System Reinforcement Learning for NMR Structure Elucidation**|Jiarun Liu et.al.|[2612.44685](http://arxiv.org/abs/2612.44685)|null|
 |**2026-12-28**|**Inverse Forcing for World Action Modeling**|Lihong Lin et.al.|[2612.44619](http://arxiv.org/abs/2612.44619)|null|
 |**2026-12-28**|**When Do World Models Get "What If" Right? Auditing Self-Imagined Interventions via Checkpoint-Forked Rung-2 CATE**|Junichiro Niimi et.al.|[2612.44547](http://arxiv.org/abs/2612.44547)|null|
-|**2026-12-28**|**CodeWM-RL: Training a Small Language Model to Write Executable World Models from Verifier Feedback**|Jiaxin Bai et.al.|[2612.44518](http://arxiv.org/abs/2612.44518)|null|
+|**2026-12-29**|**CodeWM-RL: Training a Small Language Model to Write Executable World Models from Verifier Feedback**|Jiaxin Bai et.al.|[2612.44518](http://arxiv.org/abs/2612.44518)|null|
 |**2026-12-28**|**Forged Proprioception: Measurement-Forgery Prompt Injection in Vision-Language-Action Policies**|Itamar Eliakim et.al.|[2612.44514](http://arxiv.org/abs/2612.44514)|null|
 |**2026-12-28**|**Hi-AM: Efficient World-Action Modeling for Humanoid Loco-Manipulation**|Zhaowei Lu et.al.|[2612.44425](http://arxiv.org/abs/2612.44425)|null|
 |**2026-12-28**|**Mochi 2: Scaling Next-Frame Prediction for Generalist Robot Intelligence**| Genmo Team et.al.|[2612.44398](http://arxiv.org/abs/2612.44398)|null|
@@ -3868,12 +3886,15 @@
 |**2026-08-18**|**Electromagnetic World Model for 6G: A Unified Framework for Joint Environment Reconstruction and Channel Prediction**|Yizhu Zhao et.al.|[2608.17769](http://arxiv.org/abs/2608.17769)|null|
 |**2026-08-18**|**Offline Multi-Agent Reinforcement Learning with a Physics-Informed World Model for Cooperative Mixed Traffic Control**|Lu Liu et.al.|[2608.17739](http://arxiv.org/abs/2608.17739)|null|
 
-<p align=right>(<a href=#updated-on-20261229>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261230>back to top</a>)</p>
 
 ## Autoregressive and Streaming Video
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-29**|**GuideStar: Architecture-Native Spatial Guidance for Space-Time Autoregression Video Generation**|Shanhui Mo et.al.|[2612.46257](http://arxiv.org/abs/2612.46257)|null|
+|**2026-12-29**|**Classifying Heads by Stability over Long Rollouts: Training-Free Sparse Attention for Autoregressive Video Diffusion**|Yihan Guo et.al.|[2612.46189](http://arxiv.org/abs/2612.46189)|null|
+|**2026-12-28**|**YiMu: Direct Your Avatar in Real Time with Versatile Control**|Yanghao Wang et.al.|[2612.45409](http://arxiv.org/abs/2612.45409)|null|
 |**2026-12-28**|**PaceKV: Progressive Coding of Shared Activations for Autoregressive Video Diffusion**|Jun Ouyang et.al.|[2612.44317](http://arxiv.org/abs/2612.44317)|null|
 |**2026-12-27**|**Relay Forcing: Real-Time Streaming Video Generation at 1.58 NFE**|Yanzuo Lu et.al.|[2612.43772](http://arxiv.org/abs/2612.43772)|null|
 |**2026-12-27**|**ReCollage: Self-Supervised Token Collages as Memory for Controllable Video Generation**|Wenqi Ouyang et.al.|[2612.43692](http://arxiv.org/abs/2612.43692)|null|
@@ -4097,7 +4118,7 @@
 |**2026-07-22**|**Diffusion ReRoll: Revisable Denoising for Robotic Sequential Prediction**|Seonsoo Kim et.al.|[2607.19919](http://arxiv.org/abs/2607.19919)|null|
 |**2026-07-20**|**Surprise Forcing: What to Remember, When to Skip in Long Video Generation**|Shuwei Shi et.al.|[2607.18436](http://arxiv.org/abs/2607.18436)|null|
 
-<p align=right>(<a href=#updated-on-20261229>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261230>back to top</a>)</p>
 
 ## Efficient Video Diffusion
 
@@ -4147,5 +4168,5 @@
 |**2025-02-27**|**Real-Time Video Generation with Pyramid Attention Broadcast**|Xuanlei Zhao et.al.|[2408.12588](http://arxiv.org/abs/2408.12588)|null|
 |**2024-03-19**|**AnimateDiff-Lightning: Cross-Model Diffusion Distillation**|Shanchuan Lin et.al.|[2403.12706](http://arxiv.org/abs/2403.12706)|null|
 
-<p align=right>(<a href=#updated-on-20261229>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20261230>back to top</a>)</p>
 

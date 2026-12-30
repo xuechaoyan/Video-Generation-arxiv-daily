@@ -1,0 +1,363 @@
+{
+  "generated_at": "2026-12-30T03:50:16+00:00",
+  "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
+  "papers": [
+    {
+      "id": "2612.43692",
+      "date": "2026-12-27",
+      "topics": [
+        "Video Generation",
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "ReCollage: Self-Supervised Token Collages as Memory for Controllable Video Generation",
+      "abstract": "Long video generation requires history compression that preserves informative content to maintain consistency within limited context budgets. Existing KV-cache policies remain compatible with high-performing autoregressive models by selecting informative history tokens, but often rely on hand-designed rules that overlook uneven information density or favor recent observations. Reconstruction-based compression learns adaptive memory representations, but requires additional generator training to use them, complicating integration with existing high-performing video diffusion models. To combine the strengths of both approaches, we introduce ReCollage, a self-supervised method that learns through reconstruction to select informative VAE tokens from past frames as collage memory for video generation. A context encoder compresses history via learnable queries into the collage memory, which is supplied as an inpainting condition to a video diffusion model for reconstruction. During training, content-dependent selections that retain informative VAE tokens while reducing redundancy emerge, making collage an effective history representation. The frozen selector supports two interfaces: sparse memory conditioning and an autoregressive KV-cache policy. We evaluate them on general and revisit benchmarks spanning jointly hand-and-camera-controlled generation and text-to-video generation. Under matched memory budgets, ReCollage improves the recovery of content despite intervening distractors and repetitive intervals. These experiments demonstrate ReCollage's effectiveness for long-video history compression. Please see our project page at https://vicky0522.github.io/recollage-webpage/ .",
+      "authors": [
+        "Wenqi Ouyang",
+        "Yifan Zhou",
+        "Yuxi Wang",
+        "Yushi Lan",
+        "Zeqi Xiao",
+        "Xiaoyang Kang",
+        "Lei Yang",
+        "Shuai Yang",
+        "Xingang Pan"
+      ],
+      "url": "http://arxiv.org/abs/2612.43692v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project page: https://vicky0522.github.io/recollage-webpage/",
+      "score": 80,
+      "priority": "must-read",
+      "summary_cn": "论文提出 ReCollage，用自监督重建学习从长视频历史中选择内容相关的原生 VAE token，并保留其时空源位置作为紧凑记忆。上下文编码器利用可学习查询生成 token 拼贴，再通过 collage-and-scatter 操作将选择结果映射回原始视频网格，并以修复条件训练视频扩散模型。训练完成后，冻结的选择器既可为经过轻量微调的生成器提供稀疏记忆，也可作为无需额外生成器训练的自回归 KV 缓存保留策略。在文本到视频及手部-相机联合控制的通用和回访实验中，ReCollage 在相同记忆预算下改善了长时间遮挡、干扰和重复观察后的内容恢复与一致性。",
+      "contribution_cn": "1. 提出在生成器 VAE 表示空间中进行内容自适应历史压缩的自监督重建方法，通过固定数量的可学习查询选择具有信息量的 VAE token。 2. 提出可微分的 collage-and-scatter 机制：查询根据分配权重聚合原始 token，并利用同一组权重将拼贴散射回原始时空位置，从而在固定预算下学习 token 选择及其位置信息。 3. 设计两种记忆接口：面向稀疏记忆条件的 token 接口，以及面向自回归生成的 KV 缓存保留与淘汰策略。 4. 构建并评估文本到视频和手部-相机联合控制的通用及回访基准，证明 ReCollage 能在匹配的记忆预算下提升历史内容的长期恢复和一致性。",
+      "relevance_cn": "ReCollage 直接针对长视频生成中的历史压缩和长期一致性问题。它通过内容自适应 token 选择减少上下文长度，避免固定采样或单纯偏向近期帧而丢失早期关键信息；其自回归 KV 缓存策略可用于因果、流式和长时视频生成，并且每轮计算只处理保留 token 与新候选 token，开销不随总视频长度增长。回访实验还显示，它能够在目标内容消失、出现干扰物或经历重复片段后恢复对象外观和状态，适用于动作条件视觉世界模型及闭环环境模拟中的长期记忆。论文主要聚焦记忆压缩与复用，而非实时生成加速、扩散蒸馏或稀疏注意力本身；但其固定预算选择和 KV 缓存更新机制与缓存复用方向高度相关。",
+      "limitations_cn": "论文明确指出三项局限：第一，slot 数量在训练时固定，无法根据历史内容自动增减；第二，重建过程在不知道未来信息需求的情况下保存历史，因此可能需要与检索机制结合，以支持查询相关的记忆召回；第三，无需训练的集成受限于自回归模型利用稀疏历史的能力，因为这些模型没有经过专门训练来消费这种记忆。论文还观察到，即使完整历史位于 KV 缓存中，LingBot-World v2 仍可能无法忠实恢复较早视角。此外，分块选择相较一次性选择在手部控制回访任务中的 VLM 分数略有下降；移除源位置会显著降低回访一致性。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "长视频生成需要进行历史压缩，在有限的上下文预算内保留具有信息量的内容，以维持一致性。现有的 KV 缓存策略通过选择具有信息量的历史 token，与高性能自回归模型保持兼容，但通常依赖手工设计的规则，忽略了信息密度的不均匀性，或偏向于最近的观测。基于重建的压缩方法能够学习自适应的记忆表示，但需要额外训练生成器来使用这些表示，从而增加了与现有高性能视频扩散模型集成的复杂度。为结合两类方法的优点，我们提出 ReCollage，一种通过重建进行自监督学习的方法，从过去帧中选择具有信息量的 VAE token，构成用于视频生成的拼贴记忆。上下文编码器通过可学习查询压缩历史信息，形成拼贴记忆；该记忆作为视频扩散模型的修复条件，用于重建视频。训练过程中，模型会形成依赖内容的选择，在减少冗余的同时保留具有信息量的 VAE token，使拼贴成为有效的历史表示。冻结的选择器支持两种接口：稀疏记忆条件和自回归 KV 缓存策略。我们在涵盖手部与相机联合控制生成以及文本到视频生成的通用基准和回访基准上进行评估。在相同记忆预算下，ReCollage 能够更好地恢复经历干扰内容和重复片段之后的历史信息。这些实验表明，ReCollage 能有效压缩长视频历史。项目主页见 https://vicky0522.github.io/recollage-webpage/。",
+      "note_path": "2026-12-30/2612.43692-recollage-self-supervised-token-collages-as-memo.md"
+    },
+    {
+      "id": "2612.43772",
+      "date": "2026-12-27",
+      "topics": [
+        "World Models",
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "Relay Forcing: Real-Time Streaming Video Generation at 1.58 NFE",
+      "abstract": "Most recent works on interactive world models distill offline teachers into few-step streaming students through Distribution Matching Distillation (DMD). However, this distillation is heterogeneous, as DMD must not only reduce steps but also address exposure bias and adapt bidirectional attention over a full clip to causal or windowed attention for generating video chunk by chunk. To resolve this mismatch, we introduce Relay Forcing, which pretrains a relay teacher in the streaming regime of the student so that DMD is homogeneous and focuses on reducing steps. In each window, our relay DiT attends bidirectionally over an attention sink, clean relay frames, and noisy targets, passing trailing denoised targets as the next relay frames. To mitigate exposure bias, we add noise to ground truth history in each window and reconstruct it without gradients to rehearse imperfect context. We then initialize the student and critics from this teacher and attach a nonlinear trajectory head to unroll eight ODE steps at the floating point operations (FLOPs) of 1.58 relay DiT passes, reported as 1.58 in the number of function evaluations (NFE) per chunk. Since the trajectory is unrolled rather than collapsed into one step, we apply DMD across all steps and a GAN loss only to the later steps to sharpen details while limiting disruption to scene geometry and camera motion. On Wan2.2-TI2V-5B and LTX-2.3-22B, Relay Forcing reaches 27.3 and 25.2 FPS with 0.44 and 0.95s latency on one H200 GPU, running faster than prior streaming world models and surpassing them in visual quality and camera control on 15 and 60s videos. Our code, data and models are all available at https://github.com/mvp-ai-lab/Relay-Forcing.",
+      "authors": [
+        "Yanzuo Lu",
+        "Ronglai Zuo",
+        "Shuiyang Mao",
+        "Wei Liu",
+        "Stefanos Zafeiriou",
+        "Jiankang Deng"
+      ],
+      "url": "http://arxiv.org/abs/2612.43772v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Code, Data and Models: https://github.com/mvp-ai-lab/Relay-Forcing",
+      "score": 79,
+      "priority": "must-read",
+      "summary_cn": "论文提出 Relay Forcing，用与学生模型相同的流式窗口机制预训练中继教师，从而将教师到学生的 DMD 转化为同质蒸馏，避免同时处理注意力形式转换、曝光偏差和步数压缩。方法结合双向中继延续、自历史重演和非线性轨迹头：每个窗口保留注意力汇聚与尾部中继帧，利用带噪历史重建来适应推理时的生成历史，并以一次 DiT 前向计算加轻量轨迹头展开 8 个 ODE 步骤。实验表明，该方法在 1.58 NFE 下显著提升流式视频生成速度、视觉质量和相机轨迹控制，在 15 秒和 60 秒评测中均优于对比方法。消融实验验证了同质判别器、自历史重演、轨迹头中的步间注意力与动态卷积，以及仅在后期步骤施加 GAN 损失的作用。",
+      "contribution_cn": "1. 提出 Relay Forcing 同质流式蒸馏框架，在学生模型的流式生成机制下预训练采用窗口双向注意力的中继教师，使 DMD 主要聚焦于减少采样步数。 2. 提出自历史重演方法，在每个中继窗口中对真实历史加噪并独立重建，以缓解自回归生成中的曝光偏差。 3. 提出展开式轨迹分布匹配，用一次中继 DiT 前向计算和非线性轨迹头展开 8 个 ODE 步骤，计算量为 1.58 NFE；在全部步骤使用 DMD，并仅在后期步骤使用 GAN 监督。 4. 在 Wan2.2-TI2V-5B 和 LTX-2.3-22B 上实现 27.3/25.2 FPS 和 0.44/0.95 秒延迟，并在 15 秒、60 秒视频上的视觉质量与相机控制指标中超过此前流式世界模型。",
+      "relevance_cn": "该工作与研究重点高度相关：它直接研究实时、流式和长视频生成，并针对交互式世界模型中的闭环历史条件与相机动作控制进行建模。其核心技术覆盖视频扩散蒸馏、少步生成、因果或窗口式注意力、曝光偏差缓解、特征复用以及轨迹展开。通过固定注意力汇聚和中继帧、逐块生成视频，并让生成块继续作为后续窗口的历史，方法支持持续的自回归视频模拟；在 60 秒滚动生成中仍保持较好的场景一致性和相机轨迹跟随。1.58 NFE、轻量轨迹头和复用单次 DiT 特征直接对应实时生成、蒸馏加速与缓存/特征复用方向。论文目前主要控制相机轨迹，尚未覆盖完整的对象交互式动作条件。",
+      "limitations_cn": "论文明确指出，滑动窗口会丢弃注意力汇聚帧和相邻中继帧之外的更早帧，且没有显式空间记忆，因此在重新访问早期区域时可能难以保持场景一致性；未来可加入外部记忆。当前条件输入只支持相机轨迹控制，不支持对象交互，作者计划扩展到包含对象和环境控制的更丰富动作空间。实验主要在 Wan2.2-TI2V-5B 和 LTX-2.3-22B、SANA-WM-Bench 以及 15 秒和 60 秒时长上进行，论文未明确说明更长时长、更多样动作空间或更复杂交互场景下的表现。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "近期大多数交互式世界模型通过分布匹配蒸馏（DMD），将离线教师蒸馏为少步流式学生模型。然而，这种蒸馏是不均质的，因为 DMD 不仅要减少采样步数，还要处理曝光偏差，并将覆盖完整视频片段的双向注意力调整为因果注意力或窗口注意力，以逐块生成视频。为解决这一不匹配问题，我们提出 Relay Forcing：在学生模型的流式生成机制下预训练一个中继教师，使 DMD 变为同质蒸馏并专注于减少步数。在每个窗口中，中继 DiT 通过注意力汇聚、干净的中继帧和带噪目标进行双向注意力计算，并将去噪后的尾部目标帧作为下一窗口的中继帧。为减轻曝光偏差，我们在每个窗口中向真实历史添加噪声，并在无梯度的情况下重建历史，以复现不完美上下文。随后，我们从该教师初始化学生模型和判别器，并连接一个非线性轨迹头，以相当于 1.58 次中继 DiT 前向计算的浮点运算量展开 8 个 ODE 步骤，并将每个视频块的函数评估次数（NFE）记为 1.58。由于该轨迹是展开得到的，而不是压缩为单步，我们在所有步骤上应用 DMD，并仅在后期步骤使用 GAN 损失，以增强细节，同时限制其对场景几何结构和相机运动的干扰。在 Wan2.2-TI2V-5B 和 LTX-2.3-22B 上，Relay Forcing 在单张 H200 GPU 上分别达到 27.3 和 25.2 FPS，延迟分别为 0.44 秒和 0.95 秒；其速度超过此前的流式世界模型，并在 15 秒和 60 秒视频上取得更好的视觉质量和相机控制效果。我们的代码、数据和模型均已公开。",
+      "note_path": "2026-12-30/2612.43772-relay-forcing-real-time-streaming-video-generati.md"
+    },
+    {
+      "id": "2612.45409",
+      "date": "2026-12-28",
+      "topics": [
+        "Video Generation",
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+      "abstract": "Interactive video generation requires models to respond to a sequence of control signals while maintaining temporal coherence. Recent advances in multimodal conditioning and real-time generation have enabled applications ranging from digital human assistants to interactive video editing and film production. We introduce YiMu, a family of models for interactive video generation. The first model in the series, YiMu v1, focuses on real-time audiovisual avatar generation. Given a reference image, a voice reference, and a stream of text instructions, YiMu v1 jointly generates synchronized speech and video. Users can select the avatar's timbre, direct its speech and body movements, specify how it interacts with objects, and edit the scene during generation. We adapt the bidirectional MiniMax-H3 backbone to causal autoregressive generation through two stages of teacher forcing, first on general videos and then on avatar videos with time-aligned annotations for speech, actions, and edits. We use causal ODE distillation for few-step generation and apply windowed distribution matching distillation over long rollouts to reduce error accumulation and narrow the gap between training and inference. Experiments on minute-long interactive scenarios demonstrate competitive visual quality, audiovisual synchronization, and instruction following. With parallel execution and low-precision inference, YiMu v1 streams 768p video at 24 fps with a TTFT of 900 ms. We plan to extend the YiMu family to camera- and action-controlled streaming video generation models.",
+      "authors": [
+        "Yanghao Wang",
+        "Hongrui Wang",
+        "Dong Liang",
+        "Yiling Kuang",
+        "Bowen Dong",
+        "Rongjin Guo",
+        "Leung Ka Chun",
+        "Yunqiao Yang",
+        "Jiale Yuan",
+        "Huankang Guan",
+        "Yuyang He",
+        "Xinyu Fu",
+        "Yang Bo",
+        "Tianyu Huang",
+        "Kien T. Pham",
+        "Chenyang Lei",
+        "Suiyun Zhang",
+        "Yuhao Liu",
+        "Rui Liu",
+        "Long Chen"
+      ],
+      "url": "http://arxiv.org/abs/2612.45409v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.HC",
+        "cs.MM"
+      ],
+      "comment": "22 pages, 16 figures",
+      "score": 75,
+      "priority": "must-read",
+      "summary_cn": "论文提出 YiMu v1，一种从参考图像、声音参考和逐块输入的文本指令联合生成语音与视频的实时交互式数字人模型。模型将双向 MiniMax-H3 改造为因果自回归架构，使用两阶段教师强制训练学习连续生成，再通过因果 ODE 蒸馏实现每块四步采样，并用长序列上的窗口化 PDMD 训练缓解自回归误差累积。模型支持音色控制、对话、身体动作、物体交互和生成中的场景编辑。50 个约一分钟场景的实验显示，YiMu v1 在视觉质量、口型同步、指令遵循和长时一致性方面整体优于多数基线；部署中可在 1344×768、24 fps 下流式生成，首帧时间为 900 毫秒。",
+      "contribution_cn": "1. 提出 YiMu v1，将语音生成、音色控制、身体动作、物体交互和实时场景编辑统一到单一的因果视听数字人生成框架中。 2. 设计两阶段因果适配方法，先在通用视频上进行教师强制训练，再利用带有语音、动作和编辑时间对齐标注的数字人数据进行适配；通过共享注意力掩码实现块内音视频双向交互和块间因果生成。 3. 提出面向流式语音的上下文文本窗口和持续的声音参考条件，以改善块边界处的韵律连续性和长序列音色一致性。 4. 结合因果 ODE 蒸馏与投影分布匹配蒸馏，在少量去噪步数下生成，并利用模型自身的长序列历史训练来减轻误差累积和训练—推理分布偏移。 5. 通过 KV 缓存、并行推理、序列并行和 FP8/BF16 低精度计算，实现 24 fps 的高分辨率实时流式生成。",
+      "relevance_cn": "该工作与研究重点高度相关。它直接研究因果、自回归、流式和长视频生成，并在每个 17 帧视频块的边界接收新的文本控制信号，实现闭环式的交互控制。其长序列训练让模型使用自身生成的历史作为后续条件，接近动作或指令驱动的闭环视觉模拟；模型还支持身体动作、物体交互和在线场景编辑。因果 ODE 蒸馏、四步采样、窗口化分布匹配、滑动 KV 缓存、注意力并行和低精度推理分别对应实时生成、蒸馏加速、长程稳定性、缓存复用与稀疏/高效计算方向。论文最后明确计划扩展到摄像机控制和动作控制的流式视频生成以及动作条件世界模型。",
+      "limitations_cn": "论文明确指出，某些被编辑的物体或属性偶尔会恢复为原始状态，说明连续编辑的一致性仍不足。论文还指出，YiMu v1 当前主要面向视听数字人，摄像机控制和动作条件世界模型属于未来工作。实验主要基于 50 个约一分钟的预设场景和脚本，论文未明确说明在更长时长、更开放的用户行为或更复杂环境中的性能。论文未明确说明",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "交互式视频生成要求模型在保持时间一致性的同时，对一系列控制信号作出响应。多模态条件控制和实时生成的最新进展，已经推动了从数字人助手到交互式视频编辑和电影制作等应用。我们提出了用于交互式视频生成的 YiMu 模型系列。该系列的第一个模型 YiMu v1 专注于实时视听数字人生成。给定一张参考图像、一段声音参考和一串文本指令，YiMu v1 联合生成同步的语音与视频。用户可以选择数字人的音色，指挥其说话和身体动作，指定其如何与物体交互，并在生成过程中编辑场景。我们通过两个阶段的教师强制训练，将双向 MiniMax-H3 主干网络改造为因果自回归生成模型：首先在通用视频上训练，然后在带有语音、动作和编辑时间对齐标注的数字人视频上训练。我们采用因果 ODE 蒸馏实现少步生成，并在长序列展开过程中应用窗口化分布匹配蒸馏，以减少误差累积并缩小训练与推理之间的差距。在持续数分钟的交互场景实验中，YiMu v1 展现出具有竞争力的视觉质量、视听同步性和指令遵循能力。通过并行执行和低精度推理，YiMu v1 能够以 24 帧/秒的速度流式生成 768p 视频，首帧时间为 900 毫秒。我们计划将 YiMu 系列扩展到摄像机控制和动作控制的流式视频生成模型。",
+      "note_path": "2026-12-30/2612.45409-yimu-direct-your-avatar-in-real-time-with-versat.md"
+    },
+    {
+      "id": "2612.46121",
+      "date": "2026-12-29",
+      "topics": [
+        "World Models"
+      ],
+      "title": "SimpleAD: Exploring Temporal Modeling in Scene-Centric End-to-End Autonomous Driving",
+      "abstract": "Temporal modeling is fundamental to end-to-end autonomous driving (E2EAD), enabling the reuse of historical context for consistent planning. Existing methods typically incorporate temporal context through bird's-eye-view (BEV) features or task-specific instance queries. In this paper, we present SimpleAD, a scene-centric and perception-free E2EAD framework that integrates latent scene prediction into a temporal driving policy. SimpleAD encodes the environment into sparse scene tokens with global context, from which a lightweight planning decoder directly predicts future waypoints. This compact design dispenses with explicit perception supervision, reducing annotation costs and inference latency while mitigating cascaded perception errors. For temporal modeling, SimpleAD formulates scene propagation as a predict-update estimation process. An action-conditioned transformer-based scene predictor serves as a latent world model, producing task-relevant priors that directly inform planning at subsequent time steps. A cross-attention temporal encoder then updates these priors with current observations, yielding posterior scene representations for planning and further propagation. Trained solely with camera inputs and expert trajectory supervision, SimpleAD achieves 86.7 PDMS at 86.2 FPS on the large-scale NAVSIM benchmark with a ResNet-34 backbone, demonstrating a favorable balance between planning accuracy and computational efficiency. With a stronger self-supervised backbone, SimpleAD achieves state-of-the-art performance among perception-free methods, outperforming many perception-supervised approaches. On the photorealistic closed-loop benchmark, SimpleAD also matches or surpasses current leading baselines.",
+      "authors": [
+        "Xiaoyu Li",
+        "Jiajia Fu",
+        "Xian Wu",
+        "Jianyun Xu",
+        "Chunyong Hu",
+        "Ruihang Li",
+        "Zhiqiang Jiang",
+        "Sheng Yang",
+        "Lijun Zhao",
+        "Lining Sun"
+      ],
+      "url": "http://arxiv.org/abs/2612.46121v1",
+      "categories": [
+        "cs.CV",
+        "cs.RO"
+      ],
+      "comment": "Accepted to AAAI 2027. 13 pages, 5 figures, 12 tables, including appendix",
+      "score": 75,
+      "priority": "skim",
+      "summary_cn": "Temporal modeling is fundamental to end-to-end autonomous driving (E2EAD), enabling the reuse of historical context for consistent planning.",
+      "contribution_cn": "In this paper, we present SimpleAD, a scene-centric and perception-free E2EAD framework that integrates latent scene prediction into a temporal driving policy.",
+      "relevance_cn": "匹配研究线：world model；关键词：world model, action-conditioned, closed-loop, driving",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.45408",
+      "date": "2026-12-28",
+      "topics": [
+        "World Models"
+      ],
+      "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
+      "abstract": "Real-time interactive world modeling requires reasoning about how the world evolves and rendering these changes with rich audiovisual detail while maintaining consistency across interactions. Bridging this gap between intelligent planning and continuous generation remains a central challenge, as conventional generative models are primarily designed for offline synthesis. To address this challenge, we present GWM-Elysium-v1, an Agent-Driven Real-Time Omni Streaming Interactive World Model that unifies agent-based planning with real-time audiovisual generation. At its core, we co-design the Omni Planner and Omni Streaming Renderer around a stateful multimodal reference sequence, a unified control protocol that connects high-level intentions with fine-grained generation while preserving persistent world state across interactions. To make this capability practical for real-time interaction, we transform a bidirectional base model into a few-step, controllable causal omni-streaming renderer shared across seven tasks. Furthermore, to ensure coherent and responsive interactions, we introduce segment-aligned scoring with pre-switch frame context, reducing the seam break rate from 17.5% to 0.6% across 238 multi-turn sessions, and integrate real-time serving and spatial rendering for geometrically consistent spatial streaming interactions. GWM-Elysium-v1 outperforms its bidirectional base model across all five benchmarks, surpasses specialist editors and renderers, and achieves the top ranking on RefVIE-Bench, WorldDraft, and the generalization split of SolarRenderer-Bench, ahead of leading commercial models. These results demonstrate the potential of agent-driven omni-streaming generation as a unified foundation for interactive world modeling, opening up new possibilities for live creation, conversational avatars, spatial exploration, embodied play, and immersive interactive experiences.",
+      "authors": [
+        "Dianyi Wang",
+        "Leheyi De",
+        "Shu Yao",
+        "Wenhan Wang",
+        "Wenhao Fan",
+        "Xiangzhao Hao",
+        "Xiaotian Yang",
+        "Zhiyue Zhao",
+        "Zhongyao Wang",
+        "Zongbao Zhang",
+        "Bo Peng",
+        "Chaofan Ma",
+        "Gengxiong Zhuang",
+        "Ji Zhao",
+        "Junshu Pan",
+        "Qian Yu",
+        "Xianghao Yu",
+        "Xuehai Bai",
+        "Yan Hu",
+        "Yuanyang Yin",
+        "Yuhan Zhang",
+        "Ziyang Chu",
+        "Zongyang Qiu",
+        "Huipeng Deng",
+        "Bin Fu",
+        "Qiaosheng Zhang",
+        "Kaipeng Zhang",
+        "Tong Wu",
+        "Yu Qiao"
+      ],
+      "url": "http://arxiv.org/abs/2612.45408v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "",
+      "score": 74,
+      "priority": "skim",
+      "summary_cn": "Real-time interactive world modeling requires reasoning about how the world evolves and rendering these changes with rich audiovisual detail while maintaining consistency across interactions.",
+      "contribution_cn": "To address this challenge, we present GWM-Elysium-v1, an Agent-Driven Real-Time Omni Streaming Interactive World Model that unifies agent-based planning with real-time audiovisual generation.",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, interactive, embodied, streaming, real-time, few-step",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.46165",
+      "date": "2026-12-29",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Two Birds, One Token: A Shared Representation for Unified World Modeling and Policy Learning in Minecraft",
+      "abstract": "Minecraft game agents must understand how their actions change the scene and respond with low latency. Discrete autoregressive world models offer a way to predict these changes, but long token sequences limit generation efficiency, and separate image and action segments complicate parallel decoding across frames. To address these challenges, we propose a novel framework that represents visual observations and controls with shared discrete tokens. Built on a pretrained visual tokenizer, our model uses action-conditioned feature modulation to scale and shift hidden image-feature channels, incorporating action information before quantization. Both the frame and its associated controls can then be recovered from the same tokens. To compress this representation, we first train a convolutional branch that aggregates local features into a smaller, regular spatial grid. We then freeze this branch and train a Q-Former branch to predict a residual correction that enriches the compressed representation with global context. The resulting regular grid supports spatiotemporal diagonal decoding. Our tokenizer supports $2\\times$ and $4\\times$ token compression. Experiments on Minecraft gameplay show that our $2\\times$ world model achieves state-of-the-art visual prediction quality and comparable action prediction accuracy among the evaluated methods. With spatiotemporal diagonal decoding, our model achieves 14.5 FPS with $2\\times$ compression and 18.6 FPS with $4\\times$ compression, approaching the 20 FPS target for real-time streaming.",
+      "authors": [
+        "Hang Yin",
+        "Zongwei Huo",
+        "Junfu Pu",
+        "Guangzhi Wang",
+        "Xiaodong Cun",
+        "Xin Li",
+        "Ying Shan",
+        "Junchi Yan"
+      ],
+      "url": "http://arxiv.org/abs/2612.46165v1",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "comment": "10 pages",
+      "score": 74,
+      "priority": "skim",
+      "summary_cn": "Minecraft game agents must understand how their actions change the scene and respond with low latency.",
+      "contribution_cn": "To address these challenges, we propose a novel framework that represents visual observations and controls with shared discrete tokens.",
+      "relevance_cn": "匹配研究线：world model, streaming video；关键词：world model, action-conditioned, autoregressive, streaming, real-time",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.44398",
+      "date": "2026-12-28",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Mochi 2: Scaling Next-Frame Prediction for Generalist Robot Intelligence",
+      "abstract": "World models promise scalable robot learning by predicting how actions change the physical world, but frontier video generators distort unfamiliar robot embodiments, lose consistency across synchronized camera views, lack action and state interfaces, and remain too slow for real-time control. We show that scaling causal next-frame prediction yields a generalist world model for simulation and emergent zero-shot robot control. We introduce Mochi 2, a 45-billion-parameter sparse mixture-of-experts model trained on video that includes egocentric and robot video and covers more than 70 human and robot embodiments. We train it with a pure next-frame objective on action-free video and synchronized robot trajectories, using structured language to specify behavior. Mochi 2 simulates supplied action trajectories or decodes robot commands directly from backbone features with a lightweight inverse-dynamics action head, without rendering pixels. We propose distribution-matching self-distillation (DMSD), a joint alignment and distillation objective that transfers privileged teacher conditioning into a few-step student for real-time inference. Mochi 2 ranks first among nine frontier video models on WorldJudge, a blind pairwise benchmark for bimanual robot manipulation. It tracks held-out YAM trajectories with 1.2 cm median end-effector error after two minutes of self-forced simulation. On MolmoSpaces, Mochi 2 is the top end-to-end robot policy at 59.6% zero-shot success, 10 points above the next learned policy and 20.6 points above the best world action model on the leaderboard. It also controls bimanual YAM and Unitree G1 robots zero-shot across more than 70 physical tasks, without target-task demonstrations or task- or embodiment-specific fine-tuning. Mochi 2 marks a zero-shot moment for robotics: scaled next-frame prediction provides a foundation for generalist robot simulation and control.",
+      "authors": [
+        " Genmo Team"
+      ],
+      "url": "http://arxiv.org/abs/2612.44398v1",
+      "categories": [
+        "cs.RO",
+        "cs.AI",
+        "cs.CV",
+        "cs.LG"
+      ],
+      "comment": "Project page and videos at https://www.genmo.ai/blog/mochi2",
+      "score": 72,
+      "priority": "skim",
+      "summary_cn": "World models promise scalable robot learning by predicting how actions change the physical world, but frontier video generators distort unfamiliar robot embodiments, lose consistency across synchronized camera views, lack action and state interfaces, and remain too slow for real-time control.",
+      "contribution_cn": "We introduce Mochi 2, a 45-billion-parameter sparse mixture-of-experts model trained on video that includes egocentric and robot video and covers more than 70 human and robot embodiments.",
+      "relevance_cn": "匹配研究线：efficient generation, world model；关键词：world model, simulation, real-time, few-step, distillation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.46189",
+      "date": "2026-12-29",
+      "topics": [
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "Classifying Heads by Stability over Long Rollouts: Training-Free Sparse Attention for Autoregressive Video Diffusion",
+      "abstract": "Sparse attention can accelerate autoregressive (AR) video diffusion. Existing methods face two challenges in long-form generation. First, identifying important key-value (KV) tiles remains difficult in a long rollout generation process, and selection errors can be accumulated as later chunks depend on earlier outputs. Second, online tile selection and KV cache compression can offset the time saved by sparse attention. To address both challenges, we track how much attention mass fixed relative KV-tile positions retain over a long rollout up to 30 seconds in LongLive on 1,000 prompts distinct from the prompts used to select the fixed tiles. For many heads, coverage remains high as the window advances. In some cases, coverage drops sharply in later chunks even when the same positions capture most of the attention early on. Guided by these observations, we introduce a training-free sparse attention method for long rollout AR models. The proposed method reuses offline tile selections for stable heads and prunes older tile accesses when spatial selections overlap. For the remaining heads, we calibrate per-query-tile budgets offline and select only the tile positions online. Compared with full attention, our method achieves a diffusion speedup of $1.74\\times$ on 30-second LongLive videos, with the best fidelity to full-attention outputs among the sparse methods.",
+      "authors": [
+        "Yihan Guo",
+        "Xin Liu",
+        "Yanqing Zhu",
+        "Mu Xu"
+      ],
+      "url": "http://arxiv.org/abs/2612.46189v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "21 pages, 13 figures, 9 tables. Yihan Guo and Xin Liu contributed equally. Code for RiffAttention is available at https://github.com/amap-cvlab/RiffAttention",
+      "score": 66,
+      "priority": "skim",
+      "summary_cn": "Sparse attention can accelerate autoregressive (AR) video diffusion.",
+      "contribution_cn": "Guided by these observations, we introduce a training-free sparse attention method for long rollout AR models.",
+      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：autoregressive, sparse attention, cache, kv cache, video diffusion",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.44425",
+      "date": "2026-12-28",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Hi-AM: Efficient World-Action Modeling for Humanoid Loco-Manipulation",
+      "abstract": "World--action models (WAMs) guide robot control by jointly predicting visual dynamics and actions, but their large video-generation backbones limit real-time onboard deployment, and existing efficient WAMs may trade robustness for speed. We present \\textbf{Hi-AM}, a compact WAM for humanoid loco-manipulation that rethinks how world dynamics are represented, modeled, and leveraged for action generation. Hi-AM predicts the future in the semantic feature space of a frozen visual encoder rather than in video-VAE latents, so that its backbone can focus on temporal dynamics. A deep, narrow DiT backbone models these dynamics, while a shallow, wide DDT head handles high-dimensional velocity prediction and is discarded at inference. Dual improved mean flows (iMF) enable single-pass future conditioning and few-step action generation, and action-centric visual token reweighting, supervised by the action loss alone, lets the action branch emphasize visual tokens relevant to the instruction and robot state. With \\textbf{0.9B parameters} and no video-generation or embodied pretraining, Hi-AM achieves 68.1\\% on the perturbed LIBERO-Plus benchmark with 2-step action denoising, outperforming the 6B Fast-WAM (53.8\\%), compact WAMs (58.3\\%, 25.3\\%), and the 6B pretrained OpenWAM-$α$ (67.7\\%). It also outperforms compact WAMs on the SIMPLE humanoid benchmark and achieves 85\\% and 70\\% success across two real-world bipedal humanoid task suites with onboard inference. Furthermore, when paired with multi-source embodied pretraining and training-only spatial supervision, Hi-AM lifts LIBERO-Plus performance to 82.2\\% at the same 0.9B footprint, showing that a compact WAM can retain strong scalability alongside efficiency.",
+      "authors": [
+        "Zhaowei Lu",
+        "Ziluo Ding",
+        "Xin Deng",
+        "Ming Yang",
+        "Weicong Liang",
+        "Siyu Chen",
+        "Fengchen Du",
+        "Jingming Wu",
+        "Hao Ji",
+        "Dongping Li",
+        "Yibo Peng",
+        "Rongkun Sun",
+        "Lulu Tang",
+        "Zhiyuan Xu",
+        "Jian Tang"
+      ],
+      "url": "http://arxiv.org/abs/2612.44425v1",
+      "categories": [
+        "cs.RO"
+      ],
+      "comment": "",
+      "score": 57,
+      "priority": "skim",
+      "summary_cn": "World--action models (WAMs) guide robot control by jointly predicting visual dynamics and actions, but their large video-generation backbones limit real-time onboard deployment, and existing efficient WAMs may trade robustness for speed.",
+      "contribution_cn": "We present \\textbf{Hi-AM}, a compact WAM for humanoid loco-manipulation that rethinks how world dynamics are represented, modeled, and leveraged for action generation.",
+      "relevance_cn": "匹配研究线：efficient generation, world model；关键词：embodied, real-time, few-step, efficient",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.45474",
+      "date": "2026-12-28",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Towards Open-World Video World Models: A Benchmark for Scene and Object Consistency and Training-Free 3D Guidance",
+      "abstract": "Video world models are increasingly explored as simulators for robotics, autonomous driving, and content creation. In such scenarios, they must generate plausible scene appearances from previously unseen viewpoints, while preserving the identity of objects as the camera moves. This capability is particularly challenging in open-world environments, where objects may differ substantially from those encountered during training. However, whether current world models preserve scene and object consistency equally well for familiar and unfamiliar inputs remains largely unexplored. To address this question, we introduce a benchmark that pairs familiar objects drawn from the training data of every model we test, with unfamiliar objects whose input images we verify to be far from the models' camera-control training data. Each model orbits the camera 360 degrees around the object from a single input image and caption. We evaluate the generated views using two complementary metrics. Reference-View Fidelity (RVF) compares generated views against ground-truth images, whereas Expected-View Fidelity (EVF) assesses consistency against predefined expectations without requiring ground-truth references. Our evaluation reveals a substantial familiarity gap. Across five open-weight models, the background is preserved in 90% of reached views but the object in only 38%. Moreover, familiar objects outperform unfamiliar ones by 13.9 points and 16.8 points on RVF and EVF, respectively. We further propose a training-free 3D guidance method that synthesizes the unseen views, lifts them to a 3D asset, and uses it to condition each model. Across more than 100 flagged failure cases, our approach improves RVF from 26.3 to 59.2 and EVF from 29.9 to 76.4, while narrowing the familiarity gap from 13.9 to 4.8 RVF and from 16.8 to 2.6 EVF points. Our benchmark and code are publicly available.",
+      "authors": [
+        "Amol Harsh",
+        "Jean Lahoud",
+        "Rao Muhammad Anwer",
+        "Hisham Cholakkal",
+        "Vineeth N Balasubramanian",
+        "Salman Khan",
+        "Fahad Shahbaz Khan"
+      ],
+      "url": "http://arxiv.org/abs/2612.45474v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "",
+      "score": 57,
+      "priority": "skim",
+      "summary_cn": "Video world models are increasingly explored as simulators for robotics, autonomous driving, and content creation.",
+      "contribution_cn": "To address this question, we introduce a benchmark that pairs familiar objects drawn from the training data of every model we test, with unfamiliar objects whose input images we verify to be far from the models' camera-control training data.",
+      "relevance_cn": "匹配研究线：world model；关键词：world model, video world model, driving",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    }
+  ],
+  "cursor_summaries_completed": 3
+}
