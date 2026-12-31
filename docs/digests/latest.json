@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T03:56:47+00:00",
+  "generated_at": "2026-12-31T19:07:16+00:00",
   "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
   "papers": [
     {
@@ -34,6 +34,44 @@
       "assessment_source": "heuristic"
     },
     {
+      "id": "2612.48815",
+      "date": "2026-12-30",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Dual-Sim: Interlocked Physical-Generative World Simulator for Robotic Manipulation",
+      "abstract": "Action-conditioned video world models, i.e., world simulators, predict future videos of a robot executing given actions, offering a photorealistic environment for robotic manipulation. However, three limitations remain in existing methods: (1) generated robot motion gradually drifts from the given actions over long horizons; (2) each new embodiment requires a separately fine-tuned model; and (3) the proprioceptive state needed for policy training and evaluation is missing or inaccurate. In contrast, a physics simulator explicitly computes robot kinematics and states for any specified embodiment, naturally compensating for these limitations. To this end, we present Dual-Sim, a world simulator that interlocks a physics simulator with a generative simulator, combining the former's kinematic fidelity with the latter's visual realism. Specifically, Dual-Sim casts world prediction as a conditional transport from simulated kinematics to the target video and proprioceptive state. This transport is learned by a video-state Mixture-of-Transformers, whose video and state experts exchange features along a shared flow to predict both modalities jointly. We further propose kinematic seeding, which replaces the Gaussian flow source with a noisy inversion of the simulated kinematics, so that the generative simulator refines the robot and completes the scene rather than imagining the future from scratch. Dual-Sim surpasses existing methods in long-horizon action following, zero-shot cross-embodiment generalization, and proprioceptive state accuracy. Closed-loop experiments further demonstrate its utility for real-world policy evaluation and training data generation.",
+      "authors": [
+        "Chen Gao",
+        "Ke Jin",
+        "Yuhang Zheng",
+        "Xiangrun Meng",
+        "Tianye Zhou",
+        "Zekai Huang",
+        "Jiayi Luo",
+        "Jingxiang Guo",
+        "Weize Li",
+        "Yujie Zang",
+        "Wei Huang",
+        "Xiaobin Hu",
+        "Yue Liao",
+        "Shuicheng Yan"
+      ],
+      "url": "http://arxiv.org/abs/2612.48815v1",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "comment": "27 pages, including appendix. Project page: https://dual-sim-project.github.io/",
+      "score": 78,
+      "priority": "must-read",
+      "summary_cn": "Action-conditioned video world models, i.e., world simulators, predict future videos of a robot executing given actions, offering a photorealistic environment for robotic manipulation.",
+      "contribution_cn": "To this end, we present Dual-Sim, a world simulator that interlocks a physics simulator with a generative simulator, combining the former's kinematic fidelity with the latter's visual realism.",
+      "relevance_cn": "匹配研究线：world model；关键词：world model, video world model, action-conditioned, closed-loop",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
       "id": "2612.48156",
       "date": "2026-12-30",
       "topics": [
@@ -59,62 +97,13 @@
       "comment": "",
       "score": 76,
       "priority": "must-read",
-      "summary_cn": "本文研究一种面向闭环驾驶仿真的日志条件视频生成任务：模型接收初始帧、带摄像机位姿的驾驶日志和查询轨迹，自回归生成同一真实场景在新轨迹下的视觉反馈。DriveROM 将真实日志作为固定只读记忆，通过绝对位姿与相对自车运动的双尺度条件控制视点和运动；利用上下文到目标的单向非对称注意力保持场景一致性，并将日志预填充到 KV 缓存，结合历史生成帧实现四步逐帧自回归生成。模型通过双向训练、因果训练和因果蒸馏三阶段构建，并从单次驾驶日志中重组训练配对。在 Waymo、nuScenes、Argoverse 2 和 NVIDIA 数据集上的实验显示，它在像素保真度和轨迹控制方面整体优于比较方法；但自回归生成的位姿误差可能随时间累积。",
-      "contribution_cn": "1. 将日志条件驾驶视频生成形式化为闭环仿真的渲染组件，使单条驾驶日志能够支持沿替代轨迹生成同一场景的视频。2. 提出 DriveROM，结合双尺度摄像机条件、只读日志记忆和记忆感知的因果生成：绝对位姿定位场景，局部相对自车运动描述即时运动，日志内容仅供目标帧读取而不被生成结果污染。3. 将只读信息流延伸到 KV 缓存，预填充日志并在每个生成帧完成后提交，从而实现四步、逐帧的自回归展开。4. 设计三阶段训练流程，包括双向流匹配训练、因果训练和基于自强制展开的因果蒸馏，以缩小训练与推理之间的差距。5. 提出从单次驾驶日志的部分重叠片段中构造上下文—目标训练对的方法，降低对人工配对多视角数据的依赖。6. 在多个真实驾驶数据集上评估，并通过消融实验验证双尺度位姿条件、日志记忆和因果生成的作用。",
-      "relevance_cn": "与研究重点高度相关。该工作直接面向视频生成和视频扩散/流匹配生成，并将驾驶日志作为真实场景条件。它实现了动作或轨迹条件的视觉世界模型：查询轨迹决定摄像机运动，生成视频提供闭环策略所需的视觉反馈。其逐帧因果、自回归生成支持流式 rollout；只读日志记忆和 KV 缓存复用减少了重复计算并保持场景锚定；四步因果蒸馏面向低延迟、近实时生成。实验还专门评估了轨迹跟随、同场景延续以及偏离原始驾驶路径的反事实查询。",
-      "limitations_cn": "论文明确指出，方法缺乏对其他交通参与者的显式控制，依赖单摄像机日志，并且未来需要扩展到可控交通参与者、更长序列和多摄像机设置。实验协议主要使用同一日志中部分重叠片段作为目标真值，因此对真正偏离记录路径的轨迹只能进行定性评估。论文还显示，逐帧自回归模型的位姿精度低于可双向修正帧的模型，原因是生成帧写入缓存后误差可能沿驾驶过程累积。",
+      "summary_cn": "DriveROM 面向闭环驾驶仿真，将单次驾驶日志作为固定、只读的场景记忆，根据初始帧、带位姿的日志视频和查询轨迹，自回归生成同一地点在新视角和新行驶路径下的视频。方法采用双尺度相机条件，同时编码规范化的绝对位姿与相对自运动；通过只允许目标读取日志的非对称注意力保持场景证据不被生成结果污染；再将该机制扩展到 KV 缓存，并通过三阶段训练和因果蒸馏得到 4 步逐帧自回归生成器。模型在 Waymo、nuScenes、Argoverse 2 和 NVIDIA 数据集上训练，在同场景轨迹延续评测中取得最佳 PSNR 和轨迹控制精度。实验还显示日志记忆显著提升场景保真度，但自回归模型的位姿误差可能随时间累积。",
+      "contribution_cn": "1. 将日志条件驾驶视频生成定义为闭环仿真的渲染组件，使单条驾驶日志能够支持沿不同查询轨迹生成同一记录场景的视频。 2. 提出 DriveROM 的双尺度相机条件，将统一坐标系中的绝对相机位姿与逐帧相对自运动共同注入生成模型。 3. 提出只读日志记忆，通过从日志到目标帧的单向信息流固定场景证据，并将这种不对称性扩展到可复用的 KV 缓存。 4. 通过因果训练、自身误差注入和分布匹配蒸馏，将双向视频模型转化为 4 步、逐帧的自回归生成器。 5. 设计从单次驾驶日志中重组上下文—目标片段的训练数据方案，避免依赖大规模同步多视角配对数据，并在多个真实驾驶数据集上进行评测和消融实验。",
+      "relevance_cn": "该工作与研究重点高度相关：它直接研究受动作或查询轨迹控制的驾驶视觉世界模型，并通过生成新视角视频为策略提供闭环视觉反馈；其逐帧因果自回归结构支持流式、在线生成和长序列展开；4 步因果蒸馏降低了推理成本，适合实时仿真；只读日志记忆、稀疏 top-k 检索、局部时间窗口和 KV 缓存复用共同提升了长视频生成中的效率与场景一致性。相较于仅生成合理场景的方法，它强调对真实记录场景的保真和轨迹跟随。",
+      "limitations_cn": "论文明确指出：缺少对其他交通参与者的显式控制；依赖单相机驾驶日志；自回归生成写入缓存后，早期位姿误差无法由后续帧修正，可能沿轨迹累积；实验中偏离记录路径的查询主要以定性方式评估，因为不存在真实视频作为地面真值；当前工作面向较短的 4 步逐帧展开，论文将更长序列和多相机设置列为未来工作。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "闭环仿真需要为规划中的机动提供及时的视觉反馈，而记录的驾驶日志只能提供特定视点。因此，我们研究将日志作为条件的驾驶视频生成，将其作为渲染组件。给定初始帧、带有位姿信息的日志视频以及查询轨迹，模型应能够自回归地从请求的视点生成所记录地点的视频。现有大多数视频生成器要么想象一个合理的场景，要么基于显式重建的几何结构对源视频进行重新渲染。在本文中，我们提出 DriveROM，将记录内容视为固定的只读记忆。摄像机位姿信号以两个尺度输入生成器：绝对外参，以及被规范化到共享坐标系中的相对自车运动增量。非对称注意力保持从日志到目标帧的单向信息流，并将同样的非对称性延伸到键值缓存中，以实现四步、逐帧的自回归展开。在真实驾驶视频上的大量实验表明，在所评估的方法中，DriveROM 取得了最优的 PSNR 和轨迹准确性，同时在感知质量方面保持竞争力。我们的定量协议测量同一场景中的轨迹延续效果，并辅以偏离记录路径的定性轨迹查询。代码：https://github.com/ZYT-AIM/DriveROM。",
+      "abstract_cn": "闭环仿真需要为规划的机动提供及时的视觉反馈，而记录的驾驶日志只能提供特定视角。因此，我们研究将日志作为条件的驾驶视频生成，将其作为渲染组件。给定初始帧、带有相机位姿的日志视频以及查询轨迹，模型应能够自回归地从请求的视角生成所记录地点的视频。现有的大多数视频生成器要么想象一个合理的场景，要么基于显式重建的几何结构对源视频进行重新渲染。在本文中，我们提出 DriveROM，将记录内容视为固定的只读记忆。相机位姿信号以两个尺度输入生成器：绝对外参和相对自运动增量，并将二者规范化到统一的坐标系中。不对称注意力保持从日志到目标帧的单向信息流；同样的不对称性也延续到键值缓存中，用于进行 4 步、逐帧的自回归展开。在真实驾驶视频上的大量实验表明，在所评估的方法中，DriveROM 获得了最佳的 PSNR 和轨迹准确率，同时在感知质量方面保持了竞争力。我们的定量协议测量同一场景中的轨迹延续效果，并辅以偏离记录路径的定性轨迹查询实验。",
       "note_path": "2026-12-31/2612.48156-driverom-controllable-autoregressive-driving-vid.md"
-    },
-    {
-      "id": "2612.45409",
-      "date": "2026-12-28",
-      "topics": [
-        "Video Generation",
-        "Autoregressive and Streaming Video"
-      ],
-      "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
-      "abstract": "Interactive video generation requires models to respond to a sequence of control signals while maintaining temporal coherence. Recent advances in multimodal conditioning and real-time generation have enabled applications ranging from digital human assistants to interactive video editing and film production. We introduce YiMu, a family of models for interactive video generation. The first model in the series, YiMu v1, focuses on real-time audiovisual avatar generation. Given a reference image, a voice reference, and a stream of text instructions, YiMu v1 jointly generates synchronized speech and video. Users can select the avatar's timbre, direct its speech and body movements, specify how it interacts with objects, and edit the scene during generation. We adapt the bidirectional MiniMax-H3 backbone to causal autoregressive generation through two stages of teacher forcing, first on general videos and then on avatar videos with time-aligned annotations for speech, actions, and edits. We use causal ODE distillation for few-step generation and apply windowed distribution matching distillation over long rollouts to reduce error accumulation and narrow the gap between training and inference. Experiments on minute-long interactive scenarios demonstrate competitive visual quality, audiovisual synchronization, and instruction following. With parallel execution and low-precision inference, YiMu v1 streams 768p video at 24 fps with a TTFT of 900 ms. We plan to extend the YiMu family to camera- and action-controlled streaming video generation models.",
-      "authors": [
-        "Yanghao Wang",
-        "Hongrui Wang",
-        "Dong Liang",
-        "Yiling Kuang",
-        "Bowen Dong",
-        "Rongjin Guo",
-        "Leung Ka Chun",
-        "Yunqiao Yang",
-        "Jiale Yuan",
-        "Huankang Guan",
-        "Yuyang He",
-        "Xinyu Fu",
-        "Yang Bo",
-        "Tianyu Huang",
-        "Kien T. Pham",
-        "Chenyang Lei",
-        "Suiyun Zhang",
-        "Yuhao Liu",
-        "Rui Liu",
-        "Long Chen"
-      ],
-      "url": "http://arxiv.org/abs/2612.45409v1",
-      "categories": [
-        "cs.CV",
-        "cs.AI",
-        "cs.HC",
-        "cs.MM"
-      ],
-      "comment": "22 pages, 16 figures",
-      "score": 75,
-      "priority": "must-read",
-      "summary_cn": "论文提出 YiMu v1，一个面向实时交互式视听数字人生成的因果自回归模型。模型以参考图像、声音参考和按块到达的文本指令为条件，联合生成语音与视频，并支持音色控制、对话、身体动作、物体交互和生成中的场景编辑。方法将双向 MiniMax-H3 通过两阶段教师强制训练改造成因果生成器，利用共享的音视频块内注意力和跨块因果注意力保持同步与历史一致性；随后使用因果 ODE 蒸馏实现每块四步采样，并通过长序列上的窗口化 PDMD 训练让模型适应自身生成历史，缓解误差累积。模型在 50 个约一分钟的中英文交互场景上进行评测，在视觉质量、唇音同步、指令遵循和长程保持方面总体优于所比较的基线，并实现 1344×768、24 fps 的流式输出和 900 ms TTFT。论文还展示了语音内容高保真、身体动作、物体操作以及添加、移除、重着色和替换等编辑能力。",
-      "contribution_cn": "1. 提出 YiMu v1，将参考图像、声音参考和连续文本指令统一用于实时音视频数字人生成，支持语音音色控制、身体动作、物体交互和在线场景编辑。 2. 设计两阶段因果适配方案，先在通用视频上进行自回归教师强制训练，再利用带有语音、动作和编辑时间标注的数字人数据进行适配；通过块内音视频双向交互和块间因果掩码实现联合生成。 3. 使用滑动文本上下文和持续复用的声音参考潜变量，改善流式语音在块边界处的韵律连续性和长序列音色一致性。 4. 结合因果 ODE 蒸馏与四步采样，将双向扩散模型转化为少步因果流式生成器。 5. 提出在模型自身长时间展开上进行窗口化投影分布匹配蒸馏，使训练暴露于推理时的历史误差，并降低长程误差累积。 6. 通过并行推理、序列并行、KV 缓存、FP8 线性层和 FlashAttention 等部署优化，实现 24 fps 的高分辨率实时流式生成。",
-      "relevance_cn": "论文与研究重点高度相关。它直接研究因果、自回归、流式和长视频生成：模型逐个生成 17 帧视频块，使用滑动 KV 缓存保留近期音视频历史，并允许在每个块边界接收新的文本控制。它针对训练历史与推理自生成历史之间的分布偏移，采用长 rollout 上的窗口化 PDMD，以提升分钟级生成的时间一致性。它还直接涉及实时生成和蒸馏，通过因果 ODE 蒸馏将采样降至每块四步，并结合并行执行和低精度推理实现 24 fps、900 ms TTFT。其文本控制的身体动作、物体交互和场景编辑能力体现了动作条件与闭环交互式视觉模拟的相关方向，但当前系统主要面向数字人，而不是完整的环境状态预测或通用闭环世界模型；论文将摄像机控制和动作条件世界模型列为未来扩展。",
-      "limitations_cn": "论文明确指出，经过编辑的物体或属性有时会恢复为原始状态，说明连续编辑的一致性仍不足。论文还指出，训练与推理之间的自生成历史差异会导致误差累积，因此需要额外的长 rollout 蒸馏来缓解。与完整的动作条件视觉世界模型相比，当前 YiMu v1 主要生成视听数字人内容，尚未实现论文计划中的摄像机控制和动作条件世界模型。论文未报告更广泛真实用户交互中的系统性失败率、计算资源与端到端吞吐成本，也未明确说明在更长于分钟级的生成、更多样的场景变化或复杂多轮编辑下的性能。",
-      "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "交互式视频生成要求模型在保持时间一致性的同时，对一系列控制信号作出响应。多模态条件控制和实时生成领域的最新进展，使数字人助手、交互式视频编辑和电影制作等应用成为可能。我们提出 YiMu，一系列用于交互式视频生成的模型。该系列的首个模型 YiMu v1 专注于实时视听数字人生成。给定一张参考图像、一段声音参考和一串文本指令，YiMu v1 联合生成同步的语音和视频。用户可以选择数字人的音色，指挥其语音和身体动作，指定其如何与物体交互，并在生成过程中编辑场景。我们通过两个阶段的教师强制训练，将双向 MiniMax-H3 骨干网络改造为因果自回归生成模型：首先在通用视频上训练，然后在带有语音、动作和编辑时间对齐标注的数字人视频上训练。我们采用因果 ODE 蒸馏实现少步生成，并在长时间展开上应用窗口化分布匹配蒸馏，以减少误差累积并缩小训练与推理之间的差距。在持续数分钟的交互场景上的实验表明，该模型具有有竞争力的视觉质量、视听同步性和指令遵循能力。借助并行执行和低精度推理，YiMu v1 能以 24 fps 流式生成 768p 视频，首帧时间（TTFT）为 900 ms。我们计划将 YiMu 系列扩展到摄像机控制和动作控制的流式视频生成模型。",
-      "note_path": "2026-12-31/2612.45409-yimu-direct-your-avatar-in-real-time-with-versat.md"
     },
     {
       "id": "2612.46121",
@@ -147,58 +136,6 @@
       "summary_cn": "Temporal modeling is fundamental to end-to-end autonomous driving (E2EAD), enabling the reuse of historical context for consistent planning.",
       "contribution_cn": "In this paper, we present SimpleAD, a scene-centric and perception-free E2EAD framework that integrates latent scene prediction into a temporal driving policy.",
       "relevance_cn": "匹配研究线：world model；关键词：world model, action-conditioned, closed-loop, driving",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2612.45408",
-      "date": "2026-12-28",
-      "topics": [
-        "World Models"
-      ],
-      "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
-      "abstract": "Real-time interactive world modeling requires reasoning about how the world evolves and rendering these changes with rich audiovisual detail while maintaining consistency across interactions. Bridging this gap between intelligent planning and continuous generation remains a central challenge, as conventional generative models are primarily designed for offline synthesis. To address this challenge, we present GWM-Elysium-v1, an Agent-Driven Real-Time Omni Streaming Interactive World Model that unifies agent-based planning with real-time audiovisual generation. At its core, we co-design the Omni Planner and Omni Streaming Renderer around a stateful multimodal reference sequence, a unified control protocol that connects high-level intentions with fine-grained generation while preserving persistent world state across interactions. To make this capability practical for real-time interaction, we transform a bidirectional base model into a few-step, controllable causal omni-streaming renderer shared across seven tasks. Furthermore, to ensure coherent and responsive interactions, we introduce segment-aligned scoring with pre-switch frame context, reducing the seam break rate from 17.5% to 0.6% across 238 multi-turn sessions, and integrate real-time serving and spatial rendering for geometrically consistent spatial streaming interactions. GWM-Elysium-v1 outperforms its bidirectional base model across all five benchmarks, surpasses specialist editors and renderers, and achieves the top ranking on RefVIE-Bench, WorldDraft, and the generalization split of SolarRenderer-Bench, ahead of leading commercial models. These results demonstrate the potential of agent-driven omni-streaming generation as a unified foundation for interactive world modeling, opening up new possibilities for live creation, conversational avatars, spatial exploration, embodied play, and immersive interactive experiences.",
-      "authors": [
-        "Dianyi Wang",
-        "Leheyi De",
-        "Shu Yao",
-        "Wenhan Wang",
-        "Wenhao Fan",
-        "Xiangzhao Hao",
-        "Xiaotian Yang",
-        "Zhiyue Zhao",
-        "Zhongyao Wang",
-        "Zongbao Zhang",
-        "Bo Peng",
-        "Chaofan Ma",
-        "Gengxiong Zhuang",
-        "Ji Zhao",
-        "Junshu Pan",
-        "Qian Yu",
-        "Xianghao Yu",
-        "Xuehai Bai",
-        "Yan Hu",
-        "Yuanyang Yin",
-        "Yuhan Zhang",
-        "Ziyang Chu",
-        "Zongyang Qiu",
-        "Huipeng Deng",
-        "Bin Fu",
-        "Qiaosheng Zhang",
-        "Kaipeng Zhang",
-        "Tong Wu",
-        "Yu Qiao"
-      ],
-      "url": "http://arxiv.org/abs/2612.45408v1",
-      "categories": [
-        "cs.CV"
-      ],
-      "comment": "",
-      "score": 74,
-      "priority": "skim",
-      "summary_cn": "Real-time interactive world modeling requires reasoning about how the world evolves and rendering these changes with rich audiovisual detail while maintaining consistency across interactions.",
-      "contribution_cn": "To address this challenge, we present GWM-Elysium-v1, an Agent-Driven Real-Time Omni Streaming Interactive World Model that unifies agent-based planning with real-time audiovisual generation.",
-      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, interactive, embodied, streaming, real-time, few-step",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     },
@@ -340,6 +277,35 @@
       "assessment_source": "heuristic"
     },
     {
+      "id": "2612.48955",
+      "date": "2026-12-30",
+      "topics": [
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "ResAR: Efficient Residual-Centric Inference for Spacetime Autoregressive Video Generation",
+      "abstract": "Spacetime autoregressive video models combine multiscale spatial generation within each clip with temporal autoregression across clips, avoiding repeated full-resolution denoising while enabling previously generated visual states to be reused as context. This design, however, introduces two complementary inference bottlenecks: attention computation becomes concentrated at late, high-resolution scales, while reusable history creates a persistent KV cache. A natural solution is to sparsify attention and compress historical KV, but the two are typically optimized with different proxy objectives. We observe that once omitted attention is replaced by a cheap pooled correction, the relevant quantity is no longer raw attention importance or standalone tensor reconstruction error, but the output residual left unexplained by the approximate attention operator. Based on this observation, we introduce ResAR, a residual-centric inference framework that provides a shared post-correction residual view for compute allocation and cache representation. We instantiate this principle with Output-Sensitive Routing (OSR), which allocates token-level attention using a proxy for post-correction residual risk, and Residual-Interaction Quantization (RIQ), which preserves pooled statistics and fits low-bit history representations to residual K-V interactions. On InfinityStar, OSR achieves up to $1.86\\times$ end-to-end acceleration at native 720p/5s, while an orthogonal FFN FP8 optimization increases the complete-system speedup to $2.01\\times$. At 480p/10s, OSR+RIQ achieves up to $1.50\\times$ speedup and $5.74\\times$ retained-history KV compression. Across both settings and tasks, these configurations largely preserve generation quality, with at most $0.31\\%$ relative degradation in VBench and VBench-I2V scores.",
+      "authors": [
+        "Minghe Li",
+        "Yang Sui",
+        "Xiao Jin",
+        "Yu Cheng",
+        "Bo Yuan"
+      ],
+      "url": "http://arxiv.org/abs/2612.48955v1",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "comment": "Accepted at ICLR 2027. 31 pages, 11 figures, 16 tables",
+      "score": 69,
+      "priority": "skim",
+      "summary_cn": "Spacetime autoregressive video models combine multiscale spatial generation within each clip with temporal autoregression across clips, avoiding repeated full-resolution denoising while enabling previously generated visual states to be reused as context.",
+      "contribution_cn": "Based on this observation, we introduce ResAR, a residual-centric inference framework that provides a shared post-correction residual view for compute allocation and cache representation.",
+      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：autoregressive, acceleration, cache, kv cache, efficient, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
       "id": "2612.46189",
       "date": "2026-12-29",
       "topics": [
@@ -367,5 +333,5 @@
       "assessment_source": "heuristic"
     }
   ],
-  "cursor_summaries_completed": 2
+  "cursor_summaries_completed": 1
 }

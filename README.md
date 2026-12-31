@@ -1831,6 +1831,17 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-30**|**QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy Reinforcement Learning**|Thomas Bi et.al.|[2612.49114](http://arxiv.org/abs/2612.49114)|null|
+|**2026-12-30**|**Dual-Sim: Interlocked Physical-Generative World Simulator for Robotic Manipulation**|Chen Gao et.al.|[2612.48815](http://arxiv.org/abs/2612.48815)|null|
+|**2026-12-30**|**Towards Consistent Joint Visual-Trajectory Prediction for Surgical World Modeling**|Weiliang Huang et.al.|[2612.48805](http://arxiv.org/abs/2612.48805)|null|
+|**2026-12-30**|**COMB:A Factorized Object-Centric World Model, and What Its Structure Buys a Policy**|Stefano Ferraro et.al.|[2612.48739](http://arxiv.org/abs/2612.48739)|null|
+|**2026-12-30**|**Toward Faithful Surgical World Models: Co-Evolving State and Video via Bidirectional Coupling**|Junhao Wu et.al.|[2612.48626](http://arxiv.org/abs/2612.48626)|null|
+|**2026-12-30**|**Beyond Raw Simulation FPS: Durable Multi-Solver Physics-State Production on Multi-GPU Nodes**|Sida He et.al.|[2612.48625](http://arxiv.org/abs/2612.48625)|null|
+|**2026-12-30**|**Prediction Error Is Not Change: What Teaches a World Model to Notice That the World Changed**|Shubh Garg et.al.|[2612.48619](http://arxiv.org/abs/2612.48619)|null|
+|**2026-12-30**|**S $^2$ -JEPA: Self-Indexed Slots for Reconstruction-Free Structured World Models**|Zeqiang Zhang et.al.|[2612.48468](http://arxiv.org/abs/2612.48468)|null|
+|**2026-12-30**|**Successor Targets for Representation Alignment in Decoder-Free World Models**|Zeqiang Zhang et.al.|[2612.48464](http://arxiv.org/abs/2612.48464)|null|
+|**2026-12-30**|**When the Robot's Eye is Captured: Diagnosing and Suppressing Object-Anchored Visual Shortcuts in Deployed Robot Foundation Models**|Xiyue Xu et.al.|[2612.48454](http://arxiv.org/abs/2612.48454)|null|
+|**2026-12-30**|**Look Back, Look Ahead: Learning When to Prepare and Respond in Streaming Video**|Shiyue Zhang et.al.|[2612.48414](http://arxiv.org/abs/2612.48414)|null|
 |**2026-12-30**|**Test-Time Morphology Adaptation for Shared Model-Based Control**|Bingsheng Wei et.al.|[2612.48252](http://arxiv.org/abs/2612.48252)|null|
 |**2026-12-30**|**CodeDrive: An Agentic Code World Model for Autonomous Driving**|Zengmao Wang et.al.|[2612.48247](http://arxiv.org/abs/2612.48247)|null|
 |**2026-12-30**|**DriveROM: Controllable Autoregressive Driving Video Generation with Read-Only Memory**|Jiaxin Wei et.al.|[2612.48156](http://arxiv.org/abs/2612.48156)|null|
@@ -3924,6 +3935,7 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-30**|**ResAR: Efficient Residual-Centric Inference for Spacetime Autoregressive Video Generation**|Minghe Li et.al.|[2612.48955](http://arxiv.org/abs/2612.48955)|null|
 |**2026-12-30**|**DofiAvatar: Towards Cost-Efficient and Deployable Real-Time Avatar Generation**|Xulu Zhang et.al.|[2612.47762](http://arxiv.org/abs/2612.47762)|null|
 |**2026-12-29**|**GuideStar: Architecture-Native Spatial Guidance for Space-Time Autoregression Video Generation**|Shanhui Mo et.al.|[2612.46257](http://arxiv.org/abs/2612.46257)|null|
 |**2026-12-29**|**Classifying Heads by Stability over Long Rollouts: Training-Free Sparse Attention for Autoregressive Video Diffusion**|Yihan Guo et.al.|[2612.46189](http://arxiv.org/abs/2612.46189)|null|
