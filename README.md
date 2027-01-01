@@ -1833,6 +1833,14 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-31**|**WorldRW: Consistent Long-Range World Generation by Learning to Read and Write an Online 3D Gaussian Scene**|Jiahua Dong et.al.|[2612.51197](http://arxiv.org/abs/2612.51197)|null|
+|**2026-12-31**|**DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models**|Junyu Zhang et.al.|[2612.51192](http://arxiv.org/abs/2612.51192)|null|
+|**2026-12-31**|**LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models**|Ciem Cornelissen et.al.|[2612.51122](http://arxiv.org/abs/2612.51122)|null|
+|**2026-12-31**|**Optimal Task Assignment and Robust Tube-Based Formation Control for Multi-Agent Spacecraft Proximity Operations & Docking**|Michael Wozniak et.al.|[2612.51120](http://arxiv.org/abs/2612.51120)|null|
+|**2026-12-31**|**Modeling Longitudinal Patient States with an EHR World Model**|Zikun Wan et.al.|[2612.51114](http://arxiv.org/abs/2612.51114)|null|
+|**2026-12-31**|**Evolving Physics Simulators via Next-Frame Prediction with Agent Swarms**|Lunjun Zhang et.al.|[2612.51061](http://arxiv.org/abs/2612.51061)|null|
+|**2026-12-31**|**Where Do World Action Models Read Language? Instructions Reach the Action Through Video Tokens**|Jun Liu et.al.|[2612.51037](http://arxiv.org/abs/2612.51037)|null|
+|**2026-12-31**|**When Does Prediction Help Planning? A Survey of World Models for Language Agents**|Tusher Bhomik et.al.|[2612.51004](http://arxiv.org/abs/2612.51004)|null|
 |**2026-12-31**|**Reversed Action Effects in Driving World Models**|Jewel Benny et.al.|[2612.50937](http://arxiv.org/abs/2612.50937)|null|
 |**2026-12-31**|**AutoStriking: Agile and Autonomous Robot Tennis with Onboard Perception**|Pengfei Guo et.al.|[2612.50881](http://arxiv.org/abs/2612.50881)|null|
 |**2026-12-31**|**PolarFlow: World-Guided Reinforcement Learning via Attraction and Repulsion for One-Step Driving Policies**|Yuhao Wei et.al.|[2612.50734](http://arxiv.org/abs/2612.50734)|null|
@@ -3952,6 +3960,7 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-31**|**Clio: Long Video Generation with Memory Caching**|Arshia Izadyari et.al.|[2612.51179](http://arxiv.org/abs/2612.51179)|null|
 |**2026-12-30**|**Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation**|Zanwei Zhou et.al.|[2612.49296](http://arxiv.org/abs/2612.49296)|null|
 |**2026-12-30**|**ResAR: Efficient Residual-Centric Inference for Spacetime Autoregressive Video Generation**|Minghe Li et.al.|[2612.48955](http://arxiv.org/abs/2612.48955)|null|
 |**2026-12-30**|**DofiAvatar: Towards Cost-Efficient and Deployable Real-Time Avatar Generation**|Xulu Zhang et.al.|[2612.47762](http://arxiv.org/abs/2612.47762)|null|

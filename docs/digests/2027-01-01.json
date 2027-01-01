@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T04:09:57+00:00",
+  "generated_at": "2027-01-01T19:07:01+00:00",
   "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
   "papers": [
     {
@@ -97,12 +97,12 @@
       "comment": "",
       "score": 76,
       "priority": "must-read",
-      "summary_cn": "本文提出 DriveROM，用于将单次驾驶日志转化为可闭环交互的驾驶视频渲染器。模型输入初始帧、带相机位姿的记录视频和查询轨迹，生成保持原场景身份、但沿新轨迹行驶的视频。方法采用绝对位姿与相对自车运动的双尺度条件、仅允许目标读取日志的只读记忆，以及结合 KV 缓存的逐帧因果生成，并通过三阶段训练将双向视频扩散模型蒸馏为 4 步自回归模型。在 Waymo、nuScenes、Argoverse 2 和 NVIDIA 数据集上的实验显示，DriveROM 在像素保真度和轨迹控制方面整体优于比较方法；日志条件显著提升了场景复现质量，但自回归生成的位姿误差可能随时间累积。",
-      "contribution_cn": "1. 将日志条件驾驶视频生成形式化为闭环仿真的渲染组件，使单条驾驶日志能够支持沿替代轨迹生成视频。2. 提出 DriveROM，结合双尺度相机条件、只读日志记忆和记忆感知的因果生成。绝对相机外参与相对自车运动增量被规范化到共享坐标系，以同时控制视点和局部运动。3. 设计上下文到目标的单向注意力机制，使真实日志作为固定证据，不被生成帧污染，并将这一不对称性延续到 KV 缓存。4. 通过双向训练、因果训练和因果蒸馏三个阶段，将模型转化为 4 步、逐帧自回归生成器，并使用自强制展开缓解训练与推理之间的差异。5. 提出从单次驾驶日志的部分重叠片段构造上下文—目标训练对的方法，减少对专门配对多视角数据的依赖。6. 在多个真实驾驶数据集上进行评测和消融实验，验证了日志记忆及两种位姿条件的有效性。",
-      "relevance_cn": "与研究重点高度相关。DriveROM 是面向驾驶世界模型和闭环仿真的动作/轨迹条件视频生成方法：查询轨迹直接控制生成视点和自车运动，模型以自回归方式逐帧输出新观测，使策略能够获得由自身动作引起的视觉反馈。其只读日志记忆将真实记录作为固定场景锚点，区别于依赖生成历史、容易累积漂移的记忆机制。方法还直接涉及因果生成、流式/逐帧 rollout、KV cache 复用和少步扩散蒸馏；日志只需预填充一次，之后每个生成帧读取缓存并提交到历史，因此适合低延迟闭环模拟。论文报告的实现使用 4 步采样，并在轨迹准确率和 PSNR 上优于所比较的方法。",
-      "limitations_cn": "论文明确指出：缺少对其他交通参与者的显式控制；依赖单摄像头驾驶日志；自回归生成逐帧写入缓存，早期的位姿误差可能沿轨迹累积，因此其 RotErr 和 TransErr 低于双向教师模型。论文还将更长序列和多摄像头设置列为未来工作。对于偏离记录路径的查询，由于不存在真实视频作为对照，论文只进行定性评估；定量评测主要基于同一日志中部分重叠片段构造的轨迹延续协议。",
+      "summary_cn": "本文研究如何利用单次驾驶日志生成沿任意查询轨迹行驶的同一真实场景视频，以支持闭环驾驶仿真。DriveROM 将带位姿的日志视频作为固定只读记忆，通过绝对位姿与相对自运动的双尺度相机条件控制视点，并使用非对称注意力避免生成内容污染真实日志。模型经过双向训练、因果训练和因果蒸馏，最终实现 4 步逐帧自回归生成，同时利用 KV 缓存提高滚动效率。作者在 Waymo、nuScenes、Argoverse 2 和 NVIDIA PhysicalAI 数据集上训练，并在 200 个视频上评估。结果显示，DriveROM 在 PSNR、轨迹控制精度和多数保真度指标上优于对比方法；日志条件显著提升了场景身份保持能力。消融实验验证了双尺度位姿、只读日志记忆和因果生成设计的有效性，但自回归误差会导致位姿误差随时间累积。",
+      "contribution_cn": "1. 将日志条件驾驶视频生成形式化为闭环仿真的渲染组件，使模型能够根据查询轨迹自回归生成记录场景的新视点视频。 2. 提出 DriveROM，以共享坐标系中的绝对相机位姿和相对自运动增量进行双尺度相机条件控制。 3. 设计只读日志记忆，使日志 token 仅在自身内部进行注意力计算，目标 token 可以读取日志但不能反向修改日志信息。 4. 将只读信息流扩展到 KV 缓存，并通过因果训练和分布匹配蒸馏实现 4 步逐帧自回归生成。 5. 提出从单次驾驶日志的部分重叠片段构造上下文—目标训练对的方法，缓解真实配对驾驶数据不足的问题。 6. 在多个真实驾驶数据集上进行评测和消融，验证模型在场景保真度与轨迹跟随方面的优势。",
+      "relevance_cn": "该工作与研究重点高度相关。它直接面向驾驶视频生成、动作或轨迹条件视觉世界模型以及闭环仿真：查询轨迹相当于对相机运动和车辆操纵的条件控制，模型根据新生成帧持续滚动，向策略提供及时视觉反馈。其逐帧因果生成和 4 步采样与自回归、流式和实时生成密切相关；KV cache 复用已编码的日志与历史帧，降低了连续生成中的重复计算。只读记忆机制通过固定真实驾驶日志作为锚点，减少生成历史累积误差并保持同一场景身份。稀疏注意力通过局部时间窗口和 top-k 帧检索限制目标帧访问的上下文范围，也与稀疏注意力和记忆检索相关。需要注意的是，论文主要控制相机查询轨迹，而不是完整地控制其他交通参与者或高层驾驶动作。",
+      "limitations_cn": "论文明确指出：缺乏对其他交通参与者的显式控制；依赖单相机驾驶日志；自回归生成中逐帧写入缓存会使小的位姿误差沿时间累积，导致 4 步 AR 模型的位姿精度低于双向模型；实验中的偏离记录路径结果主要是定性展示，因为这些新路径没有真实视频作为 ground truth；模型使用单次日志和部分重叠片段构造训练与评估配对，无法完全覆盖任意新轨迹。论文将更长序列、多相机设置和可控交通参与者列为未来工作。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "闭环仿真需要为规划的机动及时提供视觉反馈，而记录的驾驶日志只能提供特定视点。因此，我们研究将日志作为条件的驾驶视频生成，将其作为一种渲染组件。给定初始帧、带有位姿信息的日志视频以及查询轨迹，模型应能够以自回归方式从请求的视点生成所记录地点的视频。现有大多数视频生成器要么想象一个合理的场景，要么基于显式重建的几何结构对源视频进行重新渲染。在本文中，我们提出 DriveROM，将记录内容视为固定的只读记忆。相机位姿信号以两个尺度输入生成器：绝对外参和相对自车运动增量，并将二者规范化到共享坐标系中。不对称注意力保持从日志到目标帧的单向信息流；同样的不对称性还被延续到键值缓存中，用于 4 步、逐帧的自回归展开。在真实驾驶视频上的大量实验表明，在所评估的方法中，DriveROM 取得了最优的 PSNR 和轨迹准确率，同时在感知质量方面仍具有竞争力。我们的定量评测协议衡量同一场景中的轨迹延续效果，并辅以偏离记录路径的定性轨迹查询。代码：https://github.com/ZYT-AIM/DriveROM。",
+      "abstract_cn": "闭环仿真需要为规划的操纵及时提供视觉反馈，而记录的驾驶日志只能提供特定视点。因此，我们研究将日志作为条件的驾驶视频生成，将其作为渲染组件。给定初始帧、带有位姿信息的日志视频和查询轨迹，模型应能够以自回归方式从请求的视点生成所记录地点的视频。现有大多数视频生成器要么想象一个合理场景，要么基于显式重建的几何结构对源视频进行重新渲染。在本文中，我们提出 DriveROM，将记录内容视为固定的只读记忆。相机位姿信号以两个尺度输入生成器：绝对外参和相对自运动增量，并将二者规范化到共享坐标系中。非对称注意力保持从日志到目标帧的单向信息流；同样的非对称性还被延伸到键值缓存中，用于进行 4 步、逐帧的自回归生成。在真实驾驶视频上的大量实验表明，在所评估的方法中，DriveROM 取得了最优的 PSNR 和轨迹精度，同时感知质量也具有竞争力。我们的定量评测协议衡量同一场景中的轨迹延续效果，并辅以偏离记录路径的定性轨迹查询实验。",
       "note_path": "2027-01-01/2612.48156-driverom-controllable-autoregressive-driving-vid.md"
     },
     {
@@ -135,44 +135,6 @@
       "summary_cn": "Recent advances in avatar generation have improved visual quality and motion control, but real-time deployment remains computationally expensive.",
       "contribution_cn": "To solve this problem, we present DofiAvatar, a multimodal framework that combines strong generation quality with low deployment cost.",
       "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：streaming, diffusion forcing, real-time, few-step, distillation, efficient",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2612.47147",
-      "date": "2026-12-29",
-      "topics": [
-        "World Models"
-      ],
-      "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
-      "abstract": "Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter the prescribed motion. We observe that LLMs can write code not only to model a scene and its physical dynamics, but also to directly output the resulting RGB frames. Building on this observation, we introduce PixelWorld, a simple, training-free framework for pixel programming, in which an LLM writes and executes Python code to compute scene dynamics and output raw RGB frames directly, without external physics engines, 3D renderers, or diffusion models. Across 9 benchmarks covering physical video, embodied video, and image tasks, PixelWorld with GPT-6.3-Astra outperforms all compared diffusion and hybrid baselines on primary metrics. Evaluating 14 LLMs on the physical video tasks further shows that multiple LLM backbones broadly surpass existing video generators, while PixelWorld consistently outperforms both Blender and Blender-guided diffusion in controlled comparisons with GPT-6.2-Sol. Notably, PixelWorld can achieve lower generation costs than commercial video APIs, and with GPT-6.3-Astra still outperforms video diffusion baselines even without visual tokens. Our work establishes pixel programming as a simple, general paradigm for physical world modeling with LLMs directly in pixel space.",
-      "authors": [
-        "Siyuan Ma",
-        "Ruotian Peng",
-        "Yuntian Wang",
-        "YuAn Wang",
-        "Yu Qi",
-        "Wenqian Zhang",
-        "Feiyang Liu",
-        "Cheng Ye",
-        "Yixuan Ye",
-        "Yatian Pang",
-        "Siyuan Wang",
-        "Zhen Liu",
-        "Yandong Wen",
-        "Weiyang Liu"
-      ],
-      "url": "http://arxiv.org/abs/2612.47147v1",
-      "categories": [
-        "cs.AI",
-        "cs.CV"
-      ],
-      "comment": "33 pages. Project page: https://spherelab.ai/PixelWorld ; Code: https://github.com/Sphere-AI-Lab/PixelWorld",
-      "score": 70,
-      "priority": "skim",
-      "summary_cn": "Video generators produce visually realistic videos, yet still struggle with physical consistency.",
-      "contribution_cn": "Building on this observation, we introduce PixelWorld, a simple, training-free framework for pixel programming, in which an LLM writes and executes Python code to compute scene dynamics and output raw RGB frames directly, without external physics engines, 3D renderers, or diffusion models.",
-      "relevance_cn": "匹配研究线：world model, video generation；关键词：world model, simulation, embodied, video generation, video diffusion",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     },
@@ -344,6 +306,39 @@
       "summary_cn": "Latent action models (LAMs) infer actions from visual changes between video frames, enabling robot learning from unlabeled video.",
       "contribution_cn": "We introduce OpenLAM, a family of foundation models that learn a shared latent action space across embodiments.",
       "relevance_cn": "匹配研究线：world model；关键词：world model, closed-loop, simulation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.50734",
+      "date": "2026-12-31",
+      "topics": [
+        "World Models"
+      ],
+      "title": "PolarFlow: World-Guided Reinforcement Learning via Attraction and Repulsion for One-Step Driving Policies",
+      "abstract": "World-action models (WAMs) leverage scenario prediction to provide flow-matching action experts with rich spatiotemporal priors for end-to-end autonomous driving. However, existing WAMs entangle scene conditioning and policy exploration with action-level noise and stochastic transitions, yielding redundant, noise-sensitive world features and limited, inefficient exploration for one-step planners. We train PolarFlow, a one-step planner, with world-guided RL that combines attraction and repulsion in control space. It aggregates multi-view dynamics into compact scene registers and injects these world representations into action generation via asymmetric joint attention and adaptive layer normalization. During training, ExploreNet queries the same registers to guide joint sampling of longitudinal acceleration and yaw rate sequences, generating a group of candidate trajectories per scene for RL. One-step reinforcement flow distillation maps signed advantages derived from intra-group reward differences to a single velocity target. This target jointly updates the world model and planner, steering the policy toward higher-reward maneuvers and away from lower-reward ones. Trained solely on NAVSIM, PolarFlow generates a single trajectory in one step, scoring 93.76 PDMS and 93.00 EPDMS on navtest. It also sets the state of the art in zero-shot planning on nuScenes and in closed-loop driving on HUGSIM and WorldEngine. Code is available at https://github.com/wyh-autonomy/PolarFlow.",
+      "authors": [
+        "Yuhao Wei",
+        "Ze Xu",
+        "Delin Ouyang",
+        "Chen Yang",
+        "Rende Cheng",
+        "Yingchen Wang",
+        "Jie Li",
+        "Gang He",
+        "Zhanhua Zhang",
+        "Guofa Li"
+      ],
+      "url": "http://arxiv.org/abs/2612.50734v1",
+      "categories": [
+        "cs.RO"
+      ],
+      "comment": "12 pages, 3 figures, 4 tables",
+      "score": 60,
+      "priority": "skim",
+      "summary_cn": "World-action models (WAMs) leverage scenario prediction to provide flow-matching action experts with rich spatiotemporal priors for end-to-end autonomous driving.",
+      "contribution_cn": "请快速查看方法图和主要实验表确认具体贡献。",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, closed-loop, driving, acceleration, distillation, efficient",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     }
