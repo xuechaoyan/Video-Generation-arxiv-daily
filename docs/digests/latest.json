@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T19:07:16+00:00",
+  "generated_at": "2027-01-01T04:09:57+00:00",
   "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
   "papers": [
     {
@@ -9,7 +9,7 @@
         "World Models"
       ],
       "title": "LaGym: Optimizing Autonomous Driving through Closed-Loop Interaction with Latent World Models",
-      "abstract": "Latent world models offer an efficient way to anticipate the consequences of driving actions. However, existing methods on real-world driving data use these predictions for planning, without closed-loop interaction for policy learning. To close this gap, we introduce LaGym, the first latent world model framework that supports end-to-end policy learning and closed-loop interaction in real-world driving scenes. Starting from sensor observations and ego state, an end-to-end policy repeatedly plans from imagined states. To train the framework, we construct LaGym-Data through targeted trajectory sampling in reconstructed real driving scenes, providing action-conditioned sensor sequences and offline reward supervision. Latent rollouts avoid image synthesis, enabling efficient model-based RL and test-time optimization (TTO). Both use learned dynamics and rewards without further simulator interaction or externally computed rewards. LaGym achieves state-of-the-art closed-loop performance with an HD-Score of 42.1 on HUGSIM and a scene score of 91.04 on AlpaSim nuPlan. It also delivers leading safety-critical performance with a driving score of 68.98 on NavSafe-$\\infty$ and competitive open-loop performance with a PDMS of 90.9 on NAVSIM v1. Code is available at https://github.com/ChengenXie/LaGym.",
+      "abstract": "Latent world models offer an efficient way to anticipate the consequences of driving actions. However, existing methods on real-world driving data use these predictions for planning, without closed-loop interaction for policy learning. To close this gap, we introduce LaGym, the first latent world model framework that supports end-to-end policy learning and closed-loop interaction in real-world driving scenes. Starting from sensor observations and ego state, an end-to-end policy repeatedly plans from imagined states. To train the framework, we construct LaGym-Data through targeted trajectory sampling in reconstructed real driving scenes, providing action-conditioned sensor sequences and offline reward supervision. Latent rollouts avoid image synthesis, enabling efficient model-based RL and test-time optimization (TTO). Both use learned dynamics and rewards without further simulator interaction or externally computed rewards. LaGym achieves state-of-the-art closed-loop performance with an HD-Score of 42.1 on HUGSIM and a scene score of 91.04 on AlpaSim nuPlan. It also delivers leading safety-critical performance with a driving score of 68.98 on NavSafe-$\\infty$ and competitive open-loop performance with a PDMS of 90.9 on NAVSIM v1. Code is available at https://github.com/OpenDriveLab/LaGym.",
       "authors": [
         "Chengen Xie",
         "Haochen Tian",
@@ -19,7 +19,7 @@
         "Hongyang Li",
         "Andrei Bursuc"
       ],
-      "url": "http://arxiv.org/abs/2612.48061v1",
+      "url": "http://arxiv.org/abs/2612.48061v2",
       "categories": [
         "cs.RO",
         "cs.AI"
@@ -97,79 +97,13 @@
       "comment": "",
       "score": 76,
       "priority": "must-read",
-      "summary_cn": "DriveROM 面向闭环驾驶仿真，将单次驾驶日志作为固定、只读的场景记忆，根据初始帧、带位姿的日志视频和查询轨迹，自回归生成同一地点在新视角和新行驶路径下的视频。方法采用双尺度相机条件，同时编码规范化的绝对位姿与相对自运动；通过只允许目标读取日志的非对称注意力保持场景证据不被生成结果污染；再将该机制扩展到 KV 缓存，并通过三阶段训练和因果蒸馏得到 4 步逐帧自回归生成器。模型在 Waymo、nuScenes、Argoverse 2 和 NVIDIA 数据集上训练，在同场景轨迹延续评测中取得最佳 PSNR 和轨迹控制精度。实验还显示日志记忆显著提升场景保真度，但自回归模型的位姿误差可能随时间累积。",
-      "contribution_cn": "1. 将日志条件驾驶视频生成定义为闭环仿真的渲染组件，使单条驾驶日志能够支持沿不同查询轨迹生成同一记录场景的视频。 2. 提出 DriveROM 的双尺度相机条件，将统一坐标系中的绝对相机位姿与逐帧相对自运动共同注入生成模型。 3. 提出只读日志记忆，通过从日志到目标帧的单向信息流固定场景证据，并将这种不对称性扩展到可复用的 KV 缓存。 4. 通过因果训练、自身误差注入和分布匹配蒸馏，将双向视频模型转化为 4 步、逐帧的自回归生成器。 5. 设计从单次驾驶日志中重组上下文—目标片段的训练数据方案，避免依赖大规模同步多视角配对数据，并在多个真实驾驶数据集上进行评测和消融实验。",
-      "relevance_cn": "该工作与研究重点高度相关：它直接研究受动作或查询轨迹控制的驾驶视觉世界模型，并通过生成新视角视频为策略提供闭环视觉反馈；其逐帧因果自回归结构支持流式、在线生成和长序列展开；4 步因果蒸馏降低了推理成本，适合实时仿真；只读日志记忆、稀疏 top-k 检索、局部时间窗口和 KV 缓存复用共同提升了长视频生成中的效率与场景一致性。相较于仅生成合理场景的方法，它强调对真实记录场景的保真和轨迹跟随。",
-      "limitations_cn": "论文明确指出：缺少对其他交通参与者的显式控制；依赖单相机驾驶日志；自回归生成写入缓存后，早期位姿误差无法由后续帧修正，可能沿轨迹累积；实验中偏离记录路径的查询主要以定性方式评估，因为不存在真实视频作为地面真值；当前工作面向较短的 4 步逐帧展开，论文将更长序列和多相机设置列为未来工作。",
+      "summary_cn": "本文提出 DriveROM，用于将单次驾驶日志转化为可闭环交互的驾驶视频渲染器。模型输入初始帧、带相机位姿的记录视频和查询轨迹，生成保持原场景身份、但沿新轨迹行驶的视频。方法采用绝对位姿与相对自车运动的双尺度条件、仅允许目标读取日志的只读记忆，以及结合 KV 缓存的逐帧因果生成，并通过三阶段训练将双向视频扩散模型蒸馏为 4 步自回归模型。在 Waymo、nuScenes、Argoverse 2 和 NVIDIA 数据集上的实验显示，DriveROM 在像素保真度和轨迹控制方面整体优于比较方法；日志条件显著提升了场景复现质量，但自回归生成的位姿误差可能随时间累积。",
+      "contribution_cn": "1. 将日志条件驾驶视频生成形式化为闭环仿真的渲染组件，使单条驾驶日志能够支持沿替代轨迹生成视频。2. 提出 DriveROM，结合双尺度相机条件、只读日志记忆和记忆感知的因果生成。绝对相机外参与相对自车运动增量被规范化到共享坐标系，以同时控制视点和局部运动。3. 设计上下文到目标的单向注意力机制，使真实日志作为固定证据，不被生成帧污染，并将这一不对称性延续到 KV 缓存。4. 通过双向训练、因果训练和因果蒸馏三个阶段，将模型转化为 4 步、逐帧自回归生成器，并使用自强制展开缓解训练与推理之间的差异。5. 提出从单次驾驶日志的部分重叠片段构造上下文—目标训练对的方法，减少对专门配对多视角数据的依赖。6. 在多个真实驾驶数据集上进行评测和消融实验，验证了日志记忆及两种位姿条件的有效性。",
+      "relevance_cn": "与研究重点高度相关。DriveROM 是面向驾驶世界模型和闭环仿真的动作/轨迹条件视频生成方法：查询轨迹直接控制生成视点和自车运动，模型以自回归方式逐帧输出新观测，使策略能够获得由自身动作引起的视觉反馈。其只读日志记忆将真实记录作为固定场景锚点，区别于依赖生成历史、容易累积漂移的记忆机制。方法还直接涉及因果生成、流式/逐帧 rollout、KV cache 复用和少步扩散蒸馏；日志只需预填充一次，之后每个生成帧读取缓存并提交到历史，因此适合低延迟闭环模拟。论文报告的实现使用 4 步采样，并在轨迹准确率和 PSNR 上优于所比较的方法。",
+      "limitations_cn": "论文明确指出：缺少对其他交通参与者的显式控制；依赖单摄像头驾驶日志；自回归生成逐帧写入缓存，早期的位姿误差可能沿轨迹累积，因此其 RotErr 和 TransErr 低于双向教师模型。论文还将更长序列和多摄像头设置列为未来工作。对于偏离记录路径的查询，由于不存在真实视频作为对照，论文只进行定性评估；定量评测主要基于同一日志中部分重叠片段构造的轨迹延续协议。",
       "assessment_source": "cursor:gpt-5.6-luna",
-      "abstract_cn": "闭环仿真需要为规划的机动提供及时的视觉反馈，而记录的驾驶日志只能提供特定视角。因此，我们研究将日志作为条件的驾驶视频生成，将其作为渲染组件。给定初始帧、带有相机位姿的日志视频以及查询轨迹，模型应能够自回归地从请求的视角生成所记录地点的视频。现有的大多数视频生成器要么想象一个合理的场景，要么基于显式重建的几何结构对源视频进行重新渲染。在本文中，我们提出 DriveROM，将记录内容视为固定的只读记忆。相机位姿信号以两个尺度输入生成器：绝对外参和相对自运动增量，并将二者规范化到统一的坐标系中。不对称注意力保持从日志到目标帧的单向信息流；同样的不对称性也延续到键值缓存中，用于进行 4 步、逐帧的自回归展开。在真实驾驶视频上的大量实验表明，在所评估的方法中，DriveROM 获得了最佳的 PSNR 和轨迹准确率，同时在感知质量方面保持了竞争力。我们的定量协议测量同一场景中的轨迹延续效果，并辅以偏离记录路径的定性轨迹查询实验。",
-      "note_path": "2026-12-31/2612.48156-driverom-controllable-autoregressive-driving-vid.md"
-    },
-    {
-      "id": "2612.46121",
-      "date": "2026-12-29",
-      "topics": [
-        "World Models"
-      ],
-      "title": "SimpleAD: Exploring Temporal Modeling in Scene-Centric End-to-End Autonomous Driving",
-      "abstract": "Temporal modeling is fundamental to end-to-end autonomous driving (E2EAD), enabling the reuse of historical context for consistent planning. Existing methods typically incorporate temporal context through bird's-eye-view (BEV) features or task-specific instance queries. In this paper, we present SimpleAD, a scene-centric and perception-free E2EAD framework that integrates latent scene prediction into a temporal driving policy. SimpleAD encodes the environment into sparse scene tokens with global context, from which a lightweight planning decoder directly predicts future waypoints. This compact design dispenses with explicit perception supervision, reducing annotation costs and inference latency while mitigating cascaded perception errors. For temporal modeling, SimpleAD formulates scene propagation as a predict-update estimation process. An action-conditioned transformer-based scene predictor serves as a latent world model, producing task-relevant priors that directly inform planning at subsequent time steps. A cross-attention temporal encoder then updates these priors with current observations, yielding posterior scene representations for planning and further propagation. Trained solely with camera inputs and expert trajectory supervision, SimpleAD achieves 86.7 PDMS at 86.2 FPS on the large-scale NAVSIM benchmark with a ResNet-34 backbone, demonstrating a favorable balance between planning accuracy and computational efficiency. With a stronger self-supervised backbone, SimpleAD achieves state-of-the-art performance among perception-free methods, outperforming many perception-supervised approaches. On the photorealistic closed-loop benchmark, SimpleAD also matches or surpasses current leading baselines.",
-      "authors": [
-        "Xiaoyu Li",
-        "Jiajia Fu",
-        "Xian Wu",
-        "Jianyun Xu",
-        "Chunyong Hu",
-        "Ruihang Li",
-        "Zhiqiang Jiang",
-        "Sheng Yang",
-        "Lijun Zhao",
-        "Lining Sun"
-      ],
-      "url": "http://arxiv.org/abs/2612.46121v1",
-      "categories": [
-        "cs.CV",
-        "cs.RO"
-      ],
-      "comment": "Accepted to AAAI 2027. 13 pages, 5 figures, 12 tables, including appendix",
-      "score": 75,
-      "priority": "skim",
-      "summary_cn": "Temporal modeling is fundamental to end-to-end autonomous driving (E2EAD), enabling the reuse of historical context for consistent planning.",
-      "contribution_cn": "In this paper, we present SimpleAD, a scene-centric and perception-free E2EAD framework that integrates latent scene prediction into a temporal driving policy.",
-      "relevance_cn": "匹配研究线：world model；关键词：world model, action-conditioned, closed-loop, driving",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
-    },
-    {
-      "id": "2612.46165",
-      "date": "2026-12-29",
-      "topics": [
-        "World Models"
-      ],
-      "title": "Two Birds, One Token: A Shared Representation for Unified World Modeling and Policy Learning in Minecraft",
-      "abstract": "Minecraft game agents must understand how their actions change the scene and respond with low latency. Discrete autoregressive world models offer a way to predict these changes, but long token sequences limit generation efficiency, and separate image and action segments complicate parallel decoding across frames. To address these challenges, we propose a novel framework that represents visual observations and controls with shared discrete tokens. Built on a pretrained visual tokenizer, our model uses action-conditioned feature modulation to scale and shift hidden image-feature channels, incorporating action information before quantization. Both the frame and its associated controls can then be recovered from the same tokens. To compress this representation, we first train a convolutional branch that aggregates local features into a smaller, regular spatial grid. We then freeze this branch and train a Q-Former branch to predict a residual correction that enriches the compressed representation with global context. The resulting regular grid supports spatiotemporal diagonal decoding. Our tokenizer supports $2\\times$ and $4\\times$ token compression. Experiments on Minecraft gameplay show that our $2\\times$ world model achieves state-of-the-art visual prediction quality and comparable action prediction accuracy among the evaluated methods. With spatiotemporal diagonal decoding, our model achieves 14.5 FPS with $2\\times$ compression and 18.6 FPS with $4\\times$ compression, approaching the 20 FPS target for real-time streaming.",
-      "authors": [
-        "Hang Yin",
-        "Zongwei Huo",
-        "Junfu Pu",
-        "Guangzhi Wang",
-        "Xiaodong Cun",
-        "Xin Li",
-        "Ying Shan",
-        "Junchi Yan"
-      ],
-      "url": "http://arxiv.org/abs/2612.46165v1",
-      "categories": [
-        "cs.CV",
-        "cs.AI"
-      ],
-      "comment": "10 pages",
-      "score": 74,
-      "priority": "skim",
-      "summary_cn": "Minecraft game agents must understand how their actions change the scene and respond with low latency.",
-      "contribution_cn": "To address these challenges, we propose a novel framework that represents visual observations and controls with shared discrete tokens.",
-      "relevance_cn": "匹配研究线：world model, streaming video；关键词：world model, action-conditioned, autoregressive, streaming, real-time",
-      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
-      "assessment_source": "heuristic"
+      "abstract_cn": "闭环仿真需要为规划的机动及时提供视觉反馈，而记录的驾驶日志只能提供特定视点。因此，我们研究将日志作为条件的驾驶视频生成，将其作为一种渲染组件。给定初始帧、带有位姿信息的日志视频以及查询轨迹，模型应能够以自回归方式从请求的视点生成所记录地点的视频。现有大多数视频生成器要么想象一个合理的场景，要么基于显式重建的几何结构对源视频进行重新渲染。在本文中，我们提出 DriveROM，将记录内容视为固定的只读记忆。相机位姿信号以两个尺度输入生成器：绝对外参和相对自车运动增量，并将二者规范化到共享坐标系中。不对称注意力保持从日志到目标帧的单向信息流；同样的不对称性还被延续到键值缓存中，用于 4 步、逐帧的自回归展开。在真实驾驶视频上的大量实验表明，在所评估的方法中，DriveROM 取得了最优的 PSNR 和轨迹准确率，同时在感知质量方面仍具有竞争力。我们的定量评测协议衡量同一场景中的轨迹延续效果，并辅以偏离记录路径的定性轨迹查询。代码：https://github.com/ZYT-AIM/DriveROM。",
+      "note_path": "2027-01-01/2612.48156-driverom-controllable-autoregressive-driving-vid.md"
     },
     {
       "id": "2612.47762",
@@ -306,29 +240,110 @@
       "assessment_source": "heuristic"
     },
     {
-      "id": "2612.46189",
-      "date": "2026-12-29",
+      "id": "2612.47186",
+      "date": "2026-12-30",
       "topics": [
-        "Autoregressive and Streaming Video"
+        "World Models"
       ],
-      "title": "Classifying Heads by Stability over Long Rollouts: Training-Free Sparse Attention for Autoregressive Video Diffusion",
-      "abstract": "Sparse attention can accelerate autoregressive (AR) video diffusion. Existing methods face two challenges in long-form generation. First, identifying important key-value (KV) tiles remains difficult in a long rollout generation process, and selection errors can be accumulated as later chunks depend on earlier outputs. Second, online tile selection and KV cache compression can offset the time saved by sparse attention. To address both challenges, we track how much attention mass fixed relative KV-tile positions retain over a long rollout up to 30 seconds in LongLive on 1,000 prompts distinct from the prompts used to select the fixed tiles. For many heads, coverage remains high as the window advances. In some cases, coverage drops sharply in later chunks even when the same positions capture most of the attention early on. Guided by these observations, we introduce a training-free sparse attention method for long rollout AR models. The proposed method reuses offline tile selections for stable heads and prunes older tile accesses when spatial selections overlap. For the remaining heads, we calibrate per-query-tile budgets offline and select only the tile positions online. Compared with full attention, our method achieves a diffusion speedup of $1.74\\times$ on 30-second LongLive videos, with the best fidelity to full-attention outputs among the sparse methods.",
+      "title": "WorldBind: Surfel-Anchored Memory for Persistent World Generation",
+      "abstract": "Generating persistent scenes across viewpoint changes in video world models requires memory that can reliably consolidate generated observations. Existing explicit 3D memories associate surfaces by noisy 3D proximity and suffer from false splits/merges and in-place overwriting, whereas retrieval-based memories lack consistent 3D surface alignment across novel views and accumulate drifted revisit observations that contaminate future rollouts. We present WorldBind, a video world model equipped with a hybrid surfel-anchored memory that couples explicit 3D surfel geometry with historical keyframe textures. Rather than relying on metric 3D alignment, our approach tracks surface correspondences in 2D space, updates 3D surfel geometry only when multi-view rays are consistent, and anchors appearance to trusted earlier keyframes, which are backward-warped through surfel depth to synthesize geometrically aligned conditioning views. Across controlled memory corruptions, multi-cycle revisits, and long-horizon roaming benchmarks, WorldBind suppresses closed-loop drift, maintains a compact memory footprint, and outperforms existing explicit 3D and retrieval-based systems.",
       "authors": [
-        "Yihan Guo",
-        "Xin Liu",
-        "Yanqing Zhu",
-        "Mu Xu"
+        "Zijie Wu",
+        "Wenbo Hu",
+        "Wangbo Yu",
+        "Kunhao Liu",
+        "Menghan Xia",
+        "Ying Shan",
+        "Xiang Bai"
       ],
-      "url": "http://arxiv.org/abs/2612.46189v1",
+      "url": "http://arxiv.org/abs/2612.47186v2",
       "categories": [
         "cs.CV"
       ],
-      "comment": "21 pages, 13 figures, 9 tables. Yihan Guo and Xin Liu contributed equally. Code for RiffAttention is available at https://github.com/amap-cvlab/RiffAttention",
-      "score": 66,
+      "comment": "Project page: https://jarrentwu1031.github.io/WorldBind Code: https://github.com/TencentARC/WorldBind",
+      "score": 64,
       "priority": "skim",
-      "summary_cn": "Sparse attention can accelerate autoregressive (AR) video diffusion.",
-      "contribution_cn": "Guided by these observations, we introduce a training-free sparse attention method for long rollout AR models.",
-      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：autoregressive, sparse attention, cache, kv cache, video diffusion",
+      "summary_cn": "Generating persistent scenes across viewpoint changes in video world models requires memory that can reliably consolidate generated observations.",
+      "contribution_cn": "We present WorldBind, a video world model equipped with a hybrid surfel-anchored memory that couples explicit 3D surfel geometry with historical keyframe textures.",
+      "relevance_cn": "匹配研究线：world model；关键词：world model, video world model, closed-loop",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.50474",
+      "date": "2026-12-31",
+      "topics": [
+        "World Models"
+      ],
+      "title": "L$^2$WAM: Looped Latent World Action Models with Warm-Start Replanning for Manipulation",
+      "abstract": "Action-chunking visuomotor policies achieve high manipulation accuracy by predicting multi-step trajectories; however, executing full chunks open-loop delays visual feedback when contacts slip, objects shift, or external disturbances occur. Frequent closed-loop replanning restores responsiveness, yet existing VLA and world action models (WAMs) rely on heavy multi-billion or video-diffusion backbones, omit future prediction at test time, or denoise every chunk from scratch. We present L$^2$WAM (Looped Latent World Action Models), a compact 0.2B architecture (53-54M policy parameters; 0.46 GB peak GPU memory) for real-time closed-loop control. At each replanning step, L$^2$WAM predicts future spatial visual features in frozen latent space in one pass, then iterates a weight-shared action Transformer over cached multimodal KV projections to refine action velocities with flexible inference depth and no post-hoc distillation. Across cycles, it carries over the unexecuted prefix, aligns it to the updated robot state, and warm-starts flow integration under fresh visual predictions, halving ODE steps while keeping trajectories smooth. On the four single-arm LIBERO suites (2,000 rollouts/setting), one 0.2B checkpoint achieves 97.7% average success (98.0% Long) in 14.3 ms (69.9 Hz on a desktop GPU)--surpassing 3B $π_{0.5}$ (96.9%), 7B OpenVLA-OFT (97.1%), and 0.58B LoopedWAM (96.1%)--and lifts short-interval ($k=4$) accuracy by +7.7 pp to 96.0% in 22.3 ms. Under 20 Hz mid-grasp perturbations, warm-started looping raises recovery by +11.0 pp to 87.0% ($p=0.019$) with 3x shorter reaction delay (100 ms). On 12 bimanual RoboTwin 2.0 tasks trained from scratch (600 demos), it reaches 76.7% at 27.0 ms (37 Hz)--gaining +14.2 pp over open-loop chunking ($p=0.0076$) and +6.7 pp from looping ($L=1\\to 2$)--while a single-block variant recovers 97.5% of a 3x-larger unrolled baseline.",
+      "authors": [
+        "Jeong-Jung Kim",
+        "Dooyeol Koh",
+        "Changki Sung",
+        "Chang-Hyun Kim"
+      ],
+      "url": "http://arxiv.org/abs/2612.50474v1",
+      "categories": [
+        "cs.RO"
+      ],
+      "comment": "",
+      "score": 61,
+      "priority": "skim",
+      "summary_cn": "Action-chunking visuomotor policies achieve high manipulation accuracy by predicting multi-step trajectories; however, executing full chunks open-loop delays visual feedback when contacts slip, objects shift, or external disturbances occur.",
+      "contribution_cn": "We present L$^2$WAM (Looped Latent World Action Models), a compact 0.2B architecture (53-54M policy parameters; 0.46 GB peak GPU memory) for real-time closed-loop control.",
+      "relevance_cn": "匹配研究线：efficient generation, world model；关键词：closed-loop, real-time, distillation, cache",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.49308",
+      "date": "2026-12-30",
+      "topics": [
+        "World Models"
+      ],
+      "title": "OpenLAM: A Latent Action Foundation Model for World Modeling and Robot Control",
+      "abstract": "Latent action models (LAMs) infer actions from visual changes between video frames, enabling robot learning from unlabeled video. We introduce OpenLAM, a family of foundation models that learn a shared latent action space across embodiments. We pretrain OpenLAM on approximately 21,968 hours of egocentric human video, robot demonstrations, and simulated interactions without action labels. Given two frames, an encoder infers a continuous latent action that a decoder uses to reconstruct the second frame from the first. To study scaling, we train four models ranging from 1B to 14B parameters on the same sequence of frame pairs with a fixed latent dimension. Early in pretraining, each increase in model size improves action regression and classification. With longer training, the gaps narrow and different model sizes lead on each metric, while the largest model achieves the highest mean success rate in real-world control. We then use the same frozen encoder to annotate videos offline. Its latent actions enable a world model to reproduce demonstrated motion in new scenes and improve command-conditioned video prediction. In closed-loop control, policies learn to predict latent actions alongside embodiment-specific commands. With this additional supervision, a world action model achieves higher average success rates in simulation, especially on unseen goals, and a vision-language-action policy performs better on physical robots under both standard and out-of-distribution conditions. We also observe promising initial results in dexterous manipulation. These results show that OpenLAM can provide shared motion supervision for both world modeling and robot control. Code is available at https://github.com/primotion-ai/OpenLAM",
+      "authors": [
+        "Zuojin Tang",
+        "Yunchuan Peng",
+        "Jingzhou You",
+        "Zeyu Guo",
+        "Yechi Liu",
+        "Renwen Cui",
+        "Siyi Lang",
+        "Feifan Luo",
+        "Haisen He",
+        "Tiancai Jiao",
+        "Yifan Bai",
+        "Xizhou Bu",
+        "Bin Liu",
+        "De Ma",
+        "Zhengqin Lai",
+        "Xinpan Meng",
+        "Haoyun Liu",
+        "Zihao Liu",
+        "Songlin Dong",
+        "De Cheng",
+        "Zhijie Kang",
+        "Hanqi Zhang",
+        "Chunsen Huang",
+        "Gangcheng Zhang",
+        "Xinyuan Chang",
+        "Zhiheng Ma",
+        "Gang Pan"
+      ],
+      "url": "http://arxiv.org/abs/2612.49308v1",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "comment": "",
+      "score": 61,
+      "priority": "skim",
+      "summary_cn": "Latent action models (LAMs) infer actions from visual changes between video frames, enabling robot learning from unlabeled video.",
+      "contribution_cn": "We introduce OpenLAM, a family of foundation models that learn a shared latent action space across embodiments.",
+      "relevance_cn": "匹配研究线：world model；关键词：world model, closed-loop, simulation",
       "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
       "assessment_source": "heuristic"
     }

@@ -1,4 +1,4 @@
-## Updated on 2026.12.31
+## Updated on 2027.01.01
 > Welcome to Video Generation papers! 
 
 > [Read the ranked daily research digest](docs/digests/latest.md) and [must-read notes](docs/notes/index.md).
@@ -17,6 +17,8 @@
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-31**|**ShadowFiend: HDR Lighting Tokens for Shadow-Consistent Vehicle Insertion in Driving Videos**|Yuhan Ai et.al.|[2612.50313](http://arxiv.org/abs/2612.50313)|null|
+|**2026-12-30**|**How Little Does a Frozen Video Generator Need to Reconstruct a Real Video? An Agentic Method for Video Inversion**|Anne Harrington et.al.|[2612.49467](http://arxiv.org/abs/2612.49467)|null|
 |**2026-12-30**|**IRL4IDM: Inverse Reinforcement Learning for Inverse Dynamics Model in Video Generative Robot Planner**|Lei Huang et.al.|[2612.47745](http://arxiv.org/abs/2612.47745)|null|
 |**2026-12-30**|**Learning Motion Correspondence for Generative Line-Art Inbetweening**|Yinhan Zhang et.al.|[2612.47616](http://arxiv.org/abs/2612.47616)|null|
 |**2026-12-29**|**ReKey: Benchmarking and Learning Agentic Keyframe Reflection for Video Generation**|Xinghua Lou et.al.|[2612.45908](http://arxiv.org/abs/2612.45908)|null|
@@ -29,7 +31,7 @@
 |**2026-12-27**|**Video Diffusion Models as Critics: Learning 3D Hand Reconstruction from Unlabeled Video**|Zhexin Liang et.al.|[2612.43640](http://arxiv.org/abs/2612.43640)|null|
 |**2026-12-26**|**HOIDirector: Unified Co-Generation of Motion and Videos for Hand-Object Interaction**|David Romero et.al.|[2612.42892](http://arxiv.org/abs/2612.42892)|null|
 |**2026-12-26**|**Beyond Code or Pixels: Spatiotemporal Orchestration for Controllable Long-Form Video Generation**|Yihui Qu et.al.|[2612.42579](http://arxiv.org/abs/2612.42579)|null|
-|**2026-12-25**|**FoMo: Generative 4D Morphing for Motion Tracking**|Yuzhuo Ao et.al.|[2612.42019](http://arxiv.org/abs/2612.42019)|null|
+|**2026-12-31**|**FoMo: Generative 4D Morphing for Motion Tracking**|Yuzhuo Ao et.al.|[2612.42019](http://arxiv.org/abs/2612.42019)|null|
 |**2026-12-25**|**Causality Lives Between Steps: What Autoregressive Video Diffusion Needs from Its Past**|Zekun Zhang et.al.|[2612.41961](http://arxiv.org/abs/2612.41961)|null|
 |**2026-12-25**|**SpecAhead: Lookahead Scheduling and Speculative Decoding for Fast Autoregressive Video Diffusion**|Ruiqiang Zhang et.al.|[2612.41851](http://arxiv.org/abs/2612.41851)|null|
 |**2026-12-25**|**Channel-Consistent Generative Video Transmission With Adaptive Receiver-Side Refinement**|Xuyang Chen et.al.|[2612.41774](http://arxiv.org/abs/2612.41774)|null|
@@ -1825,12 +1827,27 @@
 |**2023-07-11**|**Physics-Driven Diffusion Models for Impact Sound Synthesis from Videos**|Kun Su et.al.|[2303.16897](http://arxiv.org/abs/2303.16897)|null|
 |**2022-10-06**|**Imagen Video: High Definition Video Generation with Diffusion Models**|Jonathan Ho et.al.|[2210.02303](http://arxiv.org/abs/2210.02303)|null|
 
-<p align=right>(<a href=#updated-on-20261231>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20270101>back to top</a>)</p>
 
 ## World Models
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-31**|**Reversed Action Effects in Driving World Models**|Jewel Benny et.al.|[2612.50937](http://arxiv.org/abs/2612.50937)|null|
+|**2026-12-31**|**AutoStriking: Agile and Autonomous Robot Tennis with Onboard Perception**|Pengfei Guo et.al.|[2612.50881](http://arxiv.org/abs/2612.50881)|null|
+|**2026-12-31**|**PolarFlow: World-Guided Reinforcement Learning via Attraction and Repulsion for One-Step Driving Policies**|Yuhao Wei et.al.|[2612.50734](http://arxiv.org/abs/2612.50734)|null|
+|**2026-12-31**|**L $^2$ WAM: Looped Latent World Action Models with Warm-Start Replanning for Manipulation**|Jeong-Jung Kim et.al.|[2612.50474](http://arxiv.org/abs/2612.50474)|null|
+|**2026-12-31**|**Ontology World Models**|Jingyuan Wang et.al.|[2612.50332](http://arxiv.org/abs/2612.50332)|null|
+|**2026-12-31**|**JEPA-Loc: Learning to Track with Fewer Wireless Resources via World Models**|Guangjin Pan et.al.|[2612.50227](http://arxiv.org/abs/2612.50227)|null|
+|**2026-12-31**|**KineBridge-WAM: Bridging 3D Scene Geometry with Robot Actions via Kinematic 3D Velocity for Occlusion-Robust World Action Models**|Chupeng Liu et.al.|[2612.49933](http://arxiv.org/abs/2612.49933)|null|
+|**2026-12-31**|**One Objective Is Not Enough: Benchmarking Complementary Learning Objectives for Robust World Models**|Shubh Garg et.al.|[2612.49893](http://arxiv.org/abs/2612.49893)|null|
+|**2026-12-31**|**RoGE: Benchmarking Robot Adaptation in a Changing World**|Xuanya Zhu et.al.|[2612.49708](http://arxiv.org/abs/2612.49708)|null|
+|**2026-12-31**|**FR-Score: The Context-Dependent Decision Value of Prediction-Error Interactions in Visual World-Model Planning**|Yiqian Liang et.al.|[2612.49636](http://arxiv.org/abs/2612.49636)|null|
+|**2026-12-31**|**Reasoning in Motion: A Hypothesis-Evidence-Decision Harness for LLM-Guided Recovery from Driving Disruptions**|Xianyue Peng et.al.|[2612.49521](http://arxiv.org/abs/2612.49521)|null|
+|**2026-12-30**|**Generalization Across Reference Sequences in Transformer-Based Quadrotor Motor Control**|Zakaria Lemhaouri et.al.|[2612.49425](http://arxiv.org/abs/2612.49425)|null|
+|**2026-12-30**|**Spiking Encoder-Only Active Inference: Dynamic Control through Neuromorphic Joint-Embedding Learning**|Viet Dung Nguyen et.al.|[2612.49355](http://arxiv.org/abs/2612.49355)|null|
+|**2026-12-30**|**OpenLAM: A Latent Action Foundation Model for World Modeling and Robot Control**|Zuojin Tang et.al.|[2612.49308](http://arxiv.org/abs/2612.49308)|null|
+|**2026-12-30**|**Frozen Reflexes and Episodic Subgoals: Zero-Shot Hierarchical Control with a Compact JEPA**|Olivier Sagit et.al.|[2612.49238](http://arxiv.org/abs/2612.49238)|null|
 |**2026-12-30**|**QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy Reinforcement Learning**|Thomas Bi et.al.|[2612.49114](http://arxiv.org/abs/2612.49114)|null|
 |**2026-12-30**|**Dual-Sim: Interlocked Physical-Generative World Simulator for Robotic Manipulation**|Chen Gao et.al.|[2612.48815](http://arxiv.org/abs/2612.48815)|null|
 |**2026-12-30**|**Towards Consistent Joint Visual-Trajectory Prediction for Surgical World Modeling**|Weiliang Huang et.al.|[2612.48805](http://arxiv.org/abs/2612.48805)|null|
@@ -1842,7 +1859,7 @@
 |**2026-12-30**|**Successor Targets for Representation Alignment in Decoder-Free World Models**|Zeqiang Zhang et.al.|[2612.48464](http://arxiv.org/abs/2612.48464)|null|
 |**2026-12-30**|**When the Robot's Eye is Captured: Diagnosing and Suppressing Object-Anchored Visual Shortcuts in Deployed Robot Foundation Models**|Xiyue Xu et.al.|[2612.48454](http://arxiv.org/abs/2612.48454)|null|
 |**2026-12-30**|**Look Back, Look Ahead: Learning When to Prepare and Respond in Streaming Video**|Shiyue Zhang et.al.|[2612.48414](http://arxiv.org/abs/2612.48414)|null|
-|**2026-12-30**|**Test-Time Morphology Adaptation for Shared Model-Based Control**|Bingsheng Wei et.al.|[2612.48252](http://arxiv.org/abs/2612.48252)|null|
+|**2026-12-31**|**Test-Time Morphology Adaptation for Shared Model-Based Control**|Bingsheng Wei et.al.|[2612.48252](http://arxiv.org/abs/2612.48252)|null|
 |**2026-12-30**|**CodeDrive: An Agentic Code World Model for Autonomous Driving**|Zengmao Wang et.al.|[2612.48247](http://arxiv.org/abs/2612.48247)|null|
 |**2026-12-30**|**DriveROM: Controllable Autoregressive Driving Video Generation with Read-Only Memory**|Jiaxin Wei et.al.|[2612.48156](http://arxiv.org/abs/2612.48156)|null|
 |**2026-12-30**|**ESD: Beyond Data and Model Scaling for Embodied Self-Driving**|Zixiang Ren et.al.|[2612.48132](http://arxiv.org/abs/2612.48132)|null|
@@ -3929,12 +3946,13 @@
 |**2026-08-18**|**Electromagnetic World Model for 6G: A Unified Framework for Joint Environment Reconstruction and Channel Prediction**|Yizhu Zhao et.al.|[2608.17769](http://arxiv.org/abs/2608.17769)|null|
 |**2026-08-18**|**Offline Multi-Agent Reinforcement Learning with a Physics-Informed World Model for Cooperative Mixed Traffic Control**|Lu Liu et.al.|[2608.17739](http://arxiv.org/abs/2608.17739)|null|
 
-<p align=right>(<a href=#updated-on-20261231>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20270101>back to top</a>)</p>
 
 ## Autoregressive and Streaming Video
 
 |Publish Date|Title|Authors|PDF|Code|
 |---|---|---|---|---|
+|**2026-12-30**|**Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation**|Zanwei Zhou et.al.|[2612.49296](http://arxiv.org/abs/2612.49296)|null|
 |**2026-12-30**|**ResAR: Efficient Residual-Centric Inference for Spacetime Autoregressive Video Generation**|Minghe Li et.al.|[2612.48955](http://arxiv.org/abs/2612.48955)|null|
 |**2026-12-30**|**DofiAvatar: Towards Cost-Efficient and Deployable Real-Time Avatar Generation**|Xulu Zhang et.al.|[2612.47762](http://arxiv.org/abs/2612.47762)|null|
 |**2026-12-29**|**GuideStar: Architecture-Native Spatial Guidance for Space-Time Autoregression Video Generation**|Shanhui Mo et.al.|[2612.46257](http://arxiv.org/abs/2612.46257)|null|
@@ -4163,7 +4181,7 @@
 |**2026-07-22**|**Diffusion ReRoll: Revisable Denoising for Robotic Sequential Prediction**|Seonsoo Kim et.al.|[2607.19919](http://arxiv.org/abs/2607.19919)|null|
 |**2026-07-20**|**Surprise Forcing: What to Remember, When to Skip in Long Video Generation**|Shuwei Shi et.al.|[2607.18436](http://arxiv.org/abs/2607.18436)|null|
 
-<p align=right>(<a href=#updated-on-20261231>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20270101>back to top</a>)</p>
 
 ## Efficient Video Diffusion
 
@@ -4213,5 +4231,5 @@
 |**2025-02-27**|**Real-Time Video Generation with Pyramid Attention Broadcast**|Xuanlei Zhao et.al.|[2408.12588](http://arxiv.org/abs/2408.12588)|null|
 |**2024-03-19**|**AnimateDiff-Lightning: Cross-Model Diffusion Distillation**|Shanchuan Lin et.al.|[2403.12706](http://arxiv.org/abs/2403.12706)|null|
 
-<p align=right>(<a href=#updated-on-20261231>back to top</a>)</p>
+<p align=right>(<a href=#updated-on-20270101>back to top</a>)</p>
 
