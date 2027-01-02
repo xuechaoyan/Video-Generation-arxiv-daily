@@ -1,0 +1,347 @@
+{
+  "generated_at": "2027-01-02T03:45:45+00:00",
+  "assessment_mode": "heuristic+cursor:gpt-5.6-luna",
+  "papers": [
+    {
+      "id": "2612.48061",
+      "date": "2026-12-30",
+      "topics": [
+        "World Models"
+      ],
+      "title": "LaGym: Optimizing Autonomous Driving through Closed-Loop Interaction with Latent World Models",
+      "abstract": "Latent world models offer an efficient way to anticipate the consequences of driving actions. However, existing methods on real-world driving data use these predictions for planning, without closed-loop interaction for policy learning. To close this gap, we introduce LaGym, the first latent world model framework that supports end-to-end policy learning and closed-loop interaction in real-world driving scenes. Starting from sensor observations and ego state, an end-to-end policy repeatedly plans from imagined states. To train the framework, we construct LaGym-Data through targeted trajectory sampling in reconstructed real driving scenes, providing action-conditioned sensor sequences and offline reward supervision. Latent rollouts avoid image synthesis, enabling efficient model-based RL and test-time optimization (TTO). Both use learned dynamics and rewards without further simulator interaction or externally computed rewards. LaGym achieves state-of-the-art closed-loop performance with an HD-Score of 42.1 on HUGSIM and a scene score of 91.04 on AlpaSim nuPlan. It also delivers leading safety-critical performance with a driving score of 68.98 on NavSafe-$\\infty$ and competitive open-loop performance with a PDMS of 90.9 on NAVSIM v1. Code is available at https://github.com/OpenDriveLab/LaGym.",
+      "authors": [
+        "Chengen Xie",
+        "Haochen Tian",
+        "Yihong Xu",
+        "Alexandre Boulch",
+        "Zhenjie Yang",
+        "Hongyang Li",
+        "Andrei Bursuc"
+      ],
+      "url": "http://arxiv.org/abs/2612.48061v2",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "comment": "",
+      "score": 80,
+      "priority": "must-read",
+      "summary_cn": "Latent world models offer an efficient way to anticipate the consequences of driving actions.",
+      "contribution_cn": "To close this gap, we introduce LaGym, the first latent world model framework that supports end-to-end policy learning and closed-loop interaction in real-world driving scenes.",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, action-conditioned, closed-loop, driving, efficient",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.48815",
+      "date": "2026-12-30",
+      "topics": [
+        "World Models"
+      ],
+      "title": "Dual-Sim: Interlocked Physical-Generative World Simulator for Robotic Manipulation",
+      "abstract": "Action-conditioned video world models, i.e., world simulators, predict future videos of a robot executing given actions, offering a photorealistic environment for robotic manipulation. However, three limitations remain in existing methods: (1) generated robot motion gradually drifts from the given actions over long horizons; (2) each new embodiment requires a separately fine-tuned model; and (3) the proprioceptive state needed for policy training and evaluation is missing or inaccurate. In contrast, a physics simulator explicitly computes robot kinematics and states for any specified embodiment, naturally compensating for these limitations. To this end, we present Dual-Sim, a world simulator that interlocks a physics simulator with a generative simulator, combining the former's kinematic fidelity with the latter's visual realism. Specifically, Dual-Sim casts world prediction as a conditional transport from simulated kinematics to the target video and proprioceptive state. This transport is learned by a video-state Mixture-of-Transformers, whose video and state experts exchange features along a shared flow to predict both modalities jointly. We further propose kinematic seeding, which replaces the Gaussian flow source with a noisy inversion of the simulated kinematics, so that the generative simulator refines the robot and completes the scene rather than imagining the future from scratch. Dual-Sim surpasses existing methods in long-horizon action following, zero-shot cross-embodiment generalization, and proprioceptive state accuracy. Closed-loop experiments further demonstrate its utility for real-world policy evaluation and training data generation.",
+      "authors": [
+        "Chen Gao",
+        "Ke Jin",
+        "Yuhang Zheng",
+        "Xiangrun Meng",
+        "Tianye Zhou",
+        "Zekai Huang",
+        "Jiayi Luo",
+        "Jingxiang Guo",
+        "Weize Li",
+        "Yujie Zang",
+        "Wei Huang",
+        "Xiaobin Hu",
+        "Yue Liao",
+        "Shuicheng Yan"
+      ],
+      "url": "http://arxiv.org/abs/2612.48815v1",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "comment": "27 pages, including appendix. Project page: https://dual-sim-project.github.io/",
+      "score": 78,
+      "priority": "must-read",
+      "summary_cn": "Action-conditioned video world models, i.e., world simulators, predict future videos of a robot executing given actions, offering a photorealistic environment for robotic manipulation.",
+      "contribution_cn": "To this end, we present Dual-Sim, a world simulator that interlocks a physics simulator with a generative simulator, combining the former's kinematic fidelity with the latter's visual realism.",
+      "relevance_cn": "匹配研究线：world model；关键词：world model, video world model, action-conditioned, closed-loop",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.48156",
+      "date": "2026-12-30",
+      "topics": [
+        "World Models"
+      ],
+      "title": "DriveROM: Controllable Autoregressive Driving Video Generation with Read-Only Memory",
+      "abstract": "Closed-loop simulation requires timely visual feedback for planned maneuvers, whereas a recorded driving log can only provide a specific viewpoint. Therefore, we study log-conditioned driving video generation as a rendering component. Given an initial frame, a posed log video, and a query trajectory, a model should be able to autoregressively generate the recorded place from the requested viewpoints. Most existing video generators either imagine a plausible scene, or re-render a source video from explicitly reconstructed geometry. In this work, we present DriveROM, which treats the recording as fixed, read-only memory. Camera pose signals enter the generator at two scales, with absolute extrinsics and relative ego-motion increments canonicalized to a shared coordinate frame. Asymmetric attention preserves one-way information flow from the log to the target frames, and the same asymmetry carries over to a key--value cache for a 4-step frame-wise autoregressive rollout. Extensive experiments on real driving videos demonstrate that DriveROM achieves the best PSNR and trajectory accuracy among the evaluated methods while remaining competitive in perceptual quality. Our quantitative protocol measures the same-scene trajectory continuation, complemented by qualitative trajectory queries that diverge from the recorded path. Code: https://github.com/ZYT-AIM/DriveROM.",
+      "authors": [
+        "Jiaxin Wei",
+        "Jiancheng Wang",
+        "Xiong Wei",
+        "Boni Hu",
+        "Haoming Huang",
+        "Dongzhuo Wang",
+        "Wei Bi",
+        "Kaixuan Wang",
+        "Xiaozhi Chen"
+      ],
+      "url": "http://arxiv.org/abs/2612.48156v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "",
+      "score": 76,
+      "priority": "must-read",
+      "summary_cn": "本文研究如何利用单段带相机位姿的真实驾驶日志，在给定初始帧和新查询轨迹后，自回归生成同一记录场景沿新视点的驾驶视频，从而为闭环自动驾驶仿真提供及时视觉反馈。DriveROM 将驾驶日志作为固定的只读记忆，通过绝对位姿与相对自车运动的双尺度条件控制视点和运动；通过上下文仅内部注意、目标到上下文的检索以及只读 KV 缓存，避免生成内容污染真实日志；再经过因果训练和分布匹配蒸馏，实现4步逐帧自回归生成。模型在 Waymo、nuScenes、Argoverse 2 和 NVIDIA PhysicalAI 数据上训练，在同场景轨迹延续评测中取得较高的像素保真度和轨迹准确度，并在偏离原始驾驶路径的查询中展现出一定的场景保持能力。",
+      "contribution_cn": "1. 将日志条件驾驶视频生成形式化为闭环仿真的渲染组件，使单段驾驶日志能够支持沿替代轨迹生成同一场景的视频。2. 提出 DriveROM，以共享坐标系中的绝对相机外参与相对自车运动增量进行双尺度相机条件控制。3. 设计只读日志记忆：上下文日志保持干净并仅被目标帧读取，利用局部时间窗口和基于帧级相似度的 top-k 稀疏检索提高效率。4. 提出记忆感知的因果生成方案，将只读信息流延续到 KV 缓存，通过三阶段训练把双向视频模型转化为4步逐帧自回归模型。5. 通过将单次驾驶日志切分并重组为部分重叠的上下文—目标片段，缓解真实配对驾驶数据不足的问题；同时利用上下文 dropout 支持无日志的图像到视频模式。6. 在多个真实驾驶数据集上进行比较和消融实验，验证了双尺度位姿、日志记忆和因果生成各组件的作用。",
+      "relevance_cn": "该论文与研究重点高度相关。它直接面向动作或轨迹条件的驾驶视觉世界模型，将查询的相机轨迹作为控制信号，并生成与动作一致的未来视觉反馈，用于闭环仿真。其逐帧因果、自回归生成机制适合流式交互：每个生成帧提交到 KV 缓存后即可服务后续步骤。只读日志记忆为真实场景提供固定锚点，减少由模型自身历史累积造成的漂移；稀疏注意力、上下文预填充和 KV cache 复用则针对实时生成效率。模型还通过4步因果蒸馏降低采样成本，符合实时生成和蒸馏方向。不过，其控制主要是相机/自车轨迹条件，而非对其他交通参与者或更丰富动作的显式控制。",
+      "limitations_cn": "论文明确指出，模型缺乏对其他交通参与者的显式控制，依赖单摄像头驾驶日志，并且未来工作需要扩展到更长序列和多摄像头设置。实验的定量评测主要基于同一驾驶日志中部分重叠片段构造的同场景轨迹延续，因为缺少真实的同地点、不同轨迹配对记录；偏离记录路径的结果主要是定性展示。因果自回归模型的位姿误差可能随时间累积，其 RotErr 和 TransErr 低于可双向修正未来帧的教师模型。显式几何方法在超出重建范围时会失败，而 DriveROM 对新轨迹的泛化边界、超长时域稳定性以及复杂交通交互能力，论文未明确说明。",
+      "assessment_source": "cursor:gpt-5.6-luna",
+      "abstract_cn": "闭环仿真需要为规划中的机动及时提供视觉反馈，而记录的驾驶日志只能提供特定视点。因此，我们研究将日志作为条件的驾驶视频生成，将其作为渲染组件。给定初始帧、带相机位姿的日志视频以及查询轨迹，模型应能够自回归地从请求的视点生成记录场景。现有大多数视频生成器要么想象一个合理场景，要么基于显式重建的几何结构对源视频进行重新渲染。在本文中，我们提出 DriveROM，将记录内容视为固定的只读记忆。相机位姿信号以两个尺度输入生成器：绝对外参，以及被规范化到共享坐标系中的相对自车运动增量。非对称注意力保持从日志到目标帧的单向信息流；同样的非对称性还被延续到键值缓存中，用于4步、逐帧的自回归生成。对真实驾驶视频的大量实验表明，在所评估的方法中，DriveROM 获得了最优的 PSNR 和轨迹准确度，同时保持了具有竞争力的感知质量。我们的定量协议衡量同一场景中的轨迹延续效果，并辅以偏离记录路径的定性轨迹查询实验。代码：https://github.com/ZYT-AIM/DriveROM。",
+      "note_path": "2027-01-02/2612.48156-driverom-controllable-autoregressive-driving-vid.md"
+    },
+    {
+      "id": "2612.47762",
+      "date": "2026-12-30",
+      "topics": [
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "DofiAvatar: Towards Cost-Efficient and Deployable Real-Time Avatar Generation",
+      "abstract": "Recent advances in avatar generation have improved visual quality and motion control, but real-time deployment remains computationally expensive. To solve this problem, we present DofiAvatar, a multimodal framework that combines strong generation quality with low deployment cost. It supports audio-driven animation and text-guided motion across real humans, virtual characters, and animals, with a 4-step 14B model for offline generation and a 5B model for real-time streaming. Our training pipeline combines curated data, progressive fine-tuning, and preference optimization to improve visual fidelity and motion quality before distillation. For streaming generation, Diffusion Forcing adaptation followed by Rolling Forcing distillation enables few-step generation with self-generated history. In addition, hardware-specific training and inference optimizations on Huawei Ascend accelerators further reduce resource requirements. On a single Ascend 910B4, DofiAvatar-5B generates 832x480 video at 24 FPS with a real-time factor of 0.85 and an estimated cost of $0.005 per generated video minute. This cost is 6-34 times lower than those of the evaluated real-time configurations. Automatic and human evaluations on public and in-house datasets demonstrate strong visual quality, natural motion, and instruction following.",
+      "authors": [
+        "Xulu Zhang",
+        "Yuanhang Li",
+        "Taiheng Zhang",
+        "Shujie Luo",
+        "Huaxin Zhang",
+        "Yizhen Shao",
+        "Min Chen",
+        "Longtao Wang",
+        "Junze Yu",
+        "Han Zhang"
+      ],
+      "url": "http://arxiv.org/abs/2612.47762v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "",
+      "score": 72,
+      "priority": "skim",
+      "summary_cn": "Recent advances in avatar generation have improved visual quality and motion control, but real-time deployment remains computationally expensive.",
+      "contribution_cn": "To solve this problem, we present DofiAvatar, a multimodal framework that combines strong generation quality with low deployment cost.",
+      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：streaming, diffusion forcing, real-time, few-step, distillation, efficient",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.46525",
+      "date": "2026-12-30",
+      "topics": [
+        "World Models"
+      ],
+      "title": "OmniNWM-fast: Real-Time Interactive 4D World Modeling for Autonomous Driving",
+      "abstract": "Driving world models typically generate video along a single ego trajectory, coupling scene evolution to the observer's viewpoint. We present OmniNWM-fast, a real-time interactive 4D driving world model that unifies action-controlled causal generation, online 4D scene reconstruction, and lightweight 3D sensor prediction. Building on OmniNWM's joint multimodal latent space and canonical Plucker ray maps, we distill a 50-step bidirectional generator into a few-step causal model with a rolling key-value cache. Staged distillation limits long-horizon drift across modalities. To sharpen RGB images while preserving metric depth and semantic alignment, we introduce geometry-protected Frechet distance calibration with frozen ConvNeXt features and asymmetric gradient projection. Each decoded frame updates a four-layer 4D Gaussian scene without per-scene optimization. Decoupling scene time from viewing pose enables continuous off-trajectory navigation and frozen-time inspection. A single-pass refiner uses past observations to fill disocclusions in real time. A joint sensor head uses a shared encoder and ego-motion-aligned history to predict 3D semantic occupancy and LiDAR returns. On nuScenes, map-free OmniNWM-fast streams RGB at 19.2 FPS with four steps and 31.5 FPS with two steps on eight H100 GPUs. It reduces long-horizon rollout FVD by 70.3% relative to HD-map-conditioned OmniDreams. Compared with OmniDreams paired with monocular depth and semantic predictors, it achieves 1.78 times the front-frustum occupancy IoU and twice the front LiDAR range recall. On a single GPU, OmniNWM-fast renders refined views at 29 Hz and predicts joint sensor outputs at 90.6 Hz. It also transfers zero-shot to unseen nuPlan camera rigs.",
+      "authors": [
+        "Bohan Li",
+        "Hongsi Liu",
+        "Shu Han",
+        "Baorui Peng",
+        "Hu Zhu",
+        "Yanqi Bao",
+        "Chao Ma",
+        "Xin Jin",
+        "Hao Zhao",
+        "Xiaokang Yang",
+        "Wenjun Zeng"
+      ],
+      "url": "http://arxiv.org/abs/2612.46525v2",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "https://omninwm-fast.pages.dev/",
+      "score": 70,
+      "priority": "skim",
+      "summary_cn": "Driving world models typically generate video along a single ego trajectory, coupling scene evolution to the observer's viewpoint.",
+      "contribution_cn": "We present OmniNWM-fast, a real-time interactive 4D driving world model that unifies action-controlled causal generation, online 4D scene reconstruction, and lightweight 3D sensor prediction.",
+      "relevance_cn": "匹配研究线：efficient generation, world model；关键词：world model, interactive, driving, real-time, few-step, distillation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.48955",
+      "date": "2026-12-30",
+      "topics": [
+        "Autoregressive and Streaming Video"
+      ],
+      "title": "ResAR: Efficient Residual-Centric Inference for Spacetime Autoregressive Video Generation",
+      "abstract": "Spacetime autoregressive video models combine multiscale spatial generation within each clip with temporal autoregression across clips, avoiding repeated full-resolution denoising while enabling previously generated visual states to be reused as context. This design, however, introduces two complementary inference bottlenecks: attention computation becomes concentrated at late, high-resolution scales, while reusable history creates a persistent KV cache. A natural solution is to sparsify attention and compress historical KV, but the two are typically optimized with different proxy objectives. We observe that once omitted attention is replaced by a cheap pooled correction, the relevant quantity is no longer raw attention importance or standalone tensor reconstruction error, but the output residual left unexplained by the approximate attention operator. Based on this observation, we introduce ResAR, a residual-centric inference framework that provides a shared post-correction residual view for compute allocation and cache representation. We instantiate this principle with Output-Sensitive Routing (OSR), which allocates token-level attention using a proxy for post-correction residual risk, and Residual-Interaction Quantization (RIQ), which preserves pooled statistics and fits low-bit history representations to residual K-V interactions. On InfinityStar, OSR achieves up to $1.86\\times$ end-to-end acceleration at native 720p/5s, while an orthogonal FFN FP8 optimization increases the complete-system speedup to $2.01\\times$. At 480p/10s, OSR+RIQ achieves up to $1.50\\times$ speedup and $5.74\\times$ retained-history KV compression. Across both settings and tasks, these configurations largely preserve generation quality, with at most $0.31\\%$ relative degradation in VBench and VBench-I2V scores.",
+      "authors": [
+        "Minghe Li",
+        "Yang Sui",
+        "Xiao Jin",
+        "Yu Cheng",
+        "Bo Yuan"
+      ],
+      "url": "http://arxiv.org/abs/2612.48955v1",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "comment": "Accepted at ICLR 2027. 31 pages, 11 figures, 16 tables",
+      "score": 69,
+      "priority": "skim",
+      "summary_cn": "Spacetime autoregressive video models combine multiscale spatial generation within each clip with temporal autoregression across clips, avoiding repeated full-resolution denoising while enabling previously generated visual states to be reused as context.",
+      "contribution_cn": "Based on this observation, we introduce ResAR, a residual-centric inference framework that provides a shared post-correction residual view for compute allocation and cache representation.",
+      "relevance_cn": "匹配研究线：efficient generation, streaming video；关键词：autoregressive, acceleration, cache, kv cache, efficient, video generation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.47186",
+      "date": "2026-12-30",
+      "topics": [
+        "World Models"
+      ],
+      "title": "WorldBind: Surfel-Anchored Memory for Persistent World Generation",
+      "abstract": "Generating persistent scenes across viewpoint changes in video world models requires memory that can reliably consolidate generated observations. Existing explicit 3D memories associate surfaces by noisy 3D proximity and suffer from false splits/merges and in-place overwriting, whereas retrieval-based memories lack consistent 3D surface alignment across novel views and accumulate drifted revisit observations that contaminate future rollouts. We present WorldBind, a video world model equipped with a hybrid surfel-anchored memory that couples explicit 3D surfel geometry with historical keyframe textures. Rather than relying on metric 3D alignment, our approach tracks surface correspondences in 2D space, updates 3D surfel geometry only when multi-view rays are consistent, and anchors appearance to trusted earlier keyframes, which are backward-warped through surfel depth to synthesize geometrically aligned conditioning views. Across controlled memory corruptions, multi-cycle revisits, and long-horizon roaming benchmarks, WorldBind suppresses closed-loop drift, maintains a compact memory footprint, and outperforms existing explicit 3D and retrieval-based systems.",
+      "authors": [
+        "Zijie Wu",
+        "Wenbo Hu",
+        "Wangbo Yu",
+        "Kunhao Liu",
+        "Menghan Xia",
+        "Ying Shan",
+        "Xiang Bai"
+      ],
+      "url": "http://arxiv.org/abs/2612.47186v2",
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project page: https://jarrentwu1031.github.io/WorldBind Code: https://github.com/TencentARC/WorldBind",
+      "score": 64,
+      "priority": "skim",
+      "summary_cn": "Generating persistent scenes across viewpoint changes in video world models requires memory that can reliably consolidate generated observations.",
+      "contribution_cn": "We present WorldBind, a video world model equipped with a hybrid surfel-anchored memory that couples explicit 3D surfel geometry with historical keyframe textures.",
+      "relevance_cn": "匹配研究线：world model；关键词：world model, video world model, closed-loop",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.50474",
+      "date": "2026-12-31",
+      "topics": [
+        "World Models"
+      ],
+      "title": "L$^2$WAM: Looped Latent World Action Models with Warm-Start Replanning for Manipulation",
+      "abstract": "Action-chunking visuomotor policies achieve high manipulation accuracy by predicting multi-step trajectories; however, executing full chunks open-loop delays visual feedback when contacts slip, objects shift, or external disturbances occur. Frequent closed-loop replanning restores responsiveness, yet existing VLA and world action models (WAMs) rely on heavy multi-billion or video-diffusion backbones, omit future prediction at test time, or denoise every chunk from scratch. We present L$^2$WAM (Looped Latent World Action Models), a compact 0.2B architecture (53-54M policy parameters; 0.46 GB peak GPU memory) for real-time closed-loop control. At each replanning step, L$^2$WAM predicts future spatial visual features in frozen latent space in one pass, then iterates a weight-shared action Transformer over cached multimodal KV projections to refine action velocities with flexible inference depth and no post-hoc distillation. Across cycles, it carries over the unexecuted prefix, aligns it to the updated robot state, and warm-starts flow integration under fresh visual predictions, halving ODE steps while keeping trajectories smooth. On the four single-arm LIBERO suites (2,000 rollouts/setting), one 0.2B checkpoint achieves 97.7% average success (98.0% Long) in 14.3 ms (69.9 Hz on a desktop GPU)--surpassing 3B $π_{0.5}$ (96.9%), 7B OpenVLA-OFT (97.1%), and 0.58B LoopedWAM (96.1%)--and lifts short-interval ($k=4$) accuracy by +7.7 pp to 96.0% in 22.3 ms. Under 20 Hz mid-grasp perturbations, warm-started looping raises recovery by +11.0 pp to 87.0% ($p=0.019$) with 3x shorter reaction delay (100 ms). On 12 bimanual RoboTwin 2.0 tasks trained from scratch (600 demos), it reaches 76.7% at 27.0 ms (37 Hz)--gaining +14.2 pp over open-loop chunking ($p=0.0076$) and +6.7 pp from looping ($L=1\\to 2$)--while a single-block variant recovers 97.5% of a 3x-larger unrolled baseline.",
+      "authors": [
+        "Jeong-Jung Kim",
+        "Dooyeol Koh",
+        "Changki Sung",
+        "Chang-Hyun Kim"
+      ],
+      "url": "http://arxiv.org/abs/2612.50474v1",
+      "categories": [
+        "cs.RO"
+      ],
+      "comment": "",
+      "score": 61,
+      "priority": "skim",
+      "summary_cn": "Action-chunking visuomotor policies achieve high manipulation accuracy by predicting multi-step trajectories; however, executing full chunks open-loop delays visual feedback when contacts slip, objects shift, or external disturbances occur.",
+      "contribution_cn": "We present L$^2$WAM (Looped Latent World Action Models), a compact 0.2B architecture (53-54M policy parameters; 0.46 GB peak GPU memory) for real-time closed-loop control.",
+      "relevance_cn": "匹配研究线：efficient generation, world model；关键词：closed-loop, real-time, distillation, cache",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.49308",
+      "date": "2026-12-30",
+      "topics": [
+        "World Models"
+      ],
+      "title": "OpenLAM: A Latent Action Foundation Model for World Modeling and Robot Control",
+      "abstract": "Latent action models (LAMs) infer actions from visual changes between video frames, enabling robot learning from unlabeled video. We introduce OpenLAM, a family of foundation models that learn a shared latent action space across embodiments. We pretrain OpenLAM on approximately 21,968 hours of egocentric human video, robot demonstrations, and simulated interactions without action labels. Given two frames, an encoder infers a continuous latent action that a decoder uses to reconstruct the second frame from the first. To study scaling, we train four models ranging from 1B to 14B parameters on the same sequence of frame pairs with a fixed latent dimension. Early in pretraining, each increase in model size improves action regression and classification. With longer training, the gaps narrow and different model sizes lead on each metric, while the largest model achieves the highest mean success rate in real-world control. We then use the same frozen encoder to annotate videos offline. Its latent actions enable a world model to reproduce demonstrated motion in new scenes and improve command-conditioned video prediction. In closed-loop control, policies learn to predict latent actions alongside embodiment-specific commands. With this additional supervision, a world action model achieves higher average success rates in simulation, especially on unseen goals, and a vision-language-action policy performs better on physical robots under both standard and out-of-distribution conditions. We also observe promising initial results in dexterous manipulation. These results show that OpenLAM can provide shared motion supervision for both world modeling and robot control. Code is available at https://github.com/primotion-ai/OpenLAM",
+      "authors": [
+        "Zuojin Tang",
+        "Yunchuan Peng",
+        "Jingzhou You",
+        "Zeyu Guo",
+        "Yechi Liu",
+        "Renwen Cui",
+        "Siyi Lang",
+        "Feifan Luo",
+        "Haisen He",
+        "Tiancai Jiao",
+        "Yifan Bai",
+        "Xizhou Bu",
+        "Bin Liu",
+        "De Ma",
+        "Zhengqin Lai",
+        "Xinpan Meng",
+        "Haoyun Liu",
+        "Zihao Liu",
+        "Songlin Dong",
+        "De Cheng",
+        "Zhijie Kang",
+        "Hanqi Zhang",
+        "Chunsen Huang",
+        "Gangcheng Zhang",
+        "Xinyuan Chang",
+        "Zhiheng Ma",
+        "Gang Pan"
+      ],
+      "url": "http://arxiv.org/abs/2612.49308v1",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "comment": "",
+      "score": 61,
+      "priority": "skim",
+      "summary_cn": "Latent action models (LAMs) infer actions from visual changes between video frames, enabling robot learning from unlabeled video.",
+      "contribution_cn": "We introduce OpenLAM, a family of foundation models that learn a shared latent action space across embodiments.",
+      "relevance_cn": "匹配研究线：world model；关键词：world model, closed-loop, simulation",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    },
+    {
+      "id": "2612.50734",
+      "date": "2026-12-31",
+      "topics": [
+        "World Models"
+      ],
+      "title": "PolarFlow: World-Guided Reinforcement Learning via Attraction and Repulsion for One-Step Driving Policies",
+      "abstract": "World-action models (WAMs) leverage scenario prediction to provide flow-matching action experts with rich spatiotemporal priors for end-to-end autonomous driving. However, existing WAMs entangle scene conditioning and policy exploration with action-level noise and stochastic transitions, yielding redundant, noise-sensitive world features and limited, inefficient exploration for one-step planners. We train PolarFlow, a one-step planner, with world-guided RL that combines attraction and repulsion in control space. It aggregates multi-view dynamics into compact scene registers and injects these world representations into action generation via asymmetric joint attention and adaptive layer normalization. During training, ExploreNet queries the same registers to guide joint sampling of longitudinal acceleration and yaw rate sequences, generating a group of candidate trajectories per scene for RL. One-step reinforcement flow distillation maps signed advantages derived from intra-group reward differences to a single velocity target. This target jointly updates the world model and planner, steering the policy toward higher-reward maneuvers and away from lower-reward ones. Trained solely on NAVSIM, PolarFlow generates a single trajectory in one step, scoring 93.76 PDMS and 93.00 EPDMS on navtest. It also sets the state of the art in zero-shot planning on nuScenes and in closed-loop driving on HUGSIM and WorldEngine. Code is available at https://github.com/wyh-autonomy/PolarFlow.",
+      "authors": [
+        "Yuhao Wei",
+        "Ze Xu",
+        "Delin Ouyang",
+        "Chen Yang",
+        "Rende Cheng",
+        "Yingchen Wang",
+        "Jie Li",
+        "Gang He",
+        "Zhanhua Zhang",
+        "Guofa Li"
+      ],
+      "url": "http://arxiv.org/abs/2612.50734v1",
+      "categories": [
+        "cs.RO"
+      ],
+      "comment": "12 pages, 3 figures, 4 tables",
+      "score": 60,
+      "priority": "skim",
+      "summary_cn": "World-action models (WAMs) leverage scenario prediction to provide flow-matching action experts with rich spatiotemporal priors for end-to-end autonomous driving.",
+      "contribution_cn": "请快速查看方法图和主要实验表确认具体贡献。",
+      "relevance_cn": "匹配研究线：world model, efficient generation；关键词：world model, closed-loop, driving, acceleration, distillation, efficient",
+      "limitations_cn": "规则模式无法可靠判断实验质量与论文局限。",
+      "assessment_source": "heuristic"
+    }
+  ],
+  "cursor_summaries_completed": 1
+}
